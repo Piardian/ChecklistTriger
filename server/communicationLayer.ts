@@ -147,12 +147,12 @@ function buildSections(
     candidate.bias1H === 'bearish' &&
     ['NZDUSD', 'EURUSD', 'USDCHF', 'CHFJPY', 'XAUUSD', 'GBPUSD'].includes(upperSymbol);
 
-  let recommendedRisk = 'Defansif Risk (%0.5R)';
+  let recommendedRisk = 'Defansif Risk (%0.75R - %1.0R)';
   if (!isHighKinetic && !isChoch && !isVolatileOrCross) {
     if (isLeader) {
-      recommendedRisk = 'Tam Risk (%1.0R)';
+      recommendedRisk = 'Tam Risk (%1.5R)';
     } else if (isMajorBearishTrend) {
-      recommendedRisk = 'Tam Risk (%1.0R)';
+      recommendedRisk = 'Tam Risk (%1.5R)';
     }
   }
 
@@ -171,8 +171,8 @@ function buildSections(
       field('Anlık fiyat', signal.currentPriceText),
       field('Mesafe', signal.distanceText),
       field('Stop', signal.stopLossText),
-      field('TP1 (+1.0R / BE)', signal.tp1Text),
-      field('TP2 (+2.0R / Ana Hedef)', signal.tp2Text),
+      field('TP1 (+1.0R / %50 Kâr + BE)', signal.tp1Text),
+      field('TP2 (+2.0R / Kalan %50 Hedef)', signal.tp2Text),
       field('TP3 (Mıknatıs)', signal.tp3Text),
       field('Asgari Risk/Kazanç', '1:2.0R (Min 2.0R Onaylı)'),
       ...(candidate.approachVelocity && candidate.approachVelocity.isHighKineticEnergy

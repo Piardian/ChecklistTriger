@@ -128,6 +128,8 @@ function runPeriodBenchmark(label, startTimestamp, endTimestamp, has1mData) {
           entryMode: 'midpoint',
           targetRMultiple: 2.0,
           breakEvenTriggerR: 1.0,
+          dynamicBuffer: true,
+          requireReaction: true,
         });
 
         let outcome15Str = 'UNRESOLVED', r15 = 0;
@@ -249,14 +251,9 @@ function runPeriodBenchmark(label, startTimestamp, endTimestamp, has1mData) {
 // 1. 1 Aylık Test (11 Eylül 2026 - 11 Ekim 2026)
 const t_end_1m = new Date('2026-10-11T23:59:59Z').getTime();
 const t_start_1m = new Date('2026-09-11T00:00:00Z').getTime();
-runPeriodBenchmark('1 Aylık Test', t_start_1m, t_end_1m, true);
+runPeriodBenchmark('1 Aylık Test (Begonya 0.0 CE + Reaction Modeli)', t_start_1m, t_end_1m, true);
 
-// 2. 3 Aylık Test (13 Temmuz 2026 - 13 Ekim 2026 - Tam 95.000 1M Barı)
-const t_end_3m = new Date('2026-10-13T10:00:00Z').getTime();
-const t_start_3m = new Date('2026-07-13T00:00:00Z').getTime();
-runPeriodBenchmark('3 Aylık Test (Gerçek 1M Sniper Dahil)', t_start_3m, t_end_3m, true);
-
-// 3. 1 Yıllık Test (13 Ekim 2025 - 13 Ekim 2026 - 15M CLT SMC Motoru)
-const t_end_1y = new Date('2026-10-13T10:00:00Z').getTime();
-const t_start_1y = new Date('2025-10-13T00:00:00Z').getTime();
-runPeriodBenchmark('1 Yıllık Test (15M CLT SMC Çekirdek Modeli)', t_start_1y, t_end_1y, false);
+// 2. 3 Aylık Test (11 Temmuz 2026 - 11 Ekim 2026)
+const t_end_3m = new Date('2026-10-11T23:59:59Z').getTime();
+const t_start_3m = new Date('2026-07-11T00:00:00Z').getTime();
+runPeriodBenchmark('3 Aylık Test (Begonya 0.0 CE + Reaction Modeli)', t_start_3m, t_end_3m, true);

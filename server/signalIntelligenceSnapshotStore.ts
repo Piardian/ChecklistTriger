@@ -1,6 +1,6 @@
-import * as fs from 'fs';
 import * as path from 'path';
 import { SignalIntelligenceSnapshot } from '../src/signalIntelligenceSnapshot';
+import { atomicWriteFileSync } from './atomicFile';
 
 export interface SignalIntelligenceSnapshotWriter {
   write(snapshot: SignalIntelligenceSnapshot): void;
@@ -11,12 +11,8 @@ export class FileSignalIntelligenceSnapshotWriter implements SignalIntelligenceS
 
   write(snapshot: SignalIntelligenceSnapshot): void {
     const dir = path.join(this.baseDir, snapshot.symbol, snapshot.timeframe);
-    fs.mkdirSync(dir, { recursive: true });
-
     const filePath = path.join(dir, `${sanitizeFileName(snapshot.candidateId)}.json`);
-    const tempFilePath = `${filePath}.tmp`;
-    fs.writeFileSync(tempFilePath, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
-    fs.renameSync(tempFilePath, filePath);
+    atomicWriteFileSync(filePath, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
   }
 }
 

@@ -183,4 +183,49 @@ describe('Item 3: Numerical Targets and Break-Even Resolution', () => {
     expect(result.rrAchieved).toBe(0);
     expect(result.outcome?.reason.code).toBe('BREAK_EVEN_REACHED');
   });
+
+  test('Tiered TP: locks 50% profit at +1.0R and exits at BE with +0.50R net realized', () => {
+    const candidate = makeDummyCandidate('long');
+    const future = [
+      makeDummyCandle(20000, 1.0865, 1.0866, 1.0854, 1.0856), // Entry triggered
+      makeDummyCandle(920000, 1.0856, 1.0862, 1.0856, 1.0860), // +1.16R favorable excursion -> Arms BE & locks 50%
+      makeDummyCandle(1820000, 1.0860, 1.0860, 1.0852, 1.0853), // Retraces to BE (1.0855)
+    ];
+
+    const result = evaluateOutcome(candidate, future, {
+      entryWindowBars: 4,
+      maxHoldBars: 8,
+      enableTieredTpTrailing: true,
+    });
+
+    expect(result.status).toBe('COMPLETED');
+    expect(result.outcome?.outcomeType).toBe('BREAK_EVEN');
+    expect(result.rrAchieved).toBe(0.5); // 50% * 1.0R = 0.50R
+    expect(result.outcome?.reason.code).toBe('BREAK_EVEN_REACHED');
+  });
+
+  test('Tiered TP: reaches 2.0R, books 25% TP, and trails remaining 25% stop', () => {
+    const candidate = makeDummyCandidate('long');
+    // Risk = 0.0006. Entry = 1.0855.
+    // +1.0R = 1.0861. +2.0R = 1.0867.
+    // Candle 1: reaches 1.0867 (+2.0R) -> TP1 (50% at 1R) + TP2 (25% at 2R) + Trailing stop armed at min 1.5R (1.0864)
+    // Candle 2: retraces to 1.0863 (hitting trailing stop at 1.0864)
+    const future = [
+      makeDummyCandle(20000, 1.0865, 1.0866, 1.0854, 1.0856), // Entry triggered
+      makeDummyCandle(920000, 1.0856, 1.0867, 1.0856, 1.0866), // Exactly +2.0R -> arms trailing at 1.5R
+      makeDummyCandle(1820000, 1.0866, 1.0866, 1.0863, 1.0864), // Hits trailing stop at 1.5R
+    ];
+
+    const result = evaluateOutcome(candidate, future, {
+      entryWindowBars: 4,
+      maxHoldBars: 8,
+      enableTieredTpTrailing: true,
+    });
+
+    expect(result.status).toBe('COMPLETED');
+    expect(result.outcome?.outcomeType).toBe('TAKE_PROFIT');
+    // 0.50 * 1.0 + 0.25 * 2.0 + 0.25 * 1.5 = 0.50 + 0.50 + 0.375 = 1.375R
+    expect(result.rrAchieved).toBeCloseTo(1.375, 3);
+    expect(result.outcome?.reason.code).toBe('TAKE_PROFIT_REACHED');
+  });
 });

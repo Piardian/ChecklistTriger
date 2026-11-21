@@ -36,10 +36,10 @@ function dummyInput(): GradeInput {
 }
 
 describe('SMC Engine 2.0 Hardening Rules (Benchmark Driven)', () => {
-  describe('Rule 1: 48-Hour POI TTL', () => {
-    it('should define MAX_POI_AGE_MS as 48 hours exactly', () => {
-      expect(MAX_POI_AGE_MS).toBe(48 * 60 * 60 * 1000);
-      expect(MAX_POI_AGE_MS).toBe(172800000);
+  describe('Rule 1: 120-Hour POI TTL (72 Market Hours + Weekend Buffer)', () => {
+    it('should define MAX_POI_AGE_MS as 120 hours exactly', () => {
+      expect(MAX_POI_AGE_MS).toBe(120 * 60 * 60 * 1000);
+      expect(MAX_POI_AGE_MS).toBe(432000000);
     });
   });
 

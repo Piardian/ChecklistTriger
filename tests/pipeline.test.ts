@@ -315,24 +315,24 @@ function appendPipelineCandles(
   // Bearish OB candle immediately before the bullish displacement leg.
   candles15m[17] = {
     timestamp: candles15m[17].timestamp,
-    open: 100,
+    open: 99,
     high: 99,
-    low: 90,
-    close: 95,
+    low: 82,
+    close: 92,
   };
 
   candles15m[18] = {
     timestamp: candles15m[18].timestamp,
-    open: 80,
+    open: 91,
     high: 98.5,
-    low: 78.5,
+    low: 90.5,
     close: 98,
   };
   candles15m[19] = {
     timestamp: candles15m[19].timestamp,
-    open: 80,
+    open: 92,
     high: 99.5,
-    low: 79.5,
+    low: 91.5,
     close: 99,
   };
   candles15m[20] = {

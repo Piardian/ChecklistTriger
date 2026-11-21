@@ -59,6 +59,92 @@ function buildCandidate(direction: 'long' | 'short' = 'long'): NotificationCandi
 }
 
 describe('Market data outcome tracker', () => {
+  test('paper tracking and direct research evaluation agree on entry stops and later gaps', () => {
+    const fs = require('fs');
+    const path = require('path');
+    const candidate = buildCandidate();
+    const p = buildResearchOutcomePlan(candidate);
+    const histories = [
+      [candle(20000, p.entryPrice, p.entryPrice + .1 * p.riskDistance, p.stopPrice - .1 * p.riskDistance, p.entryPrice)],
+      [candle(20000, p.entryPrice, p.entryPrice + .1 * p.riskDistance, p.entryPrice - .1 * p.riskDistance, p.entryPrice),
+       candle(920000, p.stopPrice - .5 * p.riskDistance, p.stopPrice - .4 * p.riskDistance, p.stopPrice - .6 * p.riskDistance, p.stopPrice - .5 * p.riskDistance)],
+    ];
+    histories.forEach((history, index) => {
+      const stateFile = path.join(process.cwd(), 'data', `parity-test-${process.pid}-${Date.now()}-${index}.json`);
+      try {
+        const tracker = new MarketDataOutcomeTracker({stateFile});
+        tracker.register(candidate);
+        const direct = evaluateOutcome(candidate, history, {requireReaction: false});
+        expect(tracker.process('EURUSD', history, {requireReaction: false})[0]).toEqual(direct);
+      } finally {
+        try {fs.unlinkSync(stateFile);} catch {}
+      }
+    });
+  });
+  test.each(['long', 'short'] as const)('entry-bar stop-first applies to %s without future candles', direction => {
+    const candidate = buildCandidate(direction);
+    const plan = buildResearchOutcomePlan(candidate);
+    const lo = Math.min(plan.stopPrice, plan.targetPrice) - plan.riskDistance * .1;
+    const hi = Math.max(plan.stopPrice, plan.targetPrice) + plan.riskDistance * .1;
+    const result = evaluateOutcome(candidate, [candle(20000, plan.entryPrice, hi, lo, plan.entryPrice)], {requireReaction: false});
+    expect(result.status).toBe('COMPLETED');
+    expect(result.rrAchieved).toBeCloseTo(-1);
+    expect(result.holdingBars).toBe(0);
+  });
+
+  test('does not credit a target extreme that may have occurred before the entry touch', () => {
+    const candidate = buildCandidate();
+    const p = buildResearchOutcomePlan(candidate);
+    const result = evaluateOutcome(candidate, [candle(20000, p.entryPrice + .2 * p.riskDistance,
+      p.targetPrice + .1 * p.riskDistance, p.entryPrice - .1 * p.riskDistance, p.entryPrice)], {requireReaction: false});
+    expect(result.status).toBe('OPEN');
+  });
+
+  test('credits an entry-bar target when entry is established at the open and stop is untouched', () => {
+    const candidate = buildCandidate();
+    const p = buildResearchOutcomePlan(candidate);
+    const result = evaluateOutcome(candidate, [candle(20000, p.entryPrice,
+      p.targetPrice + .1 * p.riskDistance, p.entryPrice - .1 * p.riskDistance, p.targetPrice)], {requireReaction: false});
+    expect(result.outcome?.outcomeType).toBe('TAKE_PROFIT');
+    expect(result.rrAchieved).toBeCloseTo(2);
+  });
+
+  test.each(['long', 'short'] as const)('adverse %s gap cannot fill at an unavailable stop price', direction => {
+    const candidate = buildCandidate(direction);
+    const p = buildResearchOutcomePlan(candidate);
+    const sign = direction === 'long' ? 1 : -1;
+    const gapOpen = p.stopPrice - sign * .5 * p.riskDistance;
+    const result = evaluateOutcome(candidate, [
+      candle(20000, p.entryPrice, p.entryPrice + .1 * p.riskDistance, p.entryPrice - .1 * p.riskDistance, p.entryPrice),
+      candle(920000, gapOpen, gapOpen + .1 * p.riskDistance, gapOpen - .1 * p.riskDistance, gapOpen),
+    ], {requireReaction: false});
+    expect(result.exitPrice).toBeCloseTo(gapOpen);
+    expect(result.rrAchieved).toBeCloseTo(-1.5);
+    expect(result.outcome?.reason.code).toBe('GAP_STOP_LOSS');
+  });
+
+  test('armed breakeven can lose on a gap and is labelled a loss', () => {
+    const candidate = buildCandidate();
+    const p = buildResearchOutcomePlan(candidate);
+    const result = evaluateOutcome(candidate, [
+      candle(20000, p.entryPrice, p.entryPrice + .1 * p.riskDistance, p.entryPrice - .1 * p.riskDistance, p.entryPrice),
+      candle(920000, p.entryPrice + .2 * p.riskDistance, p.entryPrice + 1.1 * p.riskDistance, p.entryPrice + .1 * p.riskDistance, p.entryPrice + p.riskDistance),
+      candle(1820000, p.entryPrice - .3 * p.riskDistance, p.entryPrice - .2 * p.riskDistance, p.entryPrice - .4 * p.riskDistance, p.entryPrice - .3 * p.riskDistance),
+    ], {breakEvenTriggerR: 1, requireReaction: false});
+    expect(result.rrAchieved).toBeCloseTo(-.3);
+    expect(result.outcome?.outcomeType).toBe('STOP_LOSS');
+  });
+
+  test('entry-bar check preserves the subsequent-bar time-stop deadline', () => {
+    const candidate = buildCandidate();
+    const p = buildResearchOutcomePlan(candidate);
+    const future = [20000, 920000, 1820000].map(t => candle(t, p.entryPrice,
+      p.entryPrice + .1 * p.riskDistance, p.entryPrice - .1 * p.riskDistance, p.entryPrice));
+    const result = evaluateOutcome(candidate, future, {entryWindowBars: 2, maxHoldBars: 2, requireReaction: false});
+    expect(result.outcome?.reason.code).toBe('MAX_HOLD_EXPIRED');
+    expect(result.holdingBars).toBe(2);
+    expect(result.outcome?.timestamp).toBe(1820000);
+  });
   test('builds an explicit research evaluation plan', () => {
     const plan = buildResearchOutcomePlan(buildCandidate(), {
       entryWindowBars: 4,
@@ -104,7 +190,7 @@ describe('Market data outcome tracker', () => {
     expect(result.rrAchieved).toBeCloseTo(2, 5);
   });
 
-  test('does not use the entry candle itself for stop or target resolution', () => {
+  test('entry candle cannot hide a stop and target collision', () => {
     const candidate = buildCandidate();
     const future = [
       candle(20000, 1.105, 1.116, 1.099, 1.108),
@@ -113,8 +199,10 @@ describe('Market data outcome tracker', () => {
 
     const result = evaluateOutcome(candidate, future, { entryWindowBars: 4, maxHoldBars: 8 });
 
-    expect(result.status).toBe('OPEN');
-    expect(result.outcome).toBeNull();
+    expect(result.status).toBe('COMPLETED');
+    expect(result.outcome?.outcomeType).toBe('STOP_LOSS');
+    expect(result.rrAchieved).toBeCloseTo(-1);
+    expect(result.sameCandleConflict).toBe(true);
     expect(result.entryTriggeredAt).toBe(20000);
   });
 

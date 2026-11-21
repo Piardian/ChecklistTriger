@@ -3,6 +3,7 @@ import * as path from 'path';
 import { Symbol } from './universe';
 export type { Symbol } from './universe';
 import type { SignalOutcomeType } from '../src/signalOutcome';
+import { atomicWriteFileSync } from './atomicFile';
 
 export type Timeframe = '1m' | '15m' | '1h' | '4h';
 
@@ -49,7 +50,13 @@ export class CandleStore {
     if (age >= maxAgeMs) return false;
 
     const candles = this.getCandles(symbol, timeframe);
-    return candles.length >= minCandles;
+    const intervalMs = timeframe === '1m' ? 60_000 : timeframe === '15m' ? 900_000
+      : timeframe === '1h' ? 3_600_000 : 14_400_000;
+    const last = candles[candles.length - 1];
+    const requiredClosedBar = Math.floor(now / intervalMs) * intervalMs - intervalMs;
+    // A recently rewritten file can still contain yesterday's bars.
+    return candles.length >= minCandles && Number.isFinite(last?.timestamp)
+      && last.timestamp >= requiredClosedBar && last.timestamp <= now;
   }
 
   appendCandle(symbol: Symbol, timeframe: Timeframe, candle: StoredCandle): void {
@@ -82,17 +89,9 @@ export class CandleStore {
       candles = candles.slice(candles.length - 500);
     }
 
-    const tempFilePath = `${filePath}.${Date.now()}.${Math.random().toString(36).substring(2, 6)}.tmp`;
     try {
-      fs.writeFileSync(tempFilePath, JSON.stringify(candles, null, 2), 'utf8');
-      try {
-        fs.renameSync(tempFilePath, filePath);
-      } catch {
-        fs.copyFileSync(tempFilePath, filePath);
-        try { fs.unlinkSync(tempFilePath); } catch {}
-      }
+      atomicWriteFileSync(filePath, JSON.stringify(candles, null, 2), 'utf8');
     } catch (error) {
-      try { fs.unlinkSync(tempFilePath); } catch {}
       throw new Error(`[CandleStore] Failed to persist ${filePath}: ${error instanceof Error ? error.message : String(error)}`);
     }
 

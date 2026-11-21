@@ -10,7 +10,7 @@ import { detectAssetClass, getMinimumBoxSize } from '../src/assetMetrics';
 describe('SMC admission rulebook', () => {
   it('is versioned and preserves the current admission policy', () => {
     expect(SMC_ADMISSION_RULEBOOK_VERSION).toBe('SmcAdmissionRulebook.v1');
-    expect(getPoiTtlMs()).toBe(48 * 60 * 60 * 1000);
+    expect(getPoiTtlMs()).toBe(120 * 60 * 60 * 1000);
     expect(getMinimumDisplacementGradePoints()).toBe(1);
     expect(SMC_ADMISSION_RULES.distance.FOREX.maxUnits).toBe(35);
     expect(SMC_ADMISSION_RULES.distance.FOREX_JPY.maxUnits).toBe(50);

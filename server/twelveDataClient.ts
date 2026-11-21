@@ -1,4 +1,6 @@
 import { StoredCandle, Symbol, Timeframe } from './candleStore';
+import { isCryptoSymbol } from './killzone';
+import { fetchBinanceSpotCandles } from './binanceClient';
 import { DeterministicProviderQueue, ProviderQueueMetrics } from './providerQueue';
 import {
   ProviderNetworkError,
@@ -17,6 +19,14 @@ export async function fetchCandles(
   timeframe: Timeframe,
   outputSize: number
 ): Promise<StoredCandle[]> {
+  if (isCryptoSymbol(symbol)) {
+    try {
+      return await fetchBinanceSpotCandles(symbol, timeframe, outputSize);
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : String(error);
+      console.warn(`[Binance] Fallback to Twelve Data for ${symbol} ${timeframe}: ${reason}`);
+    }
+  }
   const result = await providerQueue().enqueue({
     endpoint: TWELVE_DATA_TIME_SERIES_ENDPOINT,
     symbol,

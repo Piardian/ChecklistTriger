@@ -366,7 +366,7 @@ export interface ProviderTelemetryRecord extends JsonRecord {
 export interface ProviderQueueTelemetryRecord extends JsonRecord {
   readonly type: 'provider_queue';
   readonly provider: 'TWELVE_DATA';
-  readonly event: 'ENQUEUED' | 'STARTED' | 'RETRY_WAIT' | 'COMPLETED' | 'FAILED';
+  readonly event: 'ENQUEUED' | 'COALESCED' | 'STARTED' | 'RETRY_WAIT' | 'EXPIRED' | 'DAILY_BLOCKED' | 'COMPLETED' | 'FAILED';
   readonly jobId: number;
   readonly endpoint: string;
   readonly symbol: Symbol;
@@ -384,6 +384,16 @@ export interface ProviderQueueTelemetryRecord extends JsonRecord {
   readonly completedJobs: number;
   readonly retryCount: number;
   readonly failedJobs: number;
+  readonly queueAgeMs?: number | null;
+  readonly deadlineAt?: string | null;
+  readonly coalescedRequests?: number;
+  readonly expiredJobs?: number;
+  readonly dailyBlockedKeys?: number;
+  readonly nextDailyRetryAt?: string | null;
+  readonly errorType?: string | null;
+  readonly errorMessage?: string | null;
+  readonly limitScope?: string | null;
+  readonly networkAttempts?: number;
 }
 
 export interface DeliveryQueueTelemetryRecord extends JsonRecord {

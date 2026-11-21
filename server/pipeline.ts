@@ -22,6 +22,7 @@ import { DetectorResult, SetupAssessment } from '../src/setupAssessment';
 import { recordPipelineFilterTelemetry, recordPoiLifecycleTelemetry } from './telemetry';
 import { Symbol, isSymbolBlacklisted } from './universe';
 import { getPipSize, calculateDistance, detectAssetClass, isBoxTooNarrow } from '../src/assetMetrics';
+import { isRiskBelowAtrNoiseFloor } from '../src/entryMechanics';
 import { consolidateCandidates } from '../src/poiConsolidator';
 import { detectLiquidityMagnet, resolveDisplayLiquidityMagnet, detectInducementMagnet, LiquidityMagnet } from '../src/liquidityMagnetDetector';
 import { detectOpposingObstacle, OpposingObstacle } from '../src/opposingObstacleDetector';
@@ -563,10 +564,16 @@ export function runPipeline(
     if (
       notifiedStore.hasBeenNotified(uniqueKey) ||
       notifiedStore.hasBeenNotified(dedupeKey) ||
-      notifiedStore.hasImpulseOrNewerBeenNotified(symbol, ob.relatedEvent.breakTimestamp)
+      notifiedStore.hasImpulseOrNewerBeenNotified(symbol, ob.relatedEvent.breakTimestamp, tradeDirection)
     ) {
       reject('duplicate_poi');
       observePoiLifecycle('OB', ob, formedTimestamp, ['duplicate_poi']);
+      continue;
+    }
+
+    if (notifiedStore.isSymbolInCooldown(symbol, currentMarketTime)) {
+      reject('symbol_cooldown_active');
+      observePoiLifecycle('OB', ob, formedTimestamp, ['symbol_cooldown_active']);
       continue;
     }
 
@@ -591,6 +598,11 @@ export function runPipeline(
     if (isBoxTooNarrow(symbol, ob.low, ob.high, atrPips)) {
       reject('box_too_narrow_micro_stop');
       observePoiLifecycle('OB', ob, formedTimestamp, ['box_too_narrow_micro_stop']);
+      continue;
+    }
+    if (isRiskBelowAtrNoiseFloor(symbol, tradeDirection, ob.low, ob.high, atrPips)) {
+      reject('risk_below_noise_floor');
+      observePoiLifecycle('OB', ob, formedTimestamp, ['risk_below_noise_floor']);
       continue;
     }
 
@@ -668,7 +680,8 @@ export function runPipeline(
       tradeDirection,
       symbol,
       candles15mCast,
-      lastIndex15m
+      lastIndex15m,
+      { atr15mPips: atrPips }
     );
     if (inducementMagnet && inducementMagnet.isActive) {
       reject('inducement_liquidity_trap');
@@ -832,10 +845,16 @@ export function runPipeline(
     if (
       notifiedStore.hasBeenNotified(uniqueKey) ||
       notifiedStore.hasBeenNotified(dedupeKey) ||
-      notifiedStore.hasImpulseOrNewerBeenNotified(symbol, fvg.relatedEvent.breakTimestamp)
+      notifiedStore.hasImpulseOrNewerBeenNotified(symbol, fvg.relatedEvent.breakTimestamp, tradeDirection)
     ) {
       reject('duplicate_poi');
       observePoiLifecycle('FVG', fvg, formedTimestamp, ['duplicate_poi']);
+      continue;
+    }
+
+    if (notifiedStore.isSymbolInCooldown(symbol, currentMarketTime)) {
+      reject('symbol_cooldown_active');
+      observePoiLifecycle('FVG', fvg, formedTimestamp, ['symbol_cooldown_active']);
       continue;
     }
 
@@ -860,6 +879,11 @@ export function runPipeline(
     if (isBoxTooNarrow(symbol, fvg.gapLow, fvg.gapHigh, atrPips)) {
       reject('box_too_narrow_micro_stop');
       observePoiLifecycle('FVG', fvg, formedTimestamp, ['box_too_narrow_micro_stop']);
+      continue;
+    }
+    if (isRiskBelowAtrNoiseFloor(symbol, tradeDirection, fvg.gapLow, fvg.gapHigh, atrPips)) {
+      reject('risk_below_noise_floor');
+      observePoiLifecycle('FVG', fvg, formedTimestamp, ['risk_below_noise_floor']);
       continue;
     }
 
@@ -937,7 +961,8 @@ export function runPipeline(
       tradeDirection,
       symbol,
       candles15mCast,
-      lastIndex15m
+      lastIndex15m,
+      { atr15mPips: atrPips }
     );
     if (inducementMagnet && inducementMagnet.isActive) {
       reject('inducement_liquidity_trap');
@@ -996,6 +1021,21 @@ export function runPipeline(
         trend15m: structureState15m.currentTrend,
         sweeps: modelState.triggeringSweep ? [modelState.triggeringSweep] : [],
       });
+      if (gradeResult.totalScore < 7) {
+        reject('fvg_low_conviction_score');
+        observePoiLifecycle(
+          'FVG',
+          fvg,
+          formedTimestamp,
+          ['fvg_low_conviction_score'],
+          gradeResult.grade,
+          false,
+          gradeResult.poiIntegrity,
+          gradeResult,
+          setupAssessmentV2
+        );
+        continue;
+      }
       if (!isV2AssessmentAdmissible(setupAssessmentV2)) {
         recordV2Rejection(setupAssessmentV2, reject);
         observePoiLifecycle(

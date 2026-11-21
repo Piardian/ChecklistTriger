@@ -77,4 +77,23 @@ describe('Notified POI Store', () => {
     // Key 1000 should remain
     expect(store.hasBeenNotified('key_1000')).toBe(true);
   });
+
+  test('enforces symbol cooldown period (blocks rapid re-entries for 3 hours)', () => {
+    const store = new NotifiedStore(testDir);
+    const t0 = 1700000000000;
+    const cooldownMs = 3 * 3600 * 1000; // 3 hours
+
+    expect(store.isSymbolInCooldown('SOLUSD', t0, cooldownMs)).toBe(false);
+
+    store.recordSymbolNotification('SOLUSD', t0);
+
+    // 1 hour later: still in cooldown
+    expect(store.isSymbolInCooldown('SOLUSD', t0 + 1 * 3600 * 1000, cooldownMs)).toBe(true);
+
+    // Other symbols are NOT in cooldown
+    expect(store.isSymbolInCooldown('BTCUSD', t0 + 1 * 3600 * 1000, cooldownMs)).toBe(false);
+
+    // 3 hours + 1 ms later: cooldown expired
+    expect(store.isSymbolInCooldown('SOLUSD', t0 + cooldownMs + 1, cooldownMs)).toBe(false);
+  });
 });

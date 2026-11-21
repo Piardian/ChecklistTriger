@@ -3,22 +3,24 @@ import type { Server } from 'http';
 import { app, configureDeliveryQueueMetrics, updateRuntimeReadiness } from './webhookServer';
 import { CandleStore, Symbol, Timeframe } from './candleStore';
 import { NotifiedStore } from './notifiedStore';
-import { pollAndProcess, PollAndProcessResult } from './poller';
+import { CANDLE_FRESHNESS_THRESHOLDS_MS, pollAndProcess, PollAndProcessResult } from './poller';
 import { maybeGenerateDailyQualificationReport, startRuntimeTelemetryMonitor } from './telemetry';
 import { recordRuntimeTrace } from './runtimeTrace';
-import { ALL_SYMBOLS } from './universe';
+import { ALL_SYMBOLS, isSymbolBlacklisted } from './universe';
 import { QueuedSignalDelivery, SignalDeliveryQueue } from './signalDeliveryQueue';
 import { createSignalDeliveryProcessor } from './signalDeliveryProcessor';
 import { probeTelegramConnection } from './telegramSender';
 import { acquireRuntimeInstanceLock, RuntimeInstanceLock } from './runtimeInstanceLock';
 import { evaluateHardMarketWindow } from './killzone';
 import { ActivePoiWatchlist } from './activePoiWatchlist';
+import { nextAlignedPollAt } from './pollSchedule';
 
 const port = environmentInteger('PORT', 3000);
 const symbols: Symbol[] = [...ALL_SYMBOLS];
 const timeframes: Timeframe[] = ['4h', '1h', '15m'];
 const latestPollResults = new Map<string, PollAndProcessResult>();
 const activePolls = new Map<string, Promise<PollAndProcessResult>>();
+const activeSymbolCycles = new Map<Symbol, Promise<void>>();
 
 let initialPollingComplete = false;
 let initialPollingCompletedAt: string | null = null;
@@ -27,6 +29,12 @@ let httpServer: Server | null = null;
 let activeDeliveryQueue: SignalDeliveryQueue | null = null;
 
 async function start(): Promise<void> {
+  // Warm up native canvas font engine early so first signal delivery has zero cold-start delay
+  try {
+    const { createCanvas } = require('canvas');
+    createCanvas(10, 10).getContext('2d');
+  } catch {}
+
   runtimeLock = acquireRuntimeInstanceLock();
   process.once('exit', () => runtimeLock?.release());
 
@@ -89,11 +97,14 @@ async function initializeBackgroundServices(
   });
 
   for (const symbol of symbols) {
+    if (isSymbolBlacklisted(symbol)) {
+      continue;
+    }
     for (const timeframe of timeframes) {
       const existing = candleStore.getCandles(symbol, timeframe);
-      const threshold = timeframe === '15m' ? 13 * 60 * 1000 : (timeframe === '1h' ? 55 * 60 * 1000 : 230 * 60 * 1000);
+      const threshold = CANDLE_FRESHNESS_THRESHOLDS_MS[timeframe] ?? 13 * 60 * 1000;
       const isFresh = candleStore.isFresh(symbol, timeframe, threshold);
-      if (existing.length >= 50 && timeframe !== '15m') {
+      if (existing.length >= 50 && isFresh) {
         console.log(`[Startup] ${symbol} (${timeframe}) has ${existing.length} cached candles (fresh: ${isFresh}), using cache.`);
         continue;
       }
@@ -126,21 +137,19 @@ function scheduleNextAlignedPoll(
   deliveryQueue: SignalDeliveryQueue
 ): void {
   const now = Date.now();
-  const fifteenMinutesMs = 15 * 60 * 1000;
-  const pollOffsetMs = environmentInteger('POLL_ALIGN_OFFSET_MS', 5000);
-  const nextTargetMs = Math.ceil((now + pollOffsetMs) / fifteenMinutesMs) * fifteenMinutesMs + pollOffsetMs;
+  const pollOffsetMs = environmentInteger('POLL_ALIGN_OFFSET_MS', 35000);
+  const nextTargetMs = nextAlignedPollAt(now, pollOffsetMs);
   const delayMs = Math.max(1000, nextTargetMs - now);
 
   const nextDate = new Date(nextTargetMs).toISOString();
   console.log(`[Scheduler] Next aligned polling scheduled for ${nextDate} (in ${Math.round(delayMs / 1000)}s)`);
 
   setTimeout(async () => {
+    scheduleNextAlignedPoll(candleStore, notifiedStore, deliveryQueue);
     try {
       await executeAlignedPollingCycle(candleStore, notifiedStore, deliveryQueue);
     } catch (err) {
       console.error('[Scheduler] Error during aligned polling cycle:', err);
-    } finally {
-      scheduleNextAlignedPoll(candleStore, notifiedStore, deliveryQueue);
     }
   }, delayMs);
 }
@@ -176,18 +185,28 @@ async function executeAlignedPollingCycle(
   });
 
   for (const symbol of prioritizedSymbols) {
+    if (isSymbolBlacklisted(symbol)) {
+      continue;
+    }
     const marketWindow = evaluateHardMarketWindow(now, symbol);
     if (!marketWindow.active) {
       // Market closed -> skip TwelveData call to preserve API credits
       continue;
     }
-    if (is4HourClose) {
-      void runTrackedPoll(symbol, '4h', candleStore, notifiedStore, deliveryQueue);
+    if (!activeSymbolCycles.has(symbol)) {
+      const cycle = (async () => {
+        for (const timeframe of ['4h', '1h'] as const) {
+          const due = timeframe === '4h' ? is4HourClose : isHourClose;
+          if (due || !candleStore.isFresh(symbol, timeframe, CANDLE_FRESHNESS_THRESHOLDS_MS[timeframe])) {
+            const result = await runTrackedPoll(symbol, timeframe, candleStore, notifiedStore, deliveryQueue);
+            if (!result.success) return;
+          }
+        }
+        await runTrackedPoll(symbol, '15m', candleStore, notifiedStore, deliveryQueue);
+      })().catch(error => console.warn(`[Scheduler] ${symbol} cycle failed:`, error))
+        .finally(() => { activeSymbolCycles.delete(symbol); });
+      activeSymbolCycles.set(symbol, cycle);
     }
-    if (isHourClose) {
-      void runTrackedPoll(symbol, '1h', candleStore, notifiedStore, deliveryQueue);
-    }
-    void runTrackedPoll(symbol, '15m', candleStore, notifiedStore, deliveryQueue);
     await new Promise(resolve => setTimeout(resolve, 150));
   }
 }

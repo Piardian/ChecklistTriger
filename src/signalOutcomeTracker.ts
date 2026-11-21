@@ -59,6 +59,13 @@ export interface OutcomeTrackerOptions {
   readonly entryMode?: 'midpoint' | 'zone_touch';
   readonly includePricePath?: boolean;
   readonly breakEvenTriggerR?: number;
+  readonly enablePartialTp?: boolean;
+  readonly partialProfitRatio?: number;
+  readonly partialTpTriggerR?: number;
+  readonly enableTieredTpTrailing?: boolean;
+  readonly tp2TriggerR?: number;
+  readonly tp2Ratio?: number;
+  readonly trailingStopRatio?: number;
   readonly dynamicBuffer?: boolean;
   readonly requireReaction?: boolean;
 }
@@ -73,8 +80,14 @@ interface PersistedTrackedSignal {
   readonly mae: number;
 }
 
-const DEFAULT_ENTRY_WINDOW_BARS = 16;
-const DEFAULT_MAX_HOLD_BARS = 32;
+const DEFAULT_ENTRY_WINDOW_BARS = 288; // 72 hours of 15M market time (excluding weekends)
+const DEFAULT_MAX_HOLD_BARS = 288;
+
+function isWeekendTimestamp(ts: number): boolean {
+  const d = new Date(ts);
+  const day = d.getUTCDay();
+  return day === 0 || day === 6; // Sunday=0, Saturday=6
+}
 const DEFAULT_INVALIDATION_BUFFER_PIPS = 1;
 const DEFAULT_TARGET_R_MULTIPLE = 2;
 
@@ -90,7 +103,7 @@ export function buildResearchOutcomePlan(
   const entryMode = options.entryMode ?? 'midpoint';
   const pipSize = getAssetPipSize(candidate.symbol);
 
-  const useDynamicBuffer = options.dynamicBuffer ?? (process.env.DYNAMIC_BUFFER === 'true');
+  const useDynamicBuffer = options.dynamicBuffer === true;
   const invalidationBuffer = useDynamicBuffer
     ? calculateDynamicStopBuffer(candidate.symbol, zone.low, zone.high)
     : invalidationBufferPips * pipSize;
@@ -99,9 +112,16 @@ export function buildResearchOutcomePlan(
     ? (candidate.tradeDirection === 'long' ? zone.high : zone.low)
     : (zone.low + zone.high) / 2;
 
+  const zoneWidth = Math.abs(zone.high - zone.low);
+  const minRisk = Math.max(pipSize * 3.0, zoneWidth * 0.20);
+
   if (candidate.tradeDirection === 'long') {
-    const stopPrice = zone.low - invalidationBuffer;
-    const riskDistance = entryPrice - stopPrice;
+    let stopPrice = zone.low - invalidationBuffer;
+    let riskDistance = Math.abs(entryPrice - stopPrice);
+    if (riskDistance < minRisk) {
+      riskDistance = minRisk;
+      stopPrice = entryPrice - riskDistance;
+    }
     return Object.freeze({
       entryPrice,
       stopPrice,
@@ -116,8 +136,12 @@ export function buildResearchOutcomePlan(
     });
   }
 
-  const stopPrice = zone.high + invalidationBuffer;
-  const riskDistance = stopPrice - entryPrice;
+  let stopPrice = zone.high + invalidationBuffer;
+  let riskDistance = Math.abs(stopPrice - entryPrice);
+  if (riskDistance < minRisk) {
+    riskDistance = minRisk;
+    stopPrice = entryPrice + riskDistance;
+  }
   return Object.freeze({
     entryPrice,
     stopPrice,
@@ -146,7 +170,15 @@ export function evaluateOutcome(
   const zone = resolveZone(candidate);
 
   let entryIndex = -1;
-  for (let index = 0; index < Math.min(plan.entryWindowBars, future.length); index += 1) {
+  let marketBarsCounted = 0;
+  let expiredIndex = -1;
+  for (let index = 0; index < future.length; index += 1) {
+    if (isWeekendTimestamp(future[index].timestamp)) continue;
+    marketBarsCounted += 1;
+    if (marketBarsCounted > plan.entryWindowBars) {
+      expiredIndex = Math.max(0, index - 1);
+      break;
+    }
     const candle = future[index];
 
     // Pre-fill Stop Invalidation Check:
@@ -174,9 +206,10 @@ export function evaluateOutcome(
   }
 
   if (entryIndex < 0) {
-    if (future.length >= plan.entryWindowBars) {
-      const exitCandle = future[plan.entryWindowBars - 1];
-      const evaluatedCandles = plan.entryWindowBars;
+    if (marketBarsCounted >= plan.entryWindowBars) {
+      const exitIndex = expiredIndex >= 0 ? expiredIndex : Math.max(0, future.length - 1);
+      const exitCandle = future[exitIndex];
+      const evaluatedCandles = exitIndex + 1;
       const pricePath = includePricePath
         ? buildEvaluatedPricePath(future.slice(0, evaluatedCandles), plan, candidate.tradeDirection, -1)
         : undefined;
@@ -191,7 +224,7 @@ export function evaluateOutcome(
           timestamp: exitCandle.timestamp,
           reason: {
             code: 'ENTRY_WINDOW_EXPIRED',
-            message: `Entry was not triggered within ${plan.entryWindowBars} completed 15M candles.`,
+            message: `Entry was not triggered within 72 market hours (${plan.entryWindowBars} completed 15M candles, excluding weekends).`,
           },
         }),
         null,
@@ -210,13 +243,52 @@ export function evaluateOutcome(
   }
 
   const entryCandle = future[entryIndex];
+  // A touched limit followed by a breached stop cannot be treated as an
+  // unharmed open trade just because both happened on its entry candle.
+  // Target-only extremes may precede the touch; credit them on this candle
+  // only when entry is already established at its open. Stop wins collisions.
+  const entryStopHit = isLong ? entryCandle.low <= plan.stopPrice : entryCandle.high >= plan.stopPrice;
+  const entryTargetHit = isLong ? entryCandle.high >= plan.targetPrice : entryCandle.low <= plan.targetPrice;
+  const entryAtOpen = entryCandle.open === plan.entryPrice;
+  if (entryStopHit || (entryAtOpen && entryTargetHit)) {
+    const outcomeType = entryStopHit ? 'STOP_LOSS' : 'TAKE_PROFIT';
+    const exitPrice = entryStopHit ? plan.stopPrice : plan.targetPrice;
+    const rr = (isLong ? exitPrice - plan.entryPrice : plan.entryPrice - exitPrice) / plan.riskDistance;
+    const evaluatedCandles = entryIndex + 1;
+    const pricePath = includePricePath
+      ? buildEvaluatedPricePath(future.slice(0, evaluatedCandles), plan, candidate.tradeDirection, entryIndex)
+      : undefined;
+    return completedResult(
+      plan, startTimestamp, plan,
+      createSignalOutcome({
+        signalContext: requireSignalContext(candidate), outcomeType,
+        timestamp: entryCandle.timestamp,
+        reason: {
+          code: entryStopHit ? 'ENTRY_CANDLE_STOP_LOSS' : 'ENTRY_OPEN_TAKE_PROFIT',
+          message: 'Entry-candle stop-first OHLC resolution; target-only credit requires entry at candle open.',
+        },
+      }),
+      entryCandle.timestamp, plan.entryPrice, exitPrice, rr,
+      null, null, evaluatedCandles, entryIndex, entryIndex, pricePath,
+      entryStopHit && entryTargetHit
+    );
+  }
   let mfe = 0;
   let mae = 0;
   let breakEvenArmed = false;
-  const breakEvenTriggerR = options.breakEvenTriggerR;
-  // The entry candle establishes the first touch of the entry price, but its
-  // OHLC does not reveal what happened before versus after that touch. Exclude
-  // it from TP/SL evaluation and excursion measurement to avoid look-ahead.
+  let tp2Armed = false;
+  let trailingArmed = false;
+  let trailingStopR = 0;
+
+  const isTieredTrailing = options.enableTieredTpTrailing || process.env.ENABLE_TIERED_TP_TRAILING === 'true';
+  const breakEvenTriggerR = options.breakEvenTriggerR ?? (isTieredTrailing ? 1.0 : undefined);
+  const tp1Ratio = options.partialProfitRatio ?? 0.50;
+  const tp2TriggerR = options.tp2TriggerR ?? 2.0;
+  const tp2Ratio = options.tp2Ratio ?? 0.25;
+  const trailingRatio = options.trailingStopRatio ?? 0.25;
+
+  // Remaining target-only entry-candle extremes have ambiguous ordering.
+  // Do not credit those, or alter the original subsequent-bar hold deadline.
   const barsAfterEntry = future.slice(entryIndex + 1);
 
   for (let offset = 0; offset < Math.min(plan.maxHoldBars, barsAfterEntry.length); offset += 1) {
@@ -230,7 +302,16 @@ export function evaluateOutcome(
     mfe = Math.max(mfe, favorable);
     mae = Math.max(mae, adverse);
 
-    const effectiveStopPrice = breakEvenArmed ? plan.entryPrice : plan.stopPrice;
+    let effectiveStopPrice: number;
+    if (trailingArmed) {
+      effectiveStopPrice = isLong
+        ? plan.entryPrice + (trailingStopR * plan.riskDistance)
+        : plan.entryPrice - (trailingStopR * plan.riskDistance);
+    } else if (breakEvenArmed) {
+      effectiveStopPrice = plan.entryPrice;
+    } else {
+      effectiveStopPrice = plan.stopPrice;
+    }
 
     const hitStop = candidate.tradeDirection === 'long'
       ? candle.low <= effectiveStopPrice
@@ -249,13 +330,44 @@ export function evaluateOutcome(
         ? buildEvaluatedPricePath(future.slice(0, exitIndex + 1), plan, candidate.tradeDirection, entryIndex)
         : undefined;
 
-      const isBreakEven = breakEvenArmed;
-      const outcomeType = isBreakEven ? 'BREAK_EVEN' : 'STOP_LOSS';
-      const rrAchieved = isBreakEven ? 0 : -1;
-      const reasonCode = isBreakEven ? 'BREAK_EVEN_REACHED' : 'STOP_LOSS_REACHED';
-      const reasonMessage = isBreakEven
-        ? 'Trade reached +1.0R and stop was moved to break-even before price retraced.'
-        : 'Stop level was reached by subsequent market data. Same-candle conflicts resolve to STOP_LOSS_FIRST.';
+      const exitPrice = isLong ? Math.min(effectiveStopPrice, candle.open) : Math.max(effectiveStopPrice, candle.open);
+      const gapStop = exitPrice !== effectiveStopPrice;
+      const rawRr = (isLong ? exitPrice - plan.entryPrice : plan.entryPrice - exitPrice) / plan.riskDistance;
+
+      let outcomeType: SignalOutcome['outcomeType'];
+      let rrAchieved: number;
+      let reasonCode: import('./signalOutcome').SignalOutcomeReasonCode;
+      let reasonMessage: string;
+
+      if (trailingArmed) {
+        outcomeType = 'TAKE_PROFIT';
+        rrAchieved = (tp1Ratio * (options.partialTpTriggerR ?? breakEvenTriggerR ?? 1.0))
+          + (tp2Ratio * tp2TriggerR)
+          + (trailingRatio * (gapStop ? rawRr : trailingStopR));
+        reasonCode = 'TAKE_PROFIT_REACHED';
+        reasonMessage = `Trade reached +2.0R (TP1 50% at 1.0R, TP2 25% at 2.0R) and remaining 25% stopped out by trailing stop at +${trailingStopR.toFixed(2)}R.`;
+      } else if (breakEvenArmed) {
+        outcomeType = gapStop ? 'STOP_LOSS' : 'BREAK_EVEN';
+        const partialRatio = (isTieredTrailing || options.enablePartialTp || process.env.ENABLE_PARTIAL_TP === 'true')
+          ? tp1Ratio
+          : 0;
+        rrAchieved = partialRatio > 0
+          ? (partialRatio * (options.partialTpTriggerR ?? breakEvenTriggerR ?? 1.0)) + ((1 - partialRatio) * rawRr)
+          : rawRr;
+        reasonCode = gapStop ? 'GAP_STOP_LOSS' : 'BREAK_EVEN_REACHED';
+        reasonMessage = gapStop
+          ? 'Candle opened beyond the active stop; adverse open is used instead of an unavailable stop-price fill.'
+          : partialRatio > 0
+          ? 'Trade reached +1.0R (50% partial profit taken) and stop was moved to break-even before price retraced.'
+          : 'Trade reached +1.0R and stop was moved to break-even before price retraced.';
+      } else {
+        outcomeType = 'STOP_LOSS';
+        rrAchieved = rawRr;
+        reasonCode = gapStop ? 'GAP_STOP_LOSS' : 'STOP_LOSS_REACHED';
+        reasonMessage = gapStop
+          ? 'Candle opened beyond the active stop; adverse open is used instead of an unavailable stop-price fill.'
+          : 'Stop level was reached by subsequent market data. Same-candle conflicts resolve to STOP_LOSS_FIRST.';
+      }
 
       return completedResult(
         plan,
@@ -272,7 +384,7 @@ export function evaluateOutcome(
         }),
         entryCandle.timestamp,
         plan.entryPrice,
-        effectiveStopPrice,
+        exitPrice,
         rrAchieved,
         mfe,
         mae,
@@ -284,7 +396,25 @@ export function evaluateOutcome(
       );
     }
 
-    if (hitTarget) {
+    // Arm break-even and tiered trailing stop for subsequent candles if favorable excursion progressed
+    if (plan.riskDistance > 0) {
+      const favorableR = favorable / plan.riskDistance;
+      const beThreshold = breakEvenTriggerR ?? (isTieredTrailing ? 1.0 : undefined);
+      if (beThreshold !== undefined && favorableR >= (beThreshold - 1e-6)) {
+        breakEvenArmed = true;
+      }
+      if (isTieredTrailing && favorableR >= (tp2TriggerR - 1e-6)) {
+        tp2Armed = true;
+        trailingArmed = true;
+        const currentTrailingR = Math.max(1.5, favorableR - 0.5);
+        trailingStopR = Math.max(trailingStopR, currentTrailingR);
+      } else if (trailingArmed) {
+        const currentTrailingR = favorableR - 0.5;
+        trailingStopR = Math.max(trailingStopR, currentTrailingR);
+      }
+    }
+
+    if (!isTieredTrailing && hitTarget) {
       const evaluatedCandles = entryIndex + 1 + offset + 1;
       const exitIndex = entryIndex + 1 + offset;
       const pricePath = includePricePath
@@ -307,7 +437,11 @@ export function evaluateOutcome(
         entryCandle.timestamp,
         plan.entryPrice,
         plan.targetPrice,
-        Math.abs(plan.targetPrice - plan.entryPrice) / plan.riskDistance,
+        (() => {
+          const rawTargetR = Math.abs(plan.targetPrice - plan.entryPrice) / plan.riskDistance;
+          const pRatio = (options.enablePartialTp || process.env.ENABLE_PARTIAL_TP === 'true') ? (options.partialProfitRatio ?? 0.5) : 0;
+          return pRatio > 0 ? (pRatio * (options.partialTpTriggerR ?? breakEvenTriggerR ?? 1.0)) + ((1 - pRatio) * rawTargetR) : rawTargetR;
+        })(),
         mfe,
         mae,
         evaluatedCandles,
@@ -315,13 +449,6 @@ export function evaluateOutcome(
         exitIndex,
         pricePath
       );
-    }
-
-    // Arm break-even for subsequent candles if favorable excursion reached the trigger threshold
-    if (breakEvenTriggerR !== undefined && breakEvenTriggerR !== null && plan.riskDistance > 0) {
-      if ((favorable / plan.riskDistance) >= breakEvenTriggerR) {
-        breakEvenArmed = true;
-      }
     }
   }
 
@@ -353,7 +480,14 @@ export function evaluateOutcome(
       entryCandle.timestamp,
       plan.entryPrice,
       exitCandle.close,
-      directionalMove / plan.riskDistance,
+      (() => {
+        const rawExpiredR = directionalMove / plan.riskDistance;
+        if (trailingArmed) {
+          return (tp1Ratio * 1.0) + (tp2Ratio * 2.0) + (trailingRatio * Math.max(trailingStopR, rawExpiredR));
+        }
+        const pRatio = (breakEvenArmed && (options.enablePartialTp || process.env.ENABLE_PARTIAL_TP === 'true' || isTieredTrailing)) ? tp1Ratio : 0;
+        return pRatio > 0 ? (pRatio * (options.partialTpTriggerR ?? breakEvenTriggerR ?? 1.0)) + ((1 - pRatio) * rawExpiredR) : rawExpiredR;
+      })(),
       mfe,
       mae,
       evaluatedCandles,
@@ -464,13 +598,33 @@ export class MarketDataOutcomeTracker {
   }
 
   private persist(): void {
+    const temp = `${this.stateFile}.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}.tmp`;
     try {
       fs.mkdirSync(path.dirname(this.stateFile), { recursive: true });
-      const temp = `${this.stateFile}.${process.pid}.${Date.now()}.tmp`;
       fs.writeFileSync(temp, JSON.stringify([...this.records.values()], null, 2), 'utf8');
-      fs.renameSync(temp, this.stateFile);
+      const retryDelays = [10, 25, 50, 100];
+      for (let attempt = 0; ; attempt += 1) {
+        try {
+          fs.renameSync(temp, this.stateFile);
+          break;
+        } catch (error) {
+          const code = (error as NodeJS.ErrnoException | undefined)?.code;
+          const retryable = code === 'EBUSY' || code === 'EPERM' || code === 'EACCES';
+          if (!retryable || attempt >= retryDelays.length) {
+            throw error;
+          }
+          const view = new Int32Array(new SharedArrayBuffer(4));
+          Atomics.wait(view, 0, 0, retryDelays[attempt]);
+        }
+      }
     } catch {
       // Outcome tracking is best-effort persistence; market evaluation remains in-memory.
+    } finally {
+      try {
+        if (fs.existsSync(temp)) fs.unlinkSync(temp);
+      } catch {
+        // Ignore best-effort temp cleanup errors.
+      }
     }
   }
 }

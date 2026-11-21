@@ -14,8 +14,8 @@ function isTimeInWindow(currentMinutes: number, startStr: string, endStr: string
 }
 
 export function isWithinKillzone(now: Date = new Date()): { active: boolean; reason: string } {
-  if (process.env.DISABLE_KILLZONE_7_24 === 'true' || process.env.ENABLE_KILLZONE !== 'true') {
-    return { active: true, reason: 'killzone_disabled_7_24' };
+  if (process.env.ENABLE_KILLZONE !== 'true') {
+    return { active: true, reason: 'killzone_disabled' };
   }
 
   // Use Turkish Time (TRT, UTC+3)
@@ -75,12 +75,41 @@ export type KillzoneFilterMode = {
   filter: 'ACTIVE' | 'BYPASSED';
 };
 
-export function evaluateKillzoneFilter(now: Date = new Date(), symbol?: string): KillzoneFilterMode {
-  // 7/24 Continuous Mode - Unconditionally active for 24/7 scanning
-  if (process.env.DISABLE_KILLZONE_7_24 === 'true' || process.env.ENABLE_KILLZONE !== 'true') {
+export function isAsianSessionShieldActive(now: Date = new Date()): boolean {
+  const parts = zonedParts(now, 'Europe/Istanbul');
+  return parts.hour >= 0 && parts.hour < 9;
+}
+
+export function evaluateKillzoneFilter(
+  nowOrSymbol: Date | string = new Date(),
+  maybeSymbol?: string
+): KillzoneFilterMode {
+  let now = new Date();
+  let symbol: string | undefined;
+
+  if (nowOrSymbol instanceof Date) {
+    now = nowOrSymbol;
+    symbol = maybeSymbol;
+  } else if (typeof nowOrSymbol === 'string') {
+    symbol = nowOrSymbol;
+  }
+
+  // Asya Seansı Kalkanı (00:00 - 09:00 TSİ Gece/Düşük Likidite Koruması)
+  if (process.env.ENABLE_ASIAN_SESSION_SHIELD === 'true') {
+    if (isAsianSessionShieldActive(now)) {
+      return {
+        active: false,
+        reason: 'asian_session_shield_00_to_09_tsi',
+        profile: 'PRODUCTION',
+        filter: 'ACTIVE',
+      };
+    }
+  }
+
+  if (isCryptoSymbol(symbol)) {
     return {
       active: true,
-      reason: '7_24_continuous_mode',
+      reason: 'crypto_24_7_trading',
       profile: 'PRODUCTION',
       filter: 'BYPASSED',
     };
@@ -118,11 +147,12 @@ export function isCryptoSymbol(symbol?: string): boolean {
 }
 
 /**
- * Non-bypassable market closure. In 7/24 mode, this is bypassed.
+ * Non-bypassable market closure. PVP acceleration and disabled killzones may relax
+ * intraday sessions, but never scan outside real market hours (or US hours for NAS100).
  */
 export function evaluateHardMarketWindow(now: Date = new Date(), symbol?: string): { active: boolean; reason: string } {
-  if (process.env.DISABLE_KILLZONE_7_24 === 'true' || process.env.ENABLE_KILLZONE !== 'true') {
-    return { active: true, reason: '7_24_continuous_market_window' };
+  if (isCryptoSymbol(symbol)) {
+    return { active: true, reason: 'crypto_24_7_open' };
   }
 
   const newYork = zonedParts(now, 'America/New_York');
@@ -138,17 +168,26 @@ export function evaluateHardMarketWindow(now: Date = new Date(), symbol?: string
     return { active: false, reason: 'monday_before_london_open' };
   }
 
+  if (symbol && symbol.toUpperCase() === 'NAS100') {
+    const nyMinutes = newYork.hour * 60 + newYork.minute;
+    if (nyMinutes < 9 * 60 + 40 || nyMinutes > 16 * 60 + 20) {
+      return { active: false, reason: 'us_equity_market_closed' };
+    }
+  }
+
   return { active: true, reason: 'market_window_open' };
 }
 
-function zonedParts(now: Date, timeZone: string): { weekday: string; hour: number } {
+function zonedParts(now: Date, timeZone: string): { weekday: string; hour: number; minute: number } {
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone,
     weekday: 'short',
     hour: 'numeric',
+    minute: 'numeric',
     hour12: false,
   }).formatToParts(now);
   const weekday = parts.find((part) => part.type === 'weekday')?.value ?? '';
   const parsedHour = Number(parts.find((part) => part.type === 'hour')?.value ?? 0);
-  return { weekday, hour: parsedHour === 24 ? 0 : parsedHour };
+  const parsedMinute = Number(parts.find((part) => part.type === 'minute')?.value ?? 0);
+  return { weekday, hour: parsedHour === 24 ? 0 : parsedHour, minute: parsedMinute };
 }

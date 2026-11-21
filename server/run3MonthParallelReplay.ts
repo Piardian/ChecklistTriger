@@ -7,7 +7,7 @@ import { universeCohort } from './universe';
 process.env.ENABLE_TELEMETRY = 'false';
 process.env.IS_REPLAY = 'true';
 
-const SYMBOLS = ['BTCUSD', 'ETHUSD', 'SOLUSD', 'LTCUSD', 'EURUSD', 'GBPUSD', 'XAUUSD'] as const;
+const SYMBOLS = ['BTCUSD', 'ETHUSD', 'SOLUSD', 'LTCUSD', 'EURUSD', 'GBPUSD', 'XAUUSD', 'USDJPY', 'USDCAD'] as const;
 const DATA_DIR = path.resolve('data', 'replay_1year');
 const OUT_DIR = path.resolve('evidence', 'replay_3months');
 
@@ -74,6 +74,7 @@ async function main(): Promise<void> {
   console.log('================================================================');
   console.log(`[3MonthParallelReplay] Starting 3-month backtest across ${SYMBOLS.length} symbols in PARALLEL...`);
   console.log(`[3MonthParallelReplay] Window: 2026-07-10 to 2026-10-10 (8,850 15m bars / symbol)`);
+  console.log(`[3MonthParallelReplay] Model: Begonya 0.0 CE + Dynamic Buffer + Reaction Guard`);
   console.log(`[3MonthParallelReplay] Symbols: ${SYMBOLS.join(', ')}`);
   console.log(`[3MonthParallelReplay] Parallel Cores: ${SYMBOLS.length} concurrent workers`);
   console.log('================================================================\n');
@@ -92,9 +93,11 @@ async function main(): Promise<void> {
   const summaryRows: any[] = [];
   let totalCandidates = 0;
   let totalTp = 0;
+  let totalBe = 0;
   let totalSl = 0;
   let totalExpired = 0;
   let totalUnresolved = 0;
+  let netR = 0;
 
   for (let i = 0; i < SYMBOLS.length; i++) {
     const symbol = SYMBOLS[i];
@@ -104,17 +107,21 @@ async function main(): Promise<void> {
       const session = res.value;
       const trades = session.trades ?? [];
       const tp = trades.filter((t: any) => t.outcomeStatus === 'TAKE_PROFIT').length;
+      const be = trades.filter((t: any) => t.outcomeStatus === 'BREAK_EVEN').length;
       const sl = trades.filter((t: any) => t.outcomeStatus === 'STOP_LOSS').length;
       const expired = trades.filter((t: any) => t.outcomeStatus === 'EXPIRED').length;
       const unresolved = trades.filter((t: any) => t.outcomeStatus === 'UNRESOLVED').length;
-      const resolved = tp + sl;
-      const wr = resolved > 0 ? ((tp / resolved) * 100).toFixed(1) + '%' : 'N/A';
+      const resolved = tp + be + sl;
+      const wr = resolved > 0 ? (((tp + be) / resolved) * 100).toFixed(1) + '%' : 'N/A';
+      const symNetR = (tp * 2.0) + (be * 0.5) - (sl * 1.0);
 
       totalCandidates += trades.length;
       totalTp += tp;
+      totalBe += be;
       totalSl += sl;
       totalExpired += expired;
       totalUnresolved += unresolved;
+      netR += symNetR;
 
       summaryRows.push({
         symbol,
@@ -122,10 +129,12 @@ async function main(): Promise<void> {
         steps: session.replayStepCount,
         candidates: trades.length,
         takeProfit: tp,
+        breakEven: be,
         stopLoss: sl,
         expired,
         unresolved,
         winRate: wr,
+        netR: symNetR.toFixed(1) + 'R',
       });
     } else {
       console.error(`[3MonthParallelReplay] Symbol ${symbol} failed:`, res.reason);
@@ -140,15 +149,21 @@ async function main(): Promise<void> {
   const finalReport = {
     reportVersion: 1,
     timeframe: '3_MONTHS (2026-07-10 to 2026-10-10)',
+    model: 'Begonya 0.0 CE + Dynamic Buffer + Reaction Shield',
     symbols: summaryRows,
     aggregate: {
       totalSymbols: SYMBOLS.length,
       totalCandidates,
       totalTakeProfit: totalTp,
+      totalBreakEven: totalBe,
       totalStopLoss: totalSl,
       totalExpired,
       totalUnresolved,
-      resolvedWinRate: (totalTp + totalSl) > 0 ? ((totalTp / (totalTp + totalSl)) * 100).toFixed(1) + '%' : 'N/A',
+      resolvedTrades: totalTp + totalBe + totalSl,
+      resolvedWinRate: (totalTp + totalBe + totalSl) > 0
+        ? (((totalTp + totalBe) / (totalTp + totalBe + totalSl)) * 100).toFixed(1) + '%'
+        : '0.0%',
+      netR: (netR >= 0 ? '+' : '') + netR.toFixed(1) + 'R',
       executionDurationSeconds: durationSec,
     },
   };
@@ -156,10 +171,12 @@ async function main(): Promise<void> {
   const reportPath = path.join(OUT_DIR, 'historical-market-replay-3months-report.json');
   fs.writeFileSync(reportPath, JSON.stringify(finalReport, null, 2), 'utf8');
 
-  console.log('================== 3-MONTH REPLAY SUMMARY ==================');
+  console.log('================================================================');
+  console.log('🌺 CLT 3 AYLIK REPLAY SONUÇLARI (Begonya 0.0 CE Modeli) 🌺');
+  console.log('================================================================');
+  console.log(JSON.stringify(finalReport.aggregate, null, 2));
+  console.log('\nSymbol Breakdown:');
   console.table(summaryRows);
-  console.log('AGGREGATE:', JSON.stringify(finalReport.aggregate, null, 2));
-  console.log(`\nSaved master report to: ${reportPath}`);
 }
 
 main().catch(err => {

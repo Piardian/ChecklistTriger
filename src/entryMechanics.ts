@@ -29,6 +29,7 @@ export interface CeEntryCalculationOptions {
 
 /**
  * Calculates asset-calibrated dynamic stop buffer based on asset class and POI zone width.
+ * Calibrated strictly to Begonya 0.0 standard (zoneWidth * 0.15 multi-floor).
  */
 export function calculateDynamicStopBuffer(symbol: string, zoneLow: number, zoneHigh: number): number {
   const assetClass = detectAssetClass(symbol);
@@ -38,35 +39,36 @@ export function calculateDynamicStopBuffer(symbol: string, zoneLow: number, zone
 
   switch (assetClass) {
     case 'FOREX':
-      // 2.0 pips base, scales up to 10% of zone width, capped at 3.5 pips
-      return Math.min(3.5 * pip, Math.max(2.0 * pip, zoneWidth * 0.10));
+      // 2.0 pips base, scales up to 15% of zone width, capped at 4.0 pips (Begonya 0.0 standard)
+      return Math.min(4.0 * pip, Math.max(2.0 * pip, zoneWidth * 0.15));
     case 'FOREX_JPY':
-      return Math.min(4.0 * pip, Math.max(2.5 * pip, zoneWidth * 0.10));
+      return Math.min(4.5 * pip, Math.max(2.5 * pip, zoneWidth * 0.15));
     case 'COMMODITY':
       if (upper.startsWith('XAU')) {
-        return Math.max(1.50, zoneWidth * 0.10);
+        return Math.max(1.80, zoneWidth * 0.15);
       }
-      return Math.max(0.15, zoneWidth * 0.10);
+      return Math.max(0.20, zoneWidth * 0.15);
     case 'INDEX':
-      return Math.max(10.0, zoneWidth * 0.10);
+      return Math.max(12.0, zoneWidth * 0.15);
     case 'CRYPTO':
       if (upper.startsWith('BTC')) {
-        return Math.max(35.0, zoneWidth * 0.10);
+        return Math.max(40.0, zoneWidth * 0.15);
       }
       if (upper.startsWith('ETH')) {
-        return Math.max(3.50, zoneWidth * 0.10);
+        return Math.max(4.00, zoneWidth * 0.15);
       }
       if (upper.startsWith('SOL')) {
-        return Math.max(0.35, zoneWidth * 0.10);
+        return Math.max(0.40, zoneWidth * 0.15);
       }
-      return Math.max(pip * 5, zoneWidth * 0.10);
+      return Math.max(pip * 6, zoneWidth * 0.15);
     default:
-      return Math.max(2.0 * pip, zoneWidth * 0.10);
+      return Math.max(2.0 * pip, zoneWidth * 0.15);
   }
 }
 
 /**
  * SMC Model A: 50% Consequent Encroachment (Equilibrium / Midpoint) + Dynamic Stop Plan
+ * Integrated with Begonya 0.0 multi-floor buffer, minimum risk distance & sanity guards.
  */
 export function calculateCeEntry(params: CeEntryCalculationOptions): CeEntryPlan {
   const { direction, zoneLow, zoneHigh, symbol } = params;
@@ -84,8 +86,16 @@ export function calculateCeEntry(params: CeEntryCalculationOptions): CeEntryPlan
     ? zoneLow + zoneWidth * 0.5
     : (isLong ? zoneHigh : zoneLow);
 
-  const stopPrice = isLong ? zoneLow - buffer : zoneHigh + buffer;
-  const riskDistance = Math.abs(entryPrice - stopPrice);
+  let stopPrice = isLong ? zoneLow - buffer : zoneHigh + buffer;
+  let riskDistance = Math.abs(entryPrice - stopPrice);
+
+  // Begonya 0.0 Minimum Risk Shield:
+  // Prevents over-compressed stops that get stopped out by normal spread noise
+  const minRisk = Math.max(pip * 3.0, zoneWidth * 0.20);
+  if (riskDistance < minRisk) {
+    riskDistance = minRisk;
+    stopPrice = isLong ? entryPrice - riskDistance : entryPrice + riskDistance;
+  }
 
   const tp1Price = isLong ? entryPrice + riskDistance * 1.0 : entryPrice - riskDistance * 1.0;
   const tp2Price = isLong ? entryPrice + riskDistance * 2.0 : entryPrice - riskDistance * 2.0;
@@ -469,4 +479,45 @@ export function evaluate1mUnicornSniperEntry(
     has1mBreaker: detectedBreaker,
     has1mIfvg: detectedIfvg,
   };
+}
+
+export const DEFAULT_MIN_RISK_ATR_RATIO = 0.7;
+
+export function getMinRiskPercentForSymbol(symbol: string): number {
+  const assetClass = detectAssetClass(symbol);
+  if (assetClass === 'CRYPTO') return 0.25;
+  if (assetClass === 'COMMODITY' || assetClass === 'INDEX') return 0.10;
+  return 0.05;
+}
+
+/**
+ * Rejects setups whose midpoint-to-stop risk distance is below the greater of:
+ * 1) 0.70x 15m ATR (dynamic volatility noise floor), or
+ * 2) the asset class structural spread/wick noise floor (prevents tiny paper stops during low-vol hours).
+ */
+export function isRiskBelowAtrNoiseFloor(
+  symbol: string,
+  direction: 'long' | 'short',
+  zoneLow: number,
+  zoneHigh: number,
+  atrPips: number | null | undefined,
+  minRiskAtrRatio = DEFAULT_MIN_RISK_ATR_RATIO
+): boolean {
+  const plan = calculateCeEntry({
+    symbol,
+    direction,
+    zoneLow,
+    zoneHigh,
+    entryModel: 'midpoint',
+    dynamicBuffer: true,
+  });
+  const minPctFloor = plan.entryPrice > 0
+    ? plan.entryPrice * (getMinRiskPercentForSymbol(symbol) / 100)
+    : 0;
+  const atrRaw = atrPips !== null && atrPips !== undefined && Number.isFinite(atrPips) && atrPips > 0
+    ? atrPips * getPipSize(symbol)
+    : 0;
+  const atrFloor = atrRaw * minRiskAtrRatio;
+  const requiredRisk = Math.max(minPctFloor, atrFloor);
+  return requiredRisk > 0 && plan.riskDistance < requiredRisk;
 }

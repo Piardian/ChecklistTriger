@@ -66,6 +66,13 @@ function main(): void {
       respectMarketWindow: true,
       respectKillzone: true,
       recordEvidence: false,
+      outcomeOptions: {
+        entryMode: 'midpoint',
+        dynamicBuffer: true,
+        requireReaction: true,
+        breakEvenTriggerR: 1.0,
+        targetRMultiple: 2.0,
+      },
     }
   );
 

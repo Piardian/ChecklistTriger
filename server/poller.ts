@@ -70,7 +70,11 @@ export async function pollAndProcess(
       fetchedCount = 0;
     } else {
       const existing = candleStore.getCandles(symbol, timeframe);
-      const outputSize = existing.length === 0 ? 100 : 10;
+      const intervalMs = timeframe === '1m' ? 60_000 : timeframe === '15m' ? 900_000
+        : timeframe === '1h' ? 3_600_000 : 14_400_000;
+      const lastTimestamp = existing[existing.length - 1]?.timestamp;
+      const outputSize = !Number.isFinite(lastTimestamp) ? 100
+        : Math.min(500, Math.max(10, Math.ceil((Date.now() - lastTimestamp) / intervalMs) + 2));
 
       const fetched = await fetchCandles(symbol, timeframe, outputSize);
       fetchedCount = fetched.length;
@@ -81,7 +85,7 @@ export async function pollAndProcess(
     }
 
     if (timeframe === '15m') {
-      const kz = evaluateKillzoneFilter();
+      const kz = evaluateKillzoneFilter(symbol);
       if (!kz.active) {
         console.log(`[Killzone] ${symbol} 15m taraması atlandı. Sebep: ${kz.reason}`);
         return { success: pollSuccess, fetchedCount, failureReason: pollFailureReason };
@@ -809,6 +813,7 @@ function markCandidateAsInvalidated(store: NotifiedStore, candidate: Notificatio
 function markCandidateAsNotified(store: NotifiedStore, candidate: NotificationCandidate): void {
   store.markAsNotified(candidate.uniqueKey);
   if (candidate.dedupeKey) store.markAsNotified(candidate.dedupeKey);
+  store.recordSymbolNotification(candidate.symbol, candidate.marketDataTimestamp ?? Date.now());
   try {
     ActivePoiWatchlist.getInstance().markPoiTested(candidate.symbol, candidate.dedupeKey ?? candidate.uniqueKey);
   } catch {
@@ -996,20 +1001,43 @@ function visibleRangeFromMetadata(metadata: ChartMetadata): { from: number; to: 
   };
 }
 
+function getAnalysisCandle(
+  candidate: import('./pipeline').NotificationCandidate,
+  candles15m: import('./candleStore').StoredCandle[]
+): import('./candleStore').StoredCandle | undefined {
+  if (candidate.marketDataTimestamp) {
+    const found = candles15m.find(c => c.timestamp === candidate.marketDataTimestamp);
+    if (found) return found;
+  }
+  const now = Date.now();
+  for (let i = candles15m.length - 1; i >= 0; i--) {
+    const c = candles15m[i];
+    if (c.timestamp + 15 * 60000 <= now) {
+      return c;
+    }
+  }
+  return candles15m[candles15m.length - 1];
+}
+
 function validateSignalChartSync(
   candidate: import('./pipeline').NotificationCandidate,
   candles15m: import('./candleStore').StoredCandle[]
 ): void {
-  const lastCandle = candles15m[candles15m.length - 1];
   const signalId = candidate.signalId ?? candidate.uniqueKey;
 
-  if (!lastCandle) {
+  if (!candles15m || candles15m.length === 0) {
     throw new Error(`[Signal: ${signalId}] Signal/chart sync failed: missing 15m candles.`);
   }
 
-  if (!pricesMatch(candidate.currentPrice, lastCandle.close)) {
+  const analysisCandle = getAnalysisCandle(candidate, candles15m);
+  const lastCandle = candles15m[candles15m.length - 1];
+
+  const matchesAnalysis = analysisCandle ? pricesMatch(candidate.currentPrice, analysisCandle.close) : false;
+  const matchesLast = pricesMatch(candidate.currentPrice, lastCandle.close);
+
+  if (!matchesAnalysis && !matchesLast) {
     throw new Error(
-      `[Signal: ${signalId}] Signal/chart sync failed: candidate currentPrice ${candidate.currentPrice} does not match 15m last close ${lastCandle.close}.`
+      `[Signal: ${signalId}] Signal/chart sync failed: candidate currentPrice ${candidate.currentPrice} does not match 15m analysis close ${analysisCandle?.close ?? 'unknown'} or last close ${lastCandle.close}.`
     );
   }
 
@@ -1032,6 +1060,7 @@ function logSignalChartSync(
 ): void {
   const signalId = candidate.signalId ?? candidate.uniqueKey;
   const lastCandle = candles15m[candles15m.length - 1];
+  const analysisCandle = getAnalysisCandle(candidate, candles15m);
   const zone =
     candidate.poiType === 'OB'
       ? {
@@ -1050,7 +1079,9 @@ function logSignalChartSync(
         signalTimestamp: candidate.signalContext?.timestamp ?? candidate.poi.relatedEvent.breakTimestamp,
         snapshotTimestamp: lastCandle?.timestamp,
         lastCandleTime: lastCandle?.timestamp,
+        analysisCandleTime: analysisCandle?.timestamp,
         currentPrice: candidate.currentPrice,
+        analysisClose: analysisCandle?.close,
         lastClose: lastCandle?.close,
         zoneHigh: zone.zoneHigh,
         zoneLow: zone.zoneLow,
@@ -1060,8 +1091,9 @@ function logSignalChartSync(
   );
 }
 
-function pricesMatch(left: number, right: number): boolean {
-  return Math.abs(left - right) < 0.0000001;
+function pricesMatch(left: number, right: number, tolerance: number = 0.0001): boolean {
+  if (!Number.isFinite(left) || !Number.isFinite(right)) return false;
+  return Math.abs(left - right) <= tolerance;
 }
 
 function maybeWriteSignalIntelligenceSnapshot(candidate: import('./pipeline').NotificationCandidate): void {

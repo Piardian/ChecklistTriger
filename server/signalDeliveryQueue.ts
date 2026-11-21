@@ -5,6 +5,7 @@ import type { NotificationCandidate } from './pipeline';
 import type { SignalBenchmark } from '../src/signalBenchmark';
 import { recordDeliveryQueueTelemetry } from './telemetry';
 import { UNIVERSE_VERSION, universeCohort } from './universe';
+import { atomicWriteFileSync } from './atomicFile';
 
 export type DeliveryQueueState =
   | 'QUEUED'
@@ -315,11 +316,8 @@ export class SignalDeliveryQueue {
   }
 
   private persist(): void {
-    fs.mkdirSync(this.dataDir, { recursive: true });
     const filePath = this.filePath();
-    const tmp = `${filePath}.tmp`;
-    fs.writeFileSync(tmp, JSON.stringify([...this.items.values()], null, 2), 'utf8');
-    fs.renameSync(tmp, filePath);
+    atomicWriteFileSync(filePath, JSON.stringify([...this.items.values()], null, 2), 'utf8');
   }
 
   private telemetry(item: QueuedSignalDelivery, event: DeliveryQueueState): void {

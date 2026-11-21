@@ -140,8 +140,8 @@ export function extractCandidateDisplay(candidate: NotificationCandidate) {
   const stopLossText = tradeDirection === 'long'
     ? `${formatPrice(invalidationStop, candidate.symbol)} (-1.0R / ${riskPips} pip risk - Bölge Altı)`
     : `${formatPrice(invalidationStop, candidate.symbol)} (-1.0R / ${riskPips} pip risk - Bölge Üstü)`;
-  const tp1Text = `${formatPrice(tp1Price, candidate.symbol)} (+1.0R | Stop Maliyete / BE)`;
-  const tp2Text = `${formatPrice(tp2Price, candidate.symbol)} (+2.0R | Ana Hedef)`;
+  const tp1Text = `${formatPrice(tp1Price, candidate.symbol)} (+1.0R | %50 Kâr Alımı + Stop Maliyete / BE)`;
+  const tp2Text = `${formatPrice(tp2Price, candidate.symbol)} (+2.0R | Kalan %50 Ana Hedef)`;
   const tp3Text = `${formatPrice(tp3Price, candidate.symbol)} (${tp3Label})`;
 
   return Object.freeze({

@@ -1,4 +1,5 @@
 import * as fs from 'fs';
+import * as os from 'os';
 import * as path from 'path';
 import type { Candle, OrderBlock, FVG } from '../src/types';
 import type { Symbol } from './universe';
@@ -66,6 +67,8 @@ export interface ShadowTrackedRecord {
   barsHeld: number;
   maximumFavorableExcursion: number;
   maximumAdverseExcursion: number;
+  breakEvenArmed?: boolean;
+  partialTaken?: boolean;
   outcome?: ShadowOutcomeType;
   realizedR?: number;
   exitTimestamp?: number;
@@ -143,11 +146,14 @@ export class ShadowCohortTracker {
   private readonly completedEvidenceFile: string;
   private readonly reportFile: string;
   private readonly maxHoldBars = 32;
-  private readonly entryWindowBars = 16;
+  private readonly entryWindowBars = 288; // 72 market hours (288 * 15m), weekends excluded
+  private readonly persistToDisk: boolean;
 
   constructor(baseDir?: string) {
-    const dataDir = baseDir ?? path.resolve(process.env.DATA_DIR ?? 'data');
-    const researchDir = baseDir ? dataDir : path.resolve('evidence', 'research');
+    const isReplay = !baseDir && process.env.IS_REPLAY === 'true';
+    this.persistToDisk = !isReplay;
+    const dataDir = baseDir ?? (isReplay ? path.join(os.tmpdir(), 'smc_shadow_replay') : path.resolve(process.env.DATA_DIR ?? 'data'));
+    const researchDir = (baseDir || process.env.DATA_DIR || isReplay) ? dataDir : path.resolve('evidence', 'research');
     this.stateFile = path.join(dataDir, 'shadow_cohort_ledger.json');
     this.completedEvidenceFile = path.join(researchDir, 'shadow_completed_outcomes.jsonl');
     this.reportFile = path.join(dataDir, 'shadow_analytics_report.json');
@@ -235,6 +241,8 @@ export class ShadowCohortTracker {
       barsHeld: 0,
       maximumFavorableExcursion: 0,
       maximumAdverseExcursion: 0,
+      breakEvenArmed: false,
+      partialTaken: false,
       confirmationHypothesis: {
         directBlowoutWithoutReaction: false,
         demonstratedZoneRejection: false,
@@ -260,11 +268,22 @@ export class ShadowCohortTracker {
 
       // 1. WAITING FOR RETEST ENTRY
       if (record.status === 'WAITING_ENTRY') {
-        const entrySearchLimit = Math.min(this.entryWindowBars, relevantCandles.length);
         let foundEntryIndex = -1;
+        let marketBarsCount = 0;
+        let expiredAtCandleIndex = -1;
 
-        for (let i = 0; i < entrySearchLimit; i++) {
+        for (let i = 0; i < relevantCandles.length; i++) {
           const c = relevantCandles[i];
+          const d = new Date(c.timestamp);
+          const day = d.getUTCDay();
+          if (day === 0 || day === 6) continue; // Skip weekends
+
+          marketBarsCount++;
+          if (marketBarsCount > this.entryWindowBars) {
+            expiredAtCandleIndex = Math.max(0, i - 1);
+            break;
+          }
+
           // Zone touch: price touches entry zone
           const touched = record.tradeDirection === 'long'
             ? c.low <= record.entryPrice
@@ -281,13 +300,14 @@ export class ShadowCohortTracker {
           record.entryTriggeredAt = relevantCandles[foundEntryIndex].timestamp;
           record.entryBarIndex = foundEntryIndex;
           changed = true;
-        } else if (relevantCandles.length >= this.entryWindowBars) {
+        } else if (marketBarsCount >= this.entryWindowBars) {
           // Entry window expired without retest
+          const exitIdx = expiredAtCandleIndex >= 0 ? expiredAtCandleIndex : Math.max(0, relevantCandles.length - 1);
           record.status = 'COMPLETED';
           record.outcome = 'EXPIRED';
           record.realizedR = 0;
-          record.exitTimestamp = relevantCandles[this.entryWindowBars - 1].timestamp;
-          record.exitReason = 'ENTRY_WINDOW_EXPIRED';
+          record.exitTimestamp = relevantCandles[exitIdx].timestamp;
+          record.exitReason = 'ENTRY_WINDOW_EXPIRED (72h market time)';
           changed = true;
           this.archiveCompleted(record);
           updated.push(record);
@@ -320,20 +340,33 @@ export class ShadowCohortTracker {
             record.confirmationHypothesis.demonstratedZoneRejection = true;
           }
 
+          // +1.0R Break-Even trigger (full position rides to full targetR on TP)
+          if (favorableR >= 1.0) {
+            record.breakEvenArmed = true;
+          }
+
+          const effectiveStop = record.breakEvenArmed ? record.entryPrice : record.stopPrice;
+
           const hitStop = record.tradeDirection === 'long'
-            ? c.low <= record.stopPrice
-            : c.high >= record.stopPrice;
+            ? c.low <= effectiveStop
+            : c.high >= effectiveStop;
           const hitTarget = record.tradeDirection === 'long'
             ? c.high >= record.targetPrice
             : c.low <= record.targetPrice;
 
-          // Conservative resolution on conflict: Stop Loss first
+          // Conservative resolution on conflict: Stop Loss / BE first
           if (hitStop) {
             record.status = 'COMPLETED';
-            record.outcome = 'SL';
-            record.realizedR = -1.0;
+            if (record.breakEvenArmed) {
+              record.outcome = 'BE';
+              record.realizedR = 0.0;
+              record.exitReason = 'BREAK_EVEN_AFTER_1R';
+            } else {
+              record.outcome = 'SL';
+              record.realizedR = -1.0;
+              record.exitReason = 'STOP_LOSS_REACHED';
+            }
             record.exitTimestamp = c.timestamp;
-            record.exitReason = 'STOP_LOSS_REACHED';
 
             // Check if this was a direct blowout (SL hit immediately with zero favorable reaction)
             if (!record.confirmationHypothesis.demonstratedZoneRejection && offset <= 1) {
@@ -342,7 +375,7 @@ export class ShadowCohortTracker {
               record.confirmationHypothesis.simulated1MR = 0; // Loss was avoided!
             } else {
               record.confirmationHypothesis.simulated1MStatus = 'CONFIRMED_ENTERED';
-              record.confirmationHypothesis.simulated1MR = -1.0;
+              record.confirmationHypothesis.simulated1MR = record.realizedR;
             }
 
             changed = true;
@@ -360,8 +393,7 @@ export class ShadowCohortTracker {
 
             if (record.confirmationHypothesis.demonstratedZoneRejection) {
               record.confirmationHypothesis.simulated1MStatus = 'CONFIRMED_ENTERED';
-              // Slightly reduced R due to confirmation latency (e.g. 1.8R instead of 2.0R)
-              record.confirmationHypothesis.simulated1MR = Math.max(1.0, record.targetR - 0.2);
+              record.confirmationHypothesis.simulated1MR = Math.max(1.0, record.realizedR - 0.1);
             } else {
               // Reached target without sustained zone reaction (quick wick & run)
               record.confirmationHypothesis.simulated1MStatus = 'MISSED_MOVE';
@@ -385,11 +417,11 @@ export class ShadowCohortTracker {
 
           record.status = 'COMPLETED';
           record.outcome = 'EXPIRED';
-          record.realizedR = endR;
+          record.realizedR = record.partialTaken ? (0.5 * 1.0 + 0.5 * endR) : endR;
           record.exitTimestamp = exitCandle.timestamp;
           record.exitReason = 'MAX_HOLD_BARS_EXPIRED';
           record.confirmationHypothesis.simulated1MStatus = 'CONFIRMED_ENTERED';
-          record.confirmationHypothesis.simulated1MR = endR;
+          record.confirmationHypothesis.simulated1MR = record.realizedR;
 
           changed = true;
           this.archiveCompleted(record);
@@ -413,6 +445,7 @@ export class ShadowCohortTracker {
   private archiveCompleted(record: ShadowTrackedRecord): void {
     try {
       this.completedRecords.push(record);
+      if (!this.persistToDisk) return;
       fs.mkdirSync(path.dirname(this.completedEvidenceFile), { recursive: true });
       fs.appendFileSync(this.completedEvidenceFile, JSON.stringify(record) + '\n', 'utf8');
     } catch {
@@ -548,11 +581,12 @@ export class ShadowCohortTracker {
       oneMinuteConfirmationSimulation,
     };
 
-    try {
-      fs.mkdirSync(path.dirname(this.reportFile), { recursive: true });
-      fs.writeFileSync(this.reportFile, JSON.stringify(report, null, 2), 'utf8');
-    } catch {
-      // Best-effort write
+    if (this.persistToDisk) {
+      try {
+        this.writeFileAtomic(this.reportFile, JSON.stringify(report, null, 2));
+      } catch {
+        // Best-effort write
+      }
     }
 
     return report;
@@ -567,6 +601,8 @@ export class ShadowCohortTracker {
   }
 
   private load(): void {
+    if (!this.persistToDisk) return;
+
     if (fs.existsSync(this.stateFile)) {
       try {
         const raw = fs.readFileSync(this.stateFile, 'utf8');
@@ -587,11 +623,17 @@ export class ShadowCohortTracker {
 
     if (fs.existsSync(this.completedEvidenceFile)) {
       try {
+        const seenCompletedIds = new Set<string>(this.completedRecords.map(c => c.recordId));
         const lines = fs.readFileSync(this.completedEvidenceFile, 'utf8').split('\n').filter(Boolean);
         for (const line of lines) {
-          const item = JSON.parse(line) as ShadowTrackedRecord;
-          if (item && item.recordId && !this.completedRecords.some(c => c.recordId === item.recordId)) {
-            this.completedRecords.push(item);
+          try {
+            const item = JSON.parse(line) as ShadowTrackedRecord;
+            if (item && item.recordId && !seenCompletedIds.has(item.recordId)) {
+              seenCompletedIds.add(item.recordId);
+              this.completedRecords.push(item);
+            }
+          } catch {
+            // Skip malformed JSONL line
           }
         }
       } catch {
@@ -601,13 +643,45 @@ export class ShadowCohortTracker {
   }
 
   private persist(): void {
+    if (!this.persistToDisk) return;
     try {
-      fs.mkdirSync(path.dirname(this.stateFile), { recursive: true });
-      const temp = `${this.stateFile}.${process.pid}.${Date.now()}.tmp`;
-      fs.writeFileSync(temp, JSON.stringify([...this.records.values()], null, 2), 'utf8');
-      fs.renameSync(temp, this.stateFile);
+      this.writeFileAtomic(this.stateFile, JSON.stringify([...this.records.values()], null, 2));
     } catch {
       // Best-effort persistence
+    }
+  }
+
+  private writeFileAtomic(targetPath: string, content: string): void {
+    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+    const temp = `${targetPath}.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}.tmp`;
+    try {
+      fs.writeFileSync(temp, content, 'utf8');
+      const maxAttempts = 4;
+      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        try {
+          fs.renameSync(temp, targetPath);
+          return;
+        } catch (err) {
+          const code = (err as NodeJS.ErrnoException)?.code;
+          if ((code === 'EBUSY' || code === 'EPERM' || code === 'EACCES') && attempt < maxAttempts) {
+            const deadline = Date.now() + attempt * 10;
+            while (Date.now() < deadline) {
+              // Brief backoff for Windows file handle contention
+            }
+            continue;
+          }
+          fs.copyFileSync(temp, targetPath);
+          return;
+        }
+      }
+    } finally {
+      try {
+        if (fs.existsSync(temp)) {
+          fs.unlinkSync(temp);
+        }
+      } catch {
+        // Best-effort temp cleanup
+      }
     }
   }
 }

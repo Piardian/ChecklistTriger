@@ -22,6 +22,7 @@ import { SignalBenchmark, createPendingSignalBenchmark } from '../src/signalBenc
 import { NoopSignalRepository, SignalRepository } from '../src/signalRepository';
 import { defaultMarketDataOutcomeTracker } from '../src/signalOutcomeTracker';
 import { NotificationCandidate } from './pipeline';
+import { publishMegalordEntryIntent } from './megalordEntryBridge';
 
 export interface RuntimeExecutionPipelineResult {
   readonly decisionReport: DecisionReport;
@@ -143,6 +144,7 @@ export function runRuntimeExecutionPipeline(
   // Register only after the signal context has been created. The tracker evaluates
   // subsequent 15M market data; it does not treat the current signal candle as future data.
   if (firstRisk?.evaluation.executionAllowed) {
+    publishMegalordEntryIntent(candidate);
     defaultMarketDataOutcomeTracker.register({
       ...candidate,
       signalContext,

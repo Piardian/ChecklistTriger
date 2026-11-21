@@ -44,7 +44,7 @@ export class ActivePoiWatchlist {
 
   /**
    * Intraday / Swing POI Watchlist TTL (24 Hours).
-   * After 24 hours of market time without retest, intraday momentum context has shifted.
+   * After 24 hours without retest, short-horizon watchlist priority decays.
    */
   public static readonly DEFAULT_TTL_MS = 24 * 60 * 60 * 1000;
 

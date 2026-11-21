@@ -3,6 +3,9 @@ import {
   calculateDynamicStopBuffer,
   isSliceThroughCandle,
   evaluateEntryCandleReaction,
+  DEFAULT_MIN_RISK_ATR_RATIO,
+  getMinRiskPercentForSymbol,
+  isRiskBelowAtrNoiseFloor,
 } from '../src/entryMechanics';
 import { evaluateOutcome, buildResearchOutcomePlan } from '../src/signalOutcomeTracker';
 import type { Candle } from '../src/types';
@@ -193,6 +196,33 @@ describe('SMC Model A Entry Mechanics (CLT / swing-bos-core)', () => {
       const result = evaluateOutcome(candidate, future, { entryWindowBars: 4, maxHoldBars: 8 });
       // Should not enter since candle opened past stop loss
       expect(result.entryTriggeredAt).toBeNull();
+    });
+  });
+
+  describe('ATR and asset-class structural noise floor (isRiskBelowAtrNoiseFloor)', () => {
+    test('returns expected asset-class minimum risk percentages', () => {
+      expect(DEFAULT_MIN_RISK_ATR_RATIO).toBe(0.7);
+      expect(getMinRiskPercentForSymbol('EURUSD')).toBe(0.05);
+      expect(getMinRiskPercentForSymbol('USDJPY')).toBe(0.05);
+      expect(getMinRiskPercentForSymbol('XAUUSD')).toBe(0.10);
+      expect(getMinRiskPercentForSymbol('NAS100')).toBe(0.10);
+      expect(getMinRiskPercentForSymbol('BTCUSD')).toBe(0.25);
+    });
+
+    test('rejects tight EURUSD setups below 0.70x ATR and accepts sufficiently wide setups', () => {
+      // Midpoint = 1.0848, stop = 1.0846 - 0.0002 = 1.0844 -> risk = 4 pips < 0.70 * 12 (8.4 pips)
+      expect(isRiskBelowAtrNoiseFloor('EURUSD', 'long', 1.0846, 1.0850, 12)).toBe(true);
+      // Midpoint = 1.0840, stop = 1.0830 - 0.0002 = 1.0828 -> risk = 12 pips >= 8.4 pips
+      expect(isRiskBelowAtrNoiseFloor('EURUSD', 'long', 1.0830, 1.0850, 12)).toBe(false);
+    });
+
+    test('enforces crypto and metal percent floors even when atrPips is null or tiny', () => {
+      // BTCUSD @ ~70,000 -> 0.25% floor = 175
+      expect(isRiskBelowAtrNoiseFloor('BTCUSD', 'long', 69950, 70000, null)).toBe(true);
+      expect(isRiskBelowAtrNoiseFloor('BTCUSD', 'long', 69600, 70000, null)).toBe(false);
+      // XAUUSD @ ~2,500 -> 0.10% floor = 2.5
+      expect(isRiskBelowAtrNoiseFloor('XAUUSD', 'short', 2500, 2501, 2)).toBe(true);
+      expect(isRiskBelowAtrNoiseFloor('XAUUSD', 'short', 2500, 2508, 2)).toBe(false);
     });
   });
 });
