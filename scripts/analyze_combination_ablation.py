@@ -186,9 +186,9 @@ def selected_rows(rows: list[dict[str, Any]], combo: tuple[str, ...], poi_type: 
 def analyze(input_path: Path, output_path: Path) -> dict[str, Any]:
     rows = load_rows(input_path)
     timestamps = [r["_detected_ms"] for r in rows]
-    split_index = max(1, min(len(timestamps) - 1, int(len(timestamps) * 0.70)))
-    split_ts = timestamps[split_index]
+    min_ts = min(timestamps)
     max_ts = max(timestamps)
+    split_ts = min_ts + int((max_ts - min_ts) * 0.70)
 
     # Train outcomes must also close before the discovery/holdout boundary.
     train_all = [
