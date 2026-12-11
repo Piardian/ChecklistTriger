@@ -1,0 +1,475 @@
+{
+  "metadata": {
+    "reportTitle": "V1 Filter Out-Of-Sample Validation & Canonical Replication",
+    "executionTimestamp": "2026-09-18T21:24:25.565Z",
+    "engine": "Canonical Historical Replay Single-Pass Multi-Ablation",
+    "datasetUniverse": "27 Instruments (FX Majors, Crosses, Indices, Crypto, Commodities)",
+    "total15mBars": 15265,
+    "qualityAuditStatus": "PASS (0 duplicates, 0 misordered, 0 invalid OHLC, 0 synthetic)",
+    "timeSplit": {
+      "splitType": "Strict Chronological",
+      "splitDate": "2026-09-16T00:00:00.000Z",
+      "development": {
+        "range": "2026-08-17T12:45:00.000Z to 2026-09-16T00:00:00.000Z",
+        "baseline": {
+          "totalCandidates": 7,
+          "resolved": 7,
+          "unresolved": 0,
+          "tp": 1,
+          "stop": 2,
+          "expired": 4,
+          "terminalN": 3,
+          "winRate": "33.3%",
+          "netR": 0,
+          "averageR": "0.00",
+          "medianR": 0,
+          "maxDrawdown": 2
+        }
+      },
+      "outOfSample": {
+        "range": "2026-09-16T00:00:00.000Z to 2026-09-18T21:00:00.000Z",
+        "baseline": {
+          "totalCandidates": 8,
+          "resolved": 5,
+          "unresolved": 3,
+          "tp": 0,
+          "stop": 2,
+          "expired": 3,
+          "terminalN": 2,
+          "winRate": "0.0%",
+          "netR": -2,
+          "averageR": "-1.00",
+          "medianR": 0,
+          "maxDrawdown": 2
+        }
+      }
+    }
+  },
+  "comparisonTable": [
+    {
+      "rule": "BASELINE",
+      "development": {
+        "totalCandidates": 7,
+        "addedCandidates": 0,
+        "tp": 1,
+        "stop": 2,
+        "netR": 0,
+        "deltaNetR": 0
+      },
+      "outOfSample": {
+        "totalCandidates": 8,
+        "addedCandidates": 0,
+        "tp": 0,
+        "stop": 2,
+        "netR": -2,
+        "deltaNetR": 0,
+        "terminalN": 2
+      },
+      "signDirection": "NO_EFFECT",
+      "replicationStatus": "BASELINE_CONTROL",
+      "sampleClassification": "VERY_SMALL_SAMPLE",
+      "finalEvidenceStatus": "BASELINE_CONTROL"
+    },
+    {
+      "rule": "NO_TTL",
+      "development": {
+        "totalCandidates": 7,
+        "addedCandidates": 0,
+        "tp": 1,
+        "stop": 2,
+        "netR": 0,
+        "deltaNetR": 0
+      },
+      "outOfSample": {
+        "totalCandidates": 9,
+        "addedCandidates": 1,
+        "tp": 0,
+        "stop": 2,
+        "netR": -2,
+        "deltaNetR": 0,
+        "terminalN": 2
+      },
+      "signDirection": "NO_EFFECT",
+      "replicationStatus": "NO_EFFECT",
+      "sampleClassification": "VERY_SMALL_SAMPLE",
+      "finalEvidenceStatus": "NO_EFFECT"
+    },
+    {
+      "rule": "NO_4H_DIRECTION",
+      "development": {
+        "totalCandidates": 14,
+        "addedCandidates": 9,
+        "tp": 0,
+        "stop": 3,
+        "netR": -3,
+        "deltaNetR": -3
+      },
+      "outOfSample": {
+        "totalCandidates": 13,
+        "addedCandidates": 5,
+        "tp": 0,
+        "stop": 5,
+        "netR": -5,
+        "deltaNetR": -3,
+        "terminalN": 5
+      },
+      "signDirection": "SAME_DIRECTION",
+      "replicationStatus": "REPLICATED",
+      "sampleClassification": "VERY_SMALL_SAMPLE",
+      "finalEvidenceStatus": "INSUFFICIENT_SAMPLE (Observed: REPLICATED)"
+    },
+    {
+      "rule": "NO_DISPLACEMENT",
+      "development": {
+        "totalCandidates": 12,
+        "addedCandidates": 5,
+        "tp": 1,
+        "stop": 4,
+        "netR": -2,
+        "deltaNetR": -2
+      },
+      "outOfSample": {
+        "totalCandidates": 14,
+        "addedCandidates": 8,
+        "tp": 2,
+        "stop": 4,
+        "netR": 0,
+        "deltaNetR": 2,
+        "terminalN": 6
+      },
+      "signDirection": "OPPOSITE_DIRECTION",
+      "replicationStatus": "OPPOSITE",
+      "sampleClassification": "VERY_SMALL_SAMPLE",
+      "finalEvidenceStatus": "INSUFFICIENT_SAMPLE (Observed: OPPOSITE)"
+    },
+    {
+      "rule": "NO_DISTANCE",
+      "development": {
+        "totalCandidates": 7,
+        "addedCandidates": 0,
+        "tp": 1,
+        "stop": 2,
+        "netR": 0,
+        "deltaNetR": 0
+      },
+      "outOfSample": {
+        "totalCandidates": 12,
+        "addedCandidates": 4,
+        "tp": 0,
+        "stop": 3,
+        "netR": -3,
+        "deltaNetR": -1,
+        "terminalN": 3
+      },
+      "signDirection": "OPPOSITE_DIRECTION",
+      "replicationStatus": "OPPOSITE",
+      "sampleClassification": "VERY_SMALL_SAMPLE",
+      "finalEvidenceStatus": "INSUFFICIENT_SAMPLE (Observed: OPPOSITE)"
+    },
+    {
+      "rule": "NO_MICRO_STOP",
+      "development": {
+        "totalCandidates": 10,
+        "addedCandidates": 3,
+        "tp": 1,
+        "stop": 4,
+        "netR": -2,
+        "deltaNetR": -2
+      },
+      "outOfSample": {
+        "totalCandidates": 13,
+        "addedCandidates": 6,
+        "tp": 1,
+        "stop": 5,
+        "netR": -3,
+        "deltaNetR": -1,
+        "terminalN": 6
+      },
+      "signDirection": "SAME_DIRECTION",
+      "replicationStatus": "REPLICATED",
+      "sampleClassification": "VERY_SMALL_SAMPLE",
+      "finalEvidenceStatus": "INSUFFICIENT_SAMPLE (Observed: REPLICATED)"
+    },
+    {
+      "rule": "NO_4H_PD",
+      "development": {
+        "totalCandidates": 38,
+        "addedCandidates": 31,
+        "tp": 4,
+        "stop": 15,
+        "netR": -7,
+        "deltaNetR": -7
+      },
+      "outOfSample": {
+        "totalCandidates": 44,
+        "addedCandidates": 37,
+        "tp": 4,
+        "stop": 16,
+        "netR": -8,
+        "deltaNetR": -6,
+        "terminalN": 20
+      },
+      "signDirection": "SAME_DIRECTION",
+      "replicationStatus": "REPLICATED",
+      "sampleClassification": "INSUFFICIENT_SAMPLE",
+      "finalEvidenceStatus": "INSUFFICIENT_SAMPLE (Observed: REPLICATED)"
+    },
+    {
+      "rule": "NO_TEST_COUNT",
+      "development": {
+        "totalCandidates": 9,
+        "addedCandidates": 3,
+        "tp": 0,
+        "stop": 3,
+        "netR": -3,
+        "deltaNetR": -3
+      },
+      "outOfSample": {
+        "totalCandidates": 12,
+        "addedCandidates": 5,
+        "tp": 1,
+        "stop": 6,
+        "netR": -4,
+        "deltaNetR": -2,
+        "terminalN": 7
+      },
+      "signDirection": "SAME_DIRECTION",
+      "replicationStatus": "REPLICATED",
+      "sampleClassification": "VERY_SMALL_SAMPLE",
+      "finalEvidenceStatus": "INSUFFICIENT_SAMPLE (Observed: REPLICATED)"
+    },
+    {
+      "rule": "NO_SWEEP",
+      "development": {
+        "totalCandidates": 9,
+        "addedCandidates": 2,
+        "tp": 1,
+        "stop": 3,
+        "netR": -1,
+        "deltaNetR": -1
+      },
+      "outOfSample": {
+        "totalCandidates": 16,
+        "addedCandidates": 8,
+        "tp": 0,
+        "stop": 5,
+        "netR": -5,
+        "deltaNetR": -3,
+        "terminalN": 5
+      },
+      "signDirection": "SAME_DIRECTION",
+      "replicationStatus": "REPLICATED",
+      "sampleClassification": "VERY_SMALL_SAMPLE",
+      "finalEvidenceStatus": "INSUFFICIENT_SAMPLE (Observed: REPLICATED)"
+    },
+    {
+      "rule": "NO_POI_INTEGRITY",
+      "development": {
+        "totalCandidates": 7,
+        "addedCandidates": 0,
+        "tp": 1,
+        "stop": 2,
+        "netR": 0,
+        "deltaNetR": 0
+      },
+      "outOfSample": {
+        "totalCandidates": 8,
+        "addedCandidates": 0,
+        "tp": 0,
+        "stop": 2,
+        "netR": -2,
+        "deltaNetR": 0,
+        "terminalN": 2
+      },
+      "signDirection": "NO_EFFECT",
+      "replicationStatus": "NO_EFFECT",
+      "sampleClassification": "VERY_SMALL_SAMPLE",
+      "finalEvidenceStatus": "NO_EFFECT"
+    },
+    {
+      "rule": "NO_1H_ALIGNMENT",
+      "development": {
+        "totalCandidates": 8,
+        "addedCandidates": 1,
+        "tp": 1,
+        "stop": 2,
+        "netR": 0,
+        "deltaNetR": 0
+      },
+      "outOfSample": {
+        "totalCandidates": 19,
+        "addedCandidates": 11,
+        "tp": 0,
+        "stop": 7,
+        "netR": -7,
+        "deltaNetR": -5,
+        "terminalN": 7
+      },
+      "signDirection": "OPPOSITE_DIRECTION",
+      "replicationStatus": "OPPOSITE",
+      "sampleClassification": "VERY_SMALL_SAMPLE",
+      "finalEvidenceStatus": "INSUFFICIENT_SAMPLE (Observed: OPPOSITE)"
+    },
+    {
+      "rule": "NO_1H_15M_PD",
+      "development": {
+        "totalCandidates": 7,
+        "addedCandidates": 0,
+        "tp": 1,
+        "stop": 1,
+        "netR": 1,
+        "deltaNetR": 1
+      },
+      "outOfSample": {
+        "totalCandidates": 10,
+        "addedCandidates": 2,
+        "tp": 0,
+        "stop": 3,
+        "netR": -3,
+        "deltaNetR": -1,
+        "terminalN": 3
+      },
+      "signDirection": "OPPOSITE_DIRECTION",
+      "replicationStatus": "OPPOSITE",
+      "sampleClassification": "VERY_SMALL_SAMPLE",
+      "finalEvidenceStatus": "INSUFFICIENT_SAMPLE (Observed: OPPOSITE)"
+    }
+  ],
+  "walkForward": {
+    "w1": {
+      "name": "Window 1 (Early Dev: Start -> 2026-09-15T00:00Z)",
+      "baseline": {
+        "totalCandidates": 2,
+        "resolved": 2,
+        "unresolved": 0,
+        "tp": 0,
+        "stop": 1,
+        "expired": 1,
+        "terminalN": 1,
+        "winRate": "0.0%",
+        "netR": -1,
+        "averageR": "-1.00",
+        "medianR": 0,
+        "maxDrawdown": 1
+      }
+    },
+    "w2": {
+      "name": "Window 2 (Mid Validation: 2026-09-15 -> 2026-09-16T18:00Z)",
+      "baseline": {
+        "totalCandidates": 7,
+        "resolved": 7,
+        "unresolved": 0,
+        "tp": 1,
+        "stop": 2,
+        "expired": 4,
+        "terminalN": 3,
+        "winRate": "33.3%",
+        "netR": 0,
+        "averageR": "0.00",
+        "medianR": 0,
+        "maxDrawdown": 2
+      }
+    },
+    "w3": {
+      "name": "Window 3 (Late OOS: 2026-09-16T18:00Z -> End)",
+      "baseline": {
+        "totalCandidates": 6,
+        "resolved": 3,
+        "unresolved": 3,
+        "tp": 0,
+        "stop": 1,
+        "expired": 2,
+        "terminalN": 1,
+        "winRate": "0.0%",
+        "netR": -1,
+        "averageR": "-1.00",
+        "medianR": 0,
+        "maxDrawdown": 1
+      }
+    }
+  },
+  "firstRejectionAttribution": {
+    "devRejections": {
+      "TTL": 47,
+      "DISPLACEMENT": 259,
+      "4H_DIRECTION": 279,
+      "MICRO_STOP": 30,
+      "Karsi Engel: 3.7 pip asagida 15M Bullish OB mevcut (1.1663 - 1.1667)": 1,
+      "4H premium/discount context conflicts with the trade": 53,
+      "Karsi Engel: 9.5 pip asagida 15M Bullish OB mevcut (1.1580 - 1.1582)": 1,
+      "Karsi Engel: 1.9 pip yukarida 15M Bearish OB mevcut (1.1603 - 1.1623)": 1,
+      "Karsi Engel: 8.8 pip asagida 15M Bullish OB mevcut (1.1580 - 1.1582)": 1,
+      "Karsi Engel: 0.5 pip asagida 15M Bullish OB mevcut (1.3481 - 1.3489)": 1,
+      "Karsi Engel: 3.4 pip yukarida 15M Bearish OB mevcut (154.3836 - 154.4126)": 1,
+      "Karsi Engel: 0.1 pip asagida 15M Bullish OB mevcut (0.5756 - 0.5758)": 1,
+      "Karsi Engel: 11.9 pip asagida 15M Bullish OB mevcut (0.8164 - 0.8165)": 1,
+      "15M and 1H intraday premium/discount context conflicts with the trade": 1,
+      "Karsi Engel: 9.1 pip asagida 15M Bullish OB mevcut (178.0414 - 178.1429)": 1,
+      "DISTANCE": 4,
+      "Karsi Engel: 14.5 pip yukarida 15M Bearish OB mevcut (208.0541 - 208.1623)": 1,
+      "Karsi Engel: 10.7 pip yukarida 15M Bearish OB mevcut (209.1257 - 209.2442)": 1,
+      "1H bias is not aligned with 4H bias for continuation model": 3,
+      "Karsi Engel: 12.6 pip yukarida 15M Bearish OB mevcut (111.4310 - 111.5038)": 1,
+      "Karsi Engel: 7.1 pip yukarida 15M Bearish OB mevcut (111.4310 - 111.5038)": 1,
+      "Karsi Engel: 1.3 pip yukarida 15M Bearish OB mevcut (111.4310 - 111.5038)": 1,
+      "Karsi Engel: 0.2 pip yukarida 15M Bearish OB mevcut (1.1045 - 1.1047)": 1,
+      "Karsi Engel: 2.5 pip asagida 15M Bullish OB mevcut (0.5815 - 0.5820)": 1,
+      "Karsi Engel: 2.7 pip yukarida 15M Bearish OB mevcut (188.1415 - 188.2563)": 1,
+      "Karsi Engel: 7.7 pip yukarida 15M Bearish OB mevcut (188.1415 - 188.2563)": 1,
+      "Karsi Engel: 8 pip yukarida 15M Bearish OB mevcut (189.2896 - 189.3937)": 1,
+      "Karsi Engel: 1.9 pip asagida 15M Bullish OB mevcut (2473.7000 - 2486.3600)": 1,
+      "POI is already tested multiple times; fresh POIs required for entry": 1
+    },
+    "oosRejections": {
+      "DISPLACEMENT": 272,
+      "4H_DIRECTION": 341,
+      "4H premium/discount context conflicts with the trade": 51,
+      "Karsi Engel: 13.2 pip asagida 15M Bullish OB mevcut (1.3346 - 1.3351)": 1,
+      "Karsi Engel: 7.3 pip asagida 15M Bullish OB mevcut (1.3346 - 1.3351)": 1,
+      "Karsi Engel: 4.1 pip asagida 15M Bullish OB mevcut (1.3346 - 1.3351)": 1,
+      "liquidity/model confirmation is missing": 10,
+      "MICRO_STOP": 22,
+      "1H and HTF premium/discount context conflicts with the trade": 2,
+      "Karsi Engel: 3.7 pip yukarida 15M Bearish OB mevcut (157.1025 - 157.2476)": 1,
+      "Karsi Engel: 4.8 pip yukarida 15M Bearish OB mevcut (178.9702 - 179.0282)": 1,
+      "DISTANCE": 5,
+      "Karsi Engel: 14.7 pip yukarida 15M Bearish OB mevcut (208.5098 - 208.6583)": 1,
+      "Karsi Engel: 3.6 pip yukarida 15M Bearish OB mevcut (208.5098 - 208.6583)": 1,
+      "Karsi Engel: 9.8 pip yukarida 15M Bearish OB mevcut (111.4310 - 111.5038)": 1,
+      "Karsi Engel: 2.9 pip yukarida 15M Bearish OB mevcut (111.4310 - 111.5038)": 1,
+      "Karsi Engel: 3.1 pip yukarida 15M Bearish OB mevcut (111.5121 - 111.5459)": 1,
+      "Karsi Engel: 12.9 pip yukarida 15M Bearish OB mevcut (112.4383 - 112.4820)": 1,
+      "Karsi Engel: 1.2 pip yukarida 15M Bearish OB mevcut (112.4383 - 112.4820)": 1,
+      "Karsi Engel: 8.8 pip yukarida 15M Bearish OB mevcut (110.6929 - 110.7423)": 1,
+      "Karsi Engel: 5.9 pip yukarida 15M Bearish OB mevcut (110.6929 - 110.7423)": 1,
+      "Karsi Engel: 7.3 pip yukarida 15M Bearish OB mevcut (110.6929 - 110.7423)": 1,
+      "Karsi Engel: 2.2 pip yukarida 15M Bearish OB mevcut (110.9117 - 110.9535)": 1,
+      "Karsi Engel: 9 pip yukarida 15M Bearish OB mevcut (111.9711 - 112.0561)": 1,
+      "Karsi Engel: 3.1 pip asagida 15M Bullish OB mevcut (1.6123 - 1.6131)": 1,
+      "Karsi Engel: 6.5 pip asagida 15M Bullish OB mevcut (0.8007 - 0.8010)": 1,
+      "Karsi Engel: 1 pip yukarida 15M Bearish OB mevcut (1.1045 - 1.1047)": 1,
+      "15M and 1H intraday premium/discount context conflicts with the trade": 2,
+      "Karsi Engel: 12.9 pip asagida 15M Bullish OB mevcut (188.3404 - 188.4510)": 1,
+      "Karsi Engel: 0.1 pip yukarida 15M Bearish OB mevcut (4295.4885 - 4299.0413)": 1,
+      "Karsi Engel: 2 pip yukarida 15M Bearish OB mevcut (4344.0486 - 4356.5392)": 1,
+      "Karsi Engel: 11.6 pip yukarida 15M Bearish OB mevcut (2511.6200 - 2515.6800)": 1,
+      "Karsi Engel: 8.3 pip yukarida 15M Bearish OB mevcut (2511.6200 - 2515.6800)": 1,
+      "Karsi Engel: 9.5 pip yukarida 15M Bearish OB mevcut (2542.4300 - 2556.5300)": 1
+    },
+    "recordedPois": {}
+  },
+  "validityGates": {
+    "reproducedCanonicalBaseline": "PASS",
+    "deterministicReplayExecution": "PASS",
+    "zeroSyntheticData": "PASS",
+    "strictTemporalSeparation": "PASS",
+    "noFutureLeakage": "PASS",
+    "canonicalOutcomeEquivalence": "PASS",
+    "productionCodeUnchanged": "PASS",
+    "overallStatus": "VALID"
+  },
+  "productionRecommendation": {
+    "decision": "PRODUCTION CHANGE = NONE",
+    "reason": "Baseline out-of-sample terminal sample size is N=2 (0 TP, 2 STOP). While protective filters like 4H P/D (-6R delta) and 4H Direction (-3R delta) replicate their protective behavior, sample size across all slices remains below statistical threshold (N < 30). Zero production rules or thresholds shall be altered."
+  }
+}

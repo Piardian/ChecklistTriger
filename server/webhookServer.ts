@@ -134,6 +134,16 @@ app.get('/watchlist', (req, res) => {
   }
 });
 
+app.get('/shadow/user-portfolio', (req, res) => {
+  try {
+    const { UserShadowPortfolioTracker } = require('./userShadowPortfolioTracker');
+    const report = UserShadowPortfolioTracker.getInstance().getPortfolioReport();
+    res.status(200).json(report);
+  } catch (error) {
+    res.status(500).json({ error: String(error) });
+  }
+});
+
 app.get('/shadow/scorecard', (req, res) => {
   try {
     const days = req.query.days ? String(req.query.days) : '30';

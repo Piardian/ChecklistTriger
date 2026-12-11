@@ -4,6 +4,7 @@ export interface Candle {
   high: number;
   low: number;
   close: number;
+  volume?: number;
 }
 
 export interface SwingPoint {
@@ -74,6 +75,8 @@ export interface DisplacementQuality {
   consecutiveScore: number;
   fvgScore: number;
   sizeScore: number;
+  volumeRatio?: number;
+  volumeScore?: number;
   totalScore: number;
   quality: 'güçlü' | 'orta' | 'zayıf' | 'yok';
   gradePoints: 2 | 1 | 0 | -2;

@@ -88,63 +88,75 @@ export async function sendTelegramMessage(text: string, telemetry?: { readonly s
   }
 
   const url = `https://api.telegram.org/bot${token}/sendMessage`;
+  const maxAttempts = 2;
 
-  try {
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text,
-      }),
-      signal: telegramTimeoutSignal(),
-    });
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text,
+        }),
+        signal: telegramTimeoutSignal(false),
+      });
 
-    if (!response.ok) {
-      const errText = await response.text();
-      console.error(`Telegram API error (status ${response.status}): ${errText}`);
-      updateTelegramHealth(false, `HTTP ${response.status}: ${errText}`);
+      if (!response.ok) {
+        const errText = await response.text();
+        console.error(`Telegram API error (attempt ${attempt}/${maxAttempts}, status ${response.status}): ${errText}`);
+        if (attempt < maxAttempts) {
+          await new Promise(r => setTimeout(r, 1000));
+          continue;
+        }
+        updateTelegramHealth(false, `HTTP ${response.status}: ${errText}`);
+        recordTelegramTelemetry({
+          type: 'telegram',
+          signalId,
+          requestTimestamp: timer.startedAtIso,
+          responseTimeMs: elapsedMs(timer),
+          success: false,
+          retryCount: (telemetry?.retryCount ?? 0) + (attempt - 1),
+          failureReason: `HTTP ${response.status}: ${errText}`,
+        });
+        return false;
+      }
+
+      const data: any = await response.json();
+      const success = data.ok === true;
+      updateTelegramHealth(success, success ? null : 'Telegram API returned ok=false');
+      recordTelegramTelemetry({
+        type: 'telegram',
+        signalId,
+        requestTimestamp: timer.startedAtIso,
+        responseTimeMs: elapsedMs(timer),
+        success,
+        retryCount: (telemetry?.retryCount ?? 0) + (attempt - 1),
+        failureReason: success ? null : 'Telegram API returned ok=false',
+      });
+      return success;
+    } catch (error) {
+      console.error(`Telegram sender network error (attempt ${attempt}/${maxAttempts}):`, error);
+      if (attempt < maxAttempts) {
+        await new Promise(r => setTimeout(r, 1000));
+        continue;
+      }
+      updateTelegramHealth(false, error instanceof Error ? error.message : String(error));
       recordTelegramTelemetry({
         type: 'telegram',
         signalId,
         requestTimestamp: timer.startedAtIso,
         responseTimeMs: elapsedMs(timer),
         success: false,
-        retryCount: telemetry?.retryCount ?? 0,
-        failureReason: `HTTP ${response.status}: ${errText}`,
+        retryCount: (telemetry?.retryCount ?? 0) + (attempt - 1),
+        failureReason: error instanceof Error ? error.message : String(error),
       });
       return false;
     }
-
-    const data: any = await response.json();
-    const success = data.ok === true;
-    updateTelegramHealth(success, success ? null : 'Telegram API returned ok=false');
-    recordTelegramTelemetry({
-      type: 'telegram',
-      signalId,
-      requestTimestamp: timer.startedAtIso,
-      responseTimeMs: elapsedMs(timer),
-      success,
-      retryCount: telemetry?.retryCount ?? 0,
-      failureReason: success ? null : 'Telegram API returned ok=false',
-    });
-    return success;
-  } catch (error) {
-    console.error('Telegram sender network error:', error);
-    updateTelegramHealth(false, error instanceof Error ? error.message : String(error));
-    recordTelegramTelemetry({
-      type: 'telegram',
-      signalId,
-      requestTimestamp: timer.startedAtIso,
-      responseTimeMs: elapsedMs(timer),
-      success: false,
-      retryCount: telemetry?.retryCount ?? 0,
-      failureReason: error instanceof Error ? error.message : String(error),
-    });
-    return false;
   }
+  return false;
 }
 
 export async function sendTelegramPhoto(
@@ -247,10 +259,10 @@ export async function sendTelegramPhoto(
 }
 
 function telegramTimeoutSignal(isPhoto = false): AbortSignal {
-  const defaultMs = isPhoto ? 60_000 : 45_000;
+  const defaultMs = isPhoto ? 25_000 : 20_000;
   const envKey = isPhoto ? 'TELEGRAM_PHOTO_TIMEOUT_MS' : 'TELEGRAM_REQUEST_TIMEOUT_MS';
-  const configured = Number(process.env[envKey] ?? process.env.TELEGRAM_REQUEST_TIMEOUT_MS ?? defaultMs);
-  const timeoutMs = Number.isFinite(configured) && configured > 0 ? configured : defaultMs;
+  const configured = Number(process.env[envKey]);
+  const timeoutMs = Number.isFinite(configured) && configured > 0 ? Math.min(configured, defaultMs) : defaultMs;
   return AbortSignal.timeout(timeoutMs);
 }
 

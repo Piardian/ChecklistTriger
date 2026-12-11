@@ -3,7 +3,7 @@ import type { AssetClass } from './assetMetrics';
 export const SMC_ADMISSION_RULEBOOK_VERSION = 'SmcAdmissionRulebook.v1' as const;
 
 export const SMC_ADMISSION_RULES = Object.freeze({
-  poiTtlHours: 120, // 72 market hours + 48h weekend buffer (5 calendar days)
+  poiTtlHours: 48,
   minimumDisplacementGradePoints: 1,
   distance: Object.freeze({
     FOREX: Object.freeze({ maxUnits: 35 }),

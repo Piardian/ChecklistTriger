@@ -226,6 +226,43 @@ describe('Grade Calculator - Core Grading & Blocks', () => {
     expect(overTested.entryAllowed).toBe(false);
     expect(overTested.blockReasons.filter(reason => reason.includes('POI integrity'))).toHaveLength(1);
   });
+
+  test('caps at B+ and blocks entry when 1H opposes 4H in continuation model', () => {
+    const inputContinuationWithOpposite1H: GradeInput = {
+      ...dummyInput(),
+      tradeDirection: 'long',
+      bias4H: 'bullish',
+      bias1H: 'bearish',
+      modelState: {
+        model: 'model2_continuation',
+        regime: 'bullish',
+        triggeringSweep: null,
+        triggeringBOS: null,
+      },
+    };
+    const result = calculateGrade(inputContinuationWithOpposite1H);
+    expect(result.grade).toBe('B+');
+    expect(result.entryAllowed).toBe(false);
+    expect(result.blockReasons.some(r => r.includes('1H bias opposes 4H bias and trade direction'))).toBe(true);
+  });
+
+  test('allows Grade A entry for Model 1 reversal with confirmed sweep during 1H pullback', () => {
+    const inputReversalWithOpposite1H: GradeInput = {
+      ...dummyInput(),
+      tradeDirection: 'long',
+      bias4H: 'bullish',
+      bias1H: 'bearish',
+      modelState: {
+        model: 'model1_reversal',
+        regime: 'bullish',
+        triggeringSweep: { type: 'sweep_low', sweptLevel: 90, penetrationDistance: 2, candleIndex: 1, timestamp: 100, wickPrice: 88, closePrice: 92, closeRelation: 'inside_range' },
+        triggeringBOS: null,
+      },
+    };
+    const result = calculateGrade(inputReversalWithOpposite1H);
+    expect(result.grade).toBe('A');
+    expect(result.entryAllowed).toBe(true);
+  });
 });
 
 describe('End-to-End Integration Verification', () => {

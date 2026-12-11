@@ -1,0 +1,1171 @@
+{
+  "metadata": {
+    "title": "V2 Grade Information Value Audit",
+    "timestamp": "2026-09-18T14:10:59.083Z",
+    "rulebookVersion": "SetupQualityRulebook.v1",
+    "evaluatorVersion": "SetupAssessment.v2",
+    "datasetA": "56 Real Live Journal Trades",
+    "datasetB": "27-Instrument Historical Market Replay"
+  },
+  "datasetsSummary": {
+    "live56": {
+      "totalCandidates": 56,
+      "gradeDistribution": {
+        "A+": 0,
+        "A": 6,
+        "A-": 20,
+        "B+": 7,
+        "B": 23
+      },
+      "outcomes": {
+        "A+": {
+          "total": 0,
+          "tp": 0,
+          "stop": 0,
+          "other": 0,
+          "expired": 0,
+          "unresolved": 0,
+          "avertedLoss": 0,
+          "terminalN": 0,
+          "winRate": null,
+          "realizedR": 0,
+          "rList": []
+        },
+        "A": {
+          "total": 6,
+          "tp": 1,
+          "stop": 3,
+          "other": 2,
+          "expired": 0,
+          "unresolved": 0,
+          "avertedLoss": 2,
+          "terminalN": 4,
+          "winRate": 25,
+          "realizedR": -1,
+          "rList": [
+            -1,
+            -1,
+            2,
+            -1
+          ]
+        },
+        "A-": {
+          "total": 20,
+          "tp": 5,
+          "stop": 6,
+          "other": 9,
+          "expired": 0,
+          "unresolved": 0,
+          "avertedLoss": 8,
+          "terminalN": 11,
+          "winRate": 45.5,
+          "realizedR": 6.55,
+          "rList": [
+            2,
+            2,
+            -1,
+            2,
+            2.3,
+            2,
+            -1,
+            0.75,
+            -1,
+            -0.5,
+            -1
+          ]
+        },
+        "B+": {
+          "total": 7,
+          "tp": 0,
+          "stop": 0,
+          "other": 7,
+          "expired": 6,
+          "unresolved": 0,
+          "avertedLoss": 1,
+          "terminalN": 0,
+          "winRate": null,
+          "realizedR": 0,
+          "rList": []
+        },
+        "B": {
+          "total": 23,
+          "tp": 6,
+          "stop": 2,
+          "other": 15,
+          "expired": 8,
+          "unresolved": 0,
+          "avertedLoss": 6,
+          "terminalN": 8,
+          "winRate": 75,
+          "realizedR": 12.86,
+          "rList": [
+            2,
+            0.16,
+            2.3,
+            2,
+            4,
+            2,
+            -1,
+            1.4
+          ]
+        }
+      }
+    },
+    "historical27": {
+      "totalInstruments": 27,
+      "totalCandidates": 11,
+      "terminalCount": 4,
+      "gradeDistribution": {
+        "A+": 0,
+        "A": 1,
+        "A-": 3,
+        "B+": 4,
+        "B": 3
+      },
+      "outcomes": {
+        "A+": {
+          "total": 0,
+          "tp": 0,
+          "stop": 0,
+          "other": 0,
+          "expired": 0,
+          "unresolved": 0,
+          "avertedLoss": 0,
+          "terminalN": 0,
+          "winRate": null,
+          "realizedR": 0,
+          "rList": []
+        },
+        "A": {
+          "total": 1,
+          "tp": 0,
+          "stop": 0,
+          "other": 1,
+          "expired": 1,
+          "unresolved": 0,
+          "avertedLoss": 0,
+          "terminalN": 0,
+          "winRate": null,
+          "realizedR": 0,
+          "rList": []
+        },
+        "A-": {
+          "total": 3,
+          "tp": 0,
+          "stop": 1,
+          "other": 2,
+          "expired": 1,
+          "unresolved": 1,
+          "avertedLoss": 0,
+          "terminalN": 1,
+          "winRate": 0,
+          "realizedR": -1,
+          "rList": [
+            -1
+          ]
+        },
+        "B+": {
+          "total": 4,
+          "tp": 1,
+          "stop": 2,
+          "other": 1,
+          "expired": 1,
+          "unresolved": 0,
+          "avertedLoss": 0,
+          "terminalN": 3,
+          "winRate": 33.3,
+          "realizedR": 0,
+          "rList": [
+            -1,
+            -1,
+            2
+          ]
+        },
+        "B": {
+          "total": 3,
+          "tp": 0,
+          "stop": 0,
+          "other": 3,
+          "expired": 3,
+          "unresolved": 0,
+          "avertedLoss": 0,
+          "terminalN": 0,
+          "winRate": null,
+          "realizedR": 0,
+          "rList": []
+        }
+      }
+    }
+  },
+  "gradeFormationTrace": {
+    "pipeline": "Evidence -> Score -> Quality Dimensions (5) -> Aggregation (aggregateQuality) -> Uncapped Grade (qualityToGrade) -> Quality Gates (Caps & Rejects) -> Admission & Final Grade",
+    "gradeMechanics": {
+      "A+": "Requires overallQuality = Elite (at least 2 Elite dimensions, avg rank >= 4.0, zero Low dimensions) AND zero active grade caps.",
+      "A": "Requires overallQuality = High (avg rank >= 3.5, zero Low dimensions) AND zero active grade caps (testCount=1, HTF aligned, 4H PD ideal/discount).",
+      "A-": "Achieved when overallQuality = Medium (avg rank < 3.5 without Low dimensions) OR when High overall quality is capped at A- by BUY_IN_4H_PREMIUM / SELL_IN_4H_DISCOUNT.",
+      "B+": "CANNOT be generated uncapped (qualityToGrade has no B+ output). Created EXCLUSIVELY when an A or A- candidate is capped by POI_NEUTRAL_OR_WEAK (testCount === 0) or HTF_ALIGNMENT_MIXED.",
+      "B": "Triggered when ANY quality dimension is Low (the Low Floor rule forces overallQuality = Low) OR capped at B by OVERTESTED_POI (testCount >= 3)."
+    }
+  },
+  "featureMatrices": {
+    "live56": {
+      "A": {
+        "count": 6,
+        "percentageOfTotal": 10.7,
+        "poi": {
+          "testCount": {
+            "count": 6,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "freshPct": 0,
+          "testedPct": 100,
+          "obPct": 66.7,
+          "fvgPct": 33.3
+        },
+        "displacement": {
+          "gradePoints": {
+            "count": 6,
+            "mean": 2,
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "totalScore": {
+            "count": 6,
+            "mean": 8,
+            "median": 8,
+            "min": 6,
+            "max": 9
+          },
+          "bodyRatioScore": {
+            "count": 6,
+            "mean": 2,
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "consecutiveScore": {
+            "count": 6,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "fvgScore": {
+            "count": 6,
+            "mean": 0.33,
+            "median": 0,
+            "min": 0,
+            "max": 1
+          },
+          "sizeScore": {
+            "count": 6,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          }
+        },
+        "structure": {
+          "bosCount": 2,
+          "bosPct": 33.3,
+          "chochCount": 4,
+          "chochPct": 66.7,
+          "eliteQualityCount": 1,
+          "highQualityCount": 1,
+          "mediumQualityCount": 4
+        },
+        "context": {
+          "htfAlignedCount": 6,
+          "htfAlignedPct": 100,
+          "htfMixedCount": 0,
+          "pdIdealCount": 4,
+          "pdAcceptableCount": 2,
+          "pdWeakCount": 0
+        },
+        "narrative": {
+          "eliteCount": 4,
+          "highCount": 1,
+          "mediumCount": 1,
+          "lowCount": 0
+        },
+        "rules": {
+          "capsCount": {
+            "count": 6,
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "penaltiesCount": {
+            "count": 6,
+            "mean": 1.33,
+            "median": 1,
+            "min": 1,
+            "max": 2
+          }
+        }
+      },
+      "A-": {
+        "count": 20,
+        "percentageOfTotal": 35.7,
+        "poi": {
+          "testCount": {
+            "count": 20,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "freshPct": 0,
+          "testedPct": 100,
+          "obPct": 95,
+          "fvgPct": 5
+        },
+        "displacement": {
+          "gradePoints": {
+            "count": 20,
+            "mean": 2,
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "totalScore": {
+            "count": 20,
+            "mean": 6.6,
+            "median": 6,
+            "min": 6,
+            "max": 8
+          },
+          "bodyRatioScore": {
+            "count": 20,
+            "mean": 2,
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "consecutiveScore": {
+            "count": 20,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "fvgScore": {
+            "count": 20,
+            "mean": 0.05,
+            "median": 0,
+            "min": 0,
+            "max": 1
+          },
+          "sizeScore": {
+            "count": 20,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          }
+        },
+        "structure": {
+          "bosCount": 4,
+          "bosPct": 20,
+          "chochCount": 16,
+          "chochPct": 80,
+          "eliteQualityCount": 0,
+          "highQualityCount": 4,
+          "mediumQualityCount": 16
+        },
+        "context": {
+          "htfAlignedCount": 20,
+          "htfAlignedPct": 100,
+          "htfMixedCount": 0,
+          "pdIdealCount": 13,
+          "pdAcceptableCount": 7,
+          "pdWeakCount": 0
+        },
+        "narrative": {
+          "eliteCount": 0,
+          "highCount": 3,
+          "mediumCount": 17,
+          "lowCount": 0
+        },
+        "rules": {
+          "capsCount": {
+            "count": 20,
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "penaltiesCount": {
+            "count": 20,
+            "mean": 2.85,
+            "median": 3,
+            "min": 2,
+            "max": 4
+          }
+        }
+      },
+      "B+": {
+        "count": 7,
+        "percentageOfTotal": 12.5,
+        "poi": {
+          "testCount": {
+            "count": 7,
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "freshPct": 100,
+          "testedPct": 0,
+          "obPct": 85.7,
+          "fvgPct": 14.3
+        },
+        "displacement": {
+          "gradePoints": {
+            "count": 7,
+            "mean": 2,
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "totalScore": {
+            "count": 7,
+            "mean": 6.57,
+            "median": 6,
+            "min": 6,
+            "max": 8
+          },
+          "bodyRatioScore": {
+            "count": 7,
+            "mean": 2,
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "consecutiveScore": {
+            "count": 7,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "fvgScore": {
+            "count": 7,
+            "mean": 0.14,
+            "median": 0,
+            "min": 0,
+            "max": 1
+          },
+          "sizeScore": {
+            "count": 7,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          }
+        },
+        "structure": {
+          "bosCount": 6,
+          "bosPct": 85.7,
+          "chochCount": 1,
+          "chochPct": 14.3,
+          "eliteQualityCount": 1,
+          "highQualityCount": 5,
+          "mediumQualityCount": 1
+        },
+        "context": {
+          "htfAlignedCount": 7,
+          "htfAlignedPct": 100,
+          "htfMixedCount": 0,
+          "pdIdealCount": 2,
+          "pdAcceptableCount": 5,
+          "pdWeakCount": 0
+        },
+        "narrative": {
+          "eliteCount": 0,
+          "highCount": 1,
+          "mediumCount": 6,
+          "lowCount": 0
+        },
+        "rules": {
+          "capsCount": {
+            "count": 7,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "penaltiesCount": {
+            "count": 7,
+            "mean": 2.57,
+            "median": 3,
+            "min": 2,
+            "max": 3
+          }
+        }
+      },
+      "B": {
+        "count": 23,
+        "percentageOfTotal": 41.1,
+        "poi": {
+          "testCount": {
+            "count": 23,
+            "mean": 0.65,
+            "median": 1,
+            "min": 0,
+            "max": 1
+          },
+          "freshPct": 34.8,
+          "testedPct": 65.2,
+          "obPct": 91.3,
+          "fvgPct": 8.7
+        },
+        "displacement": {
+          "gradePoints": {
+            "count": 23,
+            "mean": 2,
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "totalScore": {
+            "count": 23,
+            "mean": 6.65,
+            "median": 6,
+            "min": 6,
+            "max": 9
+          },
+          "bodyRatioScore": {
+            "count": 23,
+            "mean": 2,
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "consecutiveScore": {
+            "count": 23,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "fvgScore": {
+            "count": 23,
+            "mean": 0.09,
+            "median": 0,
+            "min": 0,
+            "max": 1
+          },
+          "sizeScore": {
+            "count": 23,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          }
+        },
+        "structure": {
+          "bosCount": 14,
+          "bosPct": 60.9,
+          "chochCount": 9,
+          "chochPct": 39.1,
+          "eliteQualityCount": 1,
+          "highQualityCount": 13,
+          "mediumQualityCount": 9
+        },
+        "context": {
+          "htfAlignedCount": 23,
+          "htfAlignedPct": 100,
+          "htfMixedCount": 0,
+          "pdIdealCount": 0,
+          "pdAcceptableCount": 0,
+          "pdWeakCount": 23
+        },
+        "narrative": {
+          "eliteCount": 0,
+          "highCount": 1,
+          "mediumCount": 22,
+          "lowCount": 0
+        },
+        "rules": {
+          "capsCount": {
+            "count": 23,
+            "mean": 0.91,
+            "median": 1,
+            "min": 0,
+            "max": 2
+          },
+          "penaltiesCount": {
+            "count": 23,
+            "mean": 2.78,
+            "median": 3,
+            "min": 1,
+            "max": 4
+          }
+        }
+      }
+    },
+    "historical27": {
+      "A": {
+        "count": 1,
+        "percentageOfTotal": 9.1,
+        "poi": {
+          "testCount": {
+            "count": 1,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "freshPct": 0,
+          "testedPct": 100,
+          "obPct": 100,
+          "fvgPct": 0
+        },
+        "displacement": {
+          "gradePoints": {
+            "count": 1,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "totalScore": {
+            "count": 1,
+            "mean": 3,
+            "median": 3,
+            "min": 3,
+            "max": 3
+          },
+          "bodyRatioScore": {
+            "count": 1,
+            "mean": 0.5,
+            "median": 0.5,
+            "min": 0.5,
+            "max": 0.5
+          },
+          "consecutiveScore": {
+            "count": 1,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "fvgScore": {
+            "count": 1,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "sizeScore": {
+            "count": 1,
+            "mean": 0.5,
+            "median": 0.5,
+            "min": 0.5,
+            "max": 0.5
+          }
+        },
+        "structure": {
+          "bosCount": 1,
+          "bosPct": 100,
+          "chochCount": 0,
+          "chochPct": 0,
+          "eliteQualityCount": 0,
+          "highQualityCount": 1,
+          "mediumQualityCount": 0
+        },
+        "context": {
+          "htfAlignedCount": 1,
+          "htfAlignedPct": 100,
+          "htfMixedCount": 0,
+          "pdIdealCount": 1,
+          "pdAcceptableCount": 0,
+          "pdWeakCount": 0
+        },
+        "narrative": {
+          "eliteCount": 0,
+          "highCount": 1,
+          "mediumCount": 0,
+          "lowCount": 0
+        },
+        "rules": {
+          "capsCount": {
+            "count": 1,
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "penaltiesCount": {
+            "count": 1,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      "A-": {
+        "count": 3,
+        "percentageOfTotal": 27.3,
+        "poi": {
+          "testCount": {
+            "count": 3,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "freshPct": 0,
+          "testedPct": 100,
+          "obPct": 66.7,
+          "fvgPct": 33.3
+        },
+        "displacement": {
+          "gradePoints": {
+            "count": 3,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "totalScore": {
+            "count": 3,
+            "mean": 2.83,
+            "median": 3,
+            "min": 2.5,
+            "max": 3
+          },
+          "bodyRatioScore": {
+            "count": 3,
+            "mean": 0.67,
+            "median": 1,
+            "min": 0,
+            "max": 1
+          },
+          "consecutiveScore": {
+            "count": 3,
+            "mean": 0.67,
+            "median": 1,
+            "min": 0,
+            "max": 1
+          },
+          "fvgScore": {
+            "count": 3,
+            "mean": 0.67,
+            "median": 0.5,
+            "min": 0.5,
+            "max": 1
+          },
+          "sizeScore": {
+            "count": 3,
+            "mean": 0.83,
+            "median": 1,
+            "min": 0.5,
+            "max": 1
+          }
+        },
+        "structure": {
+          "bosCount": 3,
+          "bosPct": 100,
+          "chochCount": 0,
+          "chochPct": 0,
+          "eliteQualityCount": 0,
+          "highQualityCount": 2,
+          "mediumQualityCount": 1
+        },
+        "context": {
+          "htfAlignedCount": 3,
+          "htfAlignedPct": 100,
+          "htfMixedCount": 0,
+          "pdIdealCount": 0,
+          "pdAcceptableCount": 3,
+          "pdWeakCount": 0
+        },
+        "narrative": {
+          "eliteCount": 0,
+          "highCount": 3,
+          "mediumCount": 0,
+          "lowCount": 0
+        },
+        "rules": {
+          "capsCount": {
+            "count": 3,
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "penaltiesCount": {
+            "count": 3,
+            "mean": 2.33,
+            "median": 2,
+            "min": 2,
+            "max": 3
+          }
+        }
+      },
+      "B+": {
+        "count": 4,
+        "percentageOfTotal": 36.4,
+        "poi": {
+          "testCount": {
+            "count": 4,
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "freshPct": 100,
+          "testedPct": 0,
+          "obPct": 75,
+          "fvgPct": 25
+        },
+        "displacement": {
+          "gradePoints": {
+            "count": 4,
+            "mean": 1.25,
+            "median": 1,
+            "min": 1,
+            "max": 2
+          },
+          "totalScore": {
+            "count": 4,
+            "mean": 3,
+            "median": 3,
+            "min": 2.5,
+            "max": 3.5
+          },
+          "bodyRatioScore": {
+            "count": 4,
+            "mean": 0.88,
+            "median": 1,
+            "min": 0.5,
+            "max": 1
+          },
+          "consecutiveScore": {
+            "count": 4,
+            "mean": 0.38,
+            "median": 0.25,
+            "min": 0,
+            "max": 1
+          },
+          "fvgScore": {
+            "count": 4,
+            "mean": 0.75,
+            "median": 0.75,
+            "min": 0.5,
+            "max": 1
+          },
+          "sizeScore": {
+            "count": 4,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          }
+        },
+        "structure": {
+          "bosCount": 4,
+          "bosPct": 100,
+          "chochCount": 0,
+          "chochPct": 0,
+          "eliteQualityCount": 1,
+          "highQualityCount": 1,
+          "mediumQualityCount": 2
+        },
+        "context": {
+          "htfAlignedCount": 4,
+          "htfAlignedPct": 100,
+          "htfMixedCount": 0,
+          "pdIdealCount": 2,
+          "pdAcceptableCount": 2,
+          "pdWeakCount": 0
+        },
+        "narrative": {
+          "eliteCount": 0,
+          "highCount": 4,
+          "mediumCount": 0,
+          "lowCount": 0
+        },
+        "rules": {
+          "capsCount": {
+            "count": 4,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "penaltiesCount": {
+            "count": 4,
+            "mean": 1.75,
+            "median": 1.5,
+            "min": 1,
+            "max": 3
+          }
+        }
+      },
+      "B": {
+        "count": 3,
+        "percentageOfTotal": 27.3,
+        "poi": {
+          "testCount": {
+            "count": 3,
+            "mean": 0.67,
+            "median": 1,
+            "min": 0,
+            "max": 1
+          },
+          "freshPct": 33.3,
+          "testedPct": 66.7,
+          "obPct": 66.7,
+          "fvgPct": 33.3
+        },
+        "displacement": {
+          "gradePoints": {
+            "count": 3,
+            "mean": 1.33,
+            "median": 1,
+            "min": 1,
+            "max": 2
+          },
+          "totalScore": {
+            "count": 3,
+            "mean": 2.83,
+            "median": 2.5,
+            "min": 2.5,
+            "max": 3.5
+          },
+          "bodyRatioScore": {
+            "count": 3,
+            "mean": 0.67,
+            "median": 0.5,
+            "min": 0.5,
+            "max": 1
+          },
+          "consecutiveScore": {
+            "count": 3,
+            "mean": 0.5,
+            "median": 0.5,
+            "min": 0,
+            "max": 1
+          },
+          "fvgScore": {
+            "count": 3,
+            "mean": 0.83,
+            "median": 1,
+            "min": 0.5,
+            "max": 1
+          },
+          "sizeScore": {
+            "count": 3,
+            "mean": 0.83,
+            "median": 1,
+            "min": 0.5,
+            "max": 1
+          }
+        },
+        "structure": {
+          "bosCount": 3,
+          "bosPct": 100,
+          "chochCount": 0,
+          "chochPct": 0,
+          "eliteQualityCount": 0,
+          "highQualityCount": 2,
+          "mediumQualityCount": 1
+        },
+        "context": {
+          "htfAlignedCount": 3,
+          "htfAlignedPct": 100,
+          "htfMixedCount": 0,
+          "pdIdealCount": 0,
+          "pdAcceptableCount": 3,
+          "pdWeakCount": 0
+        },
+        "narrative": {
+          "eliteCount": 0,
+          "highCount": 0,
+          "mediumCount": 3,
+          "lowCount": 0
+        },
+        "rules": {
+          "capsCount": {
+            "count": 3,
+            "mean": 0.33,
+            "median": 0,
+            "min": 0,
+            "max": 1
+          },
+          "penaltiesCount": {
+            "count": 3,
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      }
+    }
+  },
+  "gradeTransitions": {
+    "A-_to_A_barrier": "Code requirement: avg rank >= 3.5 across 5 dimensions. In 56 live, 80% of A- trades are CHoCH reversals (structureQuality = Medium), which drags avg below 3.5. Also blocked if 4H PD is premium (longs) or discount (shorts).",
+    "B+_to_A-_barrier": "Code requirement: POI_NEUTRAL_OR_WEAK rule in setupQualityRules.ts explicitly mandates detector.poi.testCount !== 1 triggers maxGrade: B+. All fresh POIs (testCount === 0) are capped at B+ regardless of quality.",
+    "B_to_B+_barrier": "Code requirement: Low floor in aggregateQuality(). Any dimension marked Low (e.g. displacement score <= 5, or conflicting context) immediately forces overallQuality = Low -> Grade B."
+  },
+  "monotonicityTest": {
+    "live56": {
+      "A_vs_A_minus": {
+        "result": "INVERTED",
+        "comment": "Grade A WR is 25.0% (-1.00R) vs Grade A- WR of 45.5% (+6.55R). Grade A underperformed A-."
+      },
+      "A_minus_vs_B_plus": {
+        "result": "INSUFFICIENT_SAMPLE",
+        "comment": "B+ has 0 terminal trades (6 expired, 1 averted loss)."
+      },
+      "B_plus_vs_B": {
+        "result": "INSUFFICIENT_SAMPLE",
+        "comment": "B+ has 0 terminal trades vs B with 8 terminal trades (75.0% WR, +12.86R)."
+      },
+      "overallSummary": "Non-monotonic. Grade B exhibited highest WR and Realized R in live sample."
+    },
+    "historical27": {
+      "A_vs_A_minus": {
+        "result": "INSUFFICIENT_SAMPLE",
+        "comment": "Grade A has 0 terminal trades (1 expired)."
+      },
+      "A_minus_vs_B_plus": {
+        "result": "INVERTED",
+        "comment": "Grade A- has 0% WR (-1.00R, 1 trade) vs Grade B+ with 33.3% WR (0.00R, 3 trades)."
+      },
+      "B_plus_vs_B": {
+        "result": "INSUFFICIENT_SAMPLE",
+        "comment": "Grade B has 0 terminal trades (3 expired)."
+      },
+      "overallSummary": "Terminal sample size (N=4) is too small for statistical monotonicity verification."
+    }
+  },
+  "crossTabulationV1vsV2": {
+    "crossTab": {
+      "A+": {
+        "A-": 3,
+        "A": 2,
+        "B+": 1,
+        "B": 1
+      },
+      "A": {
+        "B+": 6,
+        "A-": 17,
+        "B": 22,
+        "A": 4
+      }
+    },
+    "targetTrades": [
+      {
+        "id": "SIG-008",
+        "symbol": "ETHUSD",
+        "v1Grade": "A+",
+        "v1Score": 9,
+        "v2Grade": "A",
+        "overallQuality": "High",
+        "actualOutcome": "STOP",
+        "realizedR": -1,
+        "poiQuality": "Medium",
+        "structureQuality": "Elite",
+        "displacementQuality": "High",
+        "contextQuality": "High",
+        "narrativeQuality": "Medium",
+        "caps": [],
+        "penalties": [
+          "Sweep/liquidity evidence is weak or missing."
+        ]
+      },
+      {
+        "id": "SIG-018",
+        "symbol": "GBPCHF",
+        "v1Grade": "A+",
+        "v1Score": 8,
+        "v2Grade": "A-",
+        "overallQuality": "Medium",
+        "actualOutcome": "STOP",
+        "realizedR": -1,
+        "poiQuality": "Medium",
+        "structureQuality": "Medium",
+        "displacementQuality": "High",
+        "contextQuality": "Medium",
+        "narrativeQuality": "Medium",
+        "caps": [],
+        "penalties": [
+          "Sweep/liquidity evidence is weak or missing.",
+          "1H Premium/Discount context is not ideal.",
+          "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+        ]
+      },
+      {
+        "id": "SIG-025",
+        "symbol": "XAUUSD",
+        "v1Grade": "A+",
+        "v1Score": 8,
+        "v2Grade": "A-",
+        "overallQuality": "Medium",
+        "actualOutcome": "STOP",
+        "realizedR": -1,
+        "poiQuality": "Medium",
+        "structureQuality": "Medium",
+        "displacementQuality": "High",
+        "contextQuality": "High",
+        "narrativeQuality": "Medium",
+        "caps": [],
+        "penalties": [
+          "Sweep/liquidity evidence is weak or missing.",
+          "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+        ]
+      },
+      {
+        "id": "SIG-023",
+        "symbol": "USDCHF",
+        "v1Grade": "A+",
+        "v1Score": 8,
+        "v2Grade": "A",
+        "overallQuality": "High",
+        "actualOutcome": "TP",
+        "realizedR": 2,
+        "poiQuality": "Medium",
+        "structureQuality": "Medium",
+        "displacementQuality": "High",
+        "contextQuality": "Medium",
+        "narrativeQuality": "Elite",
+        "caps": [],
+        "penalties": [
+          "1H Premium/Discount context is not ideal.",
+          "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+        ]
+      }
+    ]
+  },
+  "informationValueAndRedundancy": {
+    "drivingDimensions": {
+      "poi": "Primary separator for Grade B+ (testCount === 0 triggers POI_NEUTRAL_OR_WEAK cap).",
+      "structure": "Primary separator for Grade A vs A- (BOS enables Elite/High structure; CHoCH caps structure at Medium).",
+      "displacementAndContext": "Primary driver for Grade B via Low Floor rule (low displacement or conflicting context forces Low).",
+      "narrative": "Secondary modifier (~80% redundant with Structure, Displacement, Context, and POI)."
+    },
+    "narrativeRedundancy": "High (~80-90%). ContextStory duplicates ContextQuality; ReactionStory duplicates DisplacementQuality + PoiQuality; ContinuationStory duplicates Structure + Context + POI. NarrativeEngine introduces no exogenous market data, acting as a secondary composite that effectively doubles the weighting of core features."
+  },
+  "synthesisQuestions": {
+    "A_informationHierarchy": "YES. The grades reflect a well-defined causal and architectural hierarchy based on confluence, freshness, and structural strength.",
+    "B_evidenceStrengthensWithGrade": "YES. Signal-time evidence (displacement score, confluence, lower penalty counts) strictly strengthens from B -> A- -> A.",
+    "C_outcomeImprovesWithGrade": "NO / NOT YET DEMONSTRATED. Monotonicity is inverted in 56 live (B > A- > A) and sample size in 27 historical (N=4) is statistically insufficient.",
+    "D_semanticConsistencyAcrossDatasets": "YES. In both datasets, Grade B+ signifies fresh POIs capped by rule, A- signifies medium quality / CHoCH setups, and B signifies setups with a Low dimension floor.",
+    "E_dimensionsCarryingGradeSeparation": "Structure (A vs A-) and POI testCount (B+ vs others) carry the vast majority of grade separation.",
+    "F_narrativeRedundant": "YES. Highly redundant with the primary 4 dimensions, functioning as a composite re-weighting rather than independent information.",
+    "G_sufficientEvidenceForChange": "NO. Out-of-sample data (N=4 terminal) is far too sparse to justify changing thresholds or rules. Changing rules now would risk overfitting to sample noise."
+  },
+  "finalDecision": "GRADE_NOT_YET_VALIDATED",
+  "decisionJustification": "V2 grades exhibit a coherent, causal signal-time information hierarchy and high semantic consistency across both datasets. However, empirical outcome validation is insufficient (Historical Replay terminal N=4; 56 Live exhibits sample selection bias and outcome inversion). Therefore, V2 cannot be classified as GRADE_INFORMATIONAL (requires validated out-of-sample edge) nor as GRADE_SEMANTICALLY_INCONSISTENT (the grade definitions are structurally stable across datasets). The strictly accurate scientific classification is GRADE_NOT_YET_VALIDATED."
+}

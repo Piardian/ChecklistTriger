@@ -1,0 +1,532 @@
+{
+  "canonicalCount": 12,
+  "canonicalTotalCount": 17,
+  "auditReportedBaseline": 169,
+  "auditActualJsonBaseline": 21,
+  "commonSignalsCount": 9,
+  "onlyCanonicalCount": 3,
+  "onlyAuditCount": 11,
+  "outcomeEquivalence": "FAIL",
+  "overallAuditValidity": "INVALID",
+  "reasons": [
+    "INVALID_BASELINE: Original audit reported 169 candidates due to absence of POI lifecycle deduplication across 15M candles (same POI emitted up to 192 times across 48h TTL).",
+    "REPLAY_ARCHITECTURE_MISMATCH: Custom loop bypassed canonical consolidateCandidates(), createPoiDedupeKey(), and HistoricalReplayNotifiedStore, yielding 21 candidates instead of canonical 12 resolved.",
+    "OUTCOME_ENGINE_DIVERGENCE: Custom lightweight evaluator was used instead of production evaluateOutcome() / buildResearchOutcomePlan(), causing EURJPY to resolve as EXPIRED instead of STOP_LOSS.",
+    "SELECTION_BIAS: Counterfactual populations cannot be compared against a non-reconciled, invalid baseline."
+  ],
+  "commonSignals": [
+    {
+      "signalId": "EURUSD_15m_OB_1788217200000_1788220800000",
+      "instrument": "EURUSD",
+      "timestamp": 1788354000000,
+      "dateStr": "2026-09-02T13:00:00.000Z",
+      "direction": "long",
+      "poiType": "OB",
+      "grade": "A",
+      "canonicalOutcome": "EXPIRED",
+      "auditOutcome": "EXPIRED",
+      "outcomeMatch": true,
+      "entryCanonical": 1.161395,
+      "stopCanonical": 1.16115,
+      "targetCanonical": 1.161885
+    },
+    {
+      "signalId": "EURUSD_15m_OB_1789364700000_1789365600000",
+      "instrument": "EURUSD",
+      "timestamp": 1789524000000,
+      "dateStr": "2026-09-16T02:00:00.000Z",
+      "direction": "short",
+      "poiType": "OB",
+      "grade": "A",
+      "canonicalOutcome": "EXPIRED",
+      "auditOutcome": "EXPIRED",
+      "outcomeMatch": true,
+      "entryCanonical": 1.1569099999999999,
+      "stopCanonical": 1.15716,
+      "targetCanonical": 1.1564099999999997
+    },
+    {
+      "signalId": "USDCAD_15m_FVG_1789581600000_1789581600000",
+      "instrument": "USDCAD",
+      "timestamp": 1789693200000,
+      "dateStr": "2026-09-18T01:00:00.000Z",
+      "direction": "long",
+      "poiType": "FVG",
+      "grade": "A",
+      "canonicalOutcome": "EXPIRED",
+      "auditOutcome": "EXPIRED",
+      "outcomeMatch": true,
+      "entryCanonical": 1.395235,
+      "stopCanonical": 1.39455,
+      "targetCanonical": 1.396605
+    },
+    {
+      "signalId": "USDCHF_15m_OB_1789373700000_1789377300000",
+      "instrument": "USDCHF",
+      "timestamp": 1789431300000,
+      "dateStr": "2026-09-15T00:15:00.000Z",
+      "direction": "short",
+      "poiType": "OB",
+      "grade": "A",
+      "canonicalOutcome": "EXPIRED",
+      "auditOutcome": "EXPIRED",
+      "outcomeMatch": true,
+      "entryCanonical": 0.81925,
+      "stopCanonical": 0.81963,
+      "targetCanonical": 0.8184900000000002
+    },
+    {
+      "signalId": "EURJPY_15m_FVG_1789409700000_1789410600000",
+      "instrument": "EURJPY",
+      "timestamp": 1789414200000,
+      "dateStr": "2026-09-14T19:30:00.000Z",
+      "direction": "short",
+      "poiType": "FVG",
+      "grade": "A",
+      "canonicalOutcome": "STOP_LOSS",
+      "auditOutcome": "EXPIRED",
+      "outcomeMatch": false,
+      "entryCanonical": 178.368595,
+      "stopCanonical": 178.41852,
+      "targetCanonical": 178.268745
+    },
+    {
+      "signalId": "GBPCHF_15m_OB_1789458300000_1789459200000",
+      "instrument": "GBPCHF",
+      "timestamp": 1789462800000,
+      "dateStr": "2026-09-15T09:00:00.000Z",
+      "direction": "short",
+      "poiType": "OB",
+      "grade": "A",
+      "canonicalOutcome": "STOP_LOSS",
+      "auditOutcome": "STOP",
+      "outcomeMatch": true,
+      "entryCanonical": 1.1019,
+      "stopCanonical": 1.10233,
+      "targetCanonical": 1.1010400000000002
+    },
+    {
+      "signalId": "GBPCHF_15m_OB_1789709400000_1789712100000",
+      "instrument": "GBPCHF",
+      "timestamp": 1789731000000,
+      "dateStr": "2026-09-18T11:30:00.000Z",
+      "direction": "long",
+      "poiType": "OB",
+      "grade": "A",
+      "canonicalOutcome": "STOP_LOSS",
+      "auditOutcome": "STOP",
+      "outcomeMatch": true,
+      "entryCanonical": 1.1012849999999998,
+      "stopCanonical": 1.1009,
+      "targetCanonical": 1.1020549999999996
+    },
+    {
+      "signalId": "CHFJPY_15m_OB_1789511400000_1789515000000",
+      "instrument": "CHFJPY",
+      "timestamp": 1789536600000,
+      "dateStr": "2026-09-16T05:30:00.000Z",
+      "direction": "long",
+      "poiType": "OB",
+      "grade": "A",
+      "canonicalOutcome": "STOP_LOSS",
+      "auditOutcome": "STOP",
+      "outcomeMatch": true,
+      "entryCanonical": 189.39574499999998,
+      "stopCanonical": 189.34634,
+      "targetCanonical": 189.49455499999993
+    },
+    {
+      "signalId": "BTCUSD_15m_OB_1789389900000_1789392600000",
+      "instrument": "BTCUSD",
+      "timestamp": 1789444800000,
+      "dateStr": "2026-09-15T04:00:00.000Z",
+      "direction": "long",
+      "poiType": "OB",
+      "grade": "A",
+      "canonicalOutcome": "EXPIRED",
+      "auditOutcome": "EXPIRED",
+      "outcomeMatch": true,
+      "entryCanonical": 77772.535,
+      "stopCanonical": 77614.06,
+      "targetCanonical": 78089.48500000002
+    }
+  ],
+  "onlyCanonical": [
+    {
+      "signalId": "AUDUSD_15m_OB_1789340400000_1789342200000",
+      "instrument": "AUDUSD",
+      "cohort": "CORE_UNIVERSE",
+      "direction": "short",
+      "poiType": "OB",
+      "timestamp": 1789506000000,
+      "dateStr": "2026-09-15T21:00:00.000Z",
+      "entry": 0.71609,
+      "stop": 0.71638,
+      "target": 0.71551,
+      "riskDistance": 0.00029000000000001247,
+      "outcomeStatus": "EXPIRED",
+      "outcomeReasonCode": "ENTRY_WINDOW_EXPIRED",
+      "rrAchieved": null,
+      "maximumFavorableExcursion": null,
+      "maximumAdverseExcursion": null,
+      "evaluatedCandles": 16,
+      "v1": {
+        "grade": "A",
+        "score": 6
+      },
+      "v2": {
+        "overallQuality": "Low",
+        "grade": "B",
+        "qualityBand": "Low",
+        "structureQuality": "High",
+        "displacementQuality": "Medium",
+        "poiQuality": "High",
+        "contextQuality": "Low",
+        "narrativeQuality": "Medium",
+        "caps": [
+          "POI quality is neutral or weak."
+        ],
+        "penalties": [
+          "Displacement is present but not strong."
+        ],
+        "stories": {
+          "context": "Neutral",
+          "liquidity": "Strong",
+          "reaction": "Neutral",
+          "continuation": "Neutral"
+        },
+        "contextDetails": {
+          "htfAlignment": "Aligned",
+          "htfSupportsDirection": true,
+          "pd4H": "acceptable"
+        },
+        "explainability": {
+          "supportedBy": [
+            "4H bias supports direction",
+            "Sweep/liquidity event present",
+            "BOS present",
+            "Displacement present"
+          ],
+          "weakenedBy": [
+            "4H Premium/Discount does not ideally support short.",
+            "Context Story: Neutral (HTF=bearish/bearish | PD=eq/premium/discount | POI tests=0)",
+            "Liquidity Story: Strong (Range Low sweep evidence present)",
+            "Reaction Story: Neutral (displacement grade points=1, POI tests=0)",
+            "Continuation Story: Neutral (BOS with HTF support=true)",
+            "Overall Narrative: Medium",
+            "POI_NEUTRAL_OR_WEAK: POI quality is neutral or weak.",
+            "MEDIUM_DISPLACEMENT: Displacement is present but not strong."
+          ],
+          "summary": "V2 shadow grade B: Narrative has 1 weak point(s). Narrative=Medium (70/100).",
+          "evidenceScore": 34
+        }
+      },
+      "validationCloseTimestamp": 1789506000000,
+      "marketDataTimestamp": 1789342200000,
+      "poiFormedTimestamp": 1789340400000,
+      "provenance": {
+        "structure": "EXACT_PERSISTED",
+        "displacement": "EXACT_PERSISTED",
+        "poi": "EXACT_PERSISTED",
+        "context": "EXACT_PERSISTED",
+        "narrative": "EXACT_PERSISTED",
+        "quality": "EXACT_PERSISTED",
+        "grade": "EXACT_PERSISTED",
+        "caps": "EXACT_PERSISTED",
+        "penalties": "EXACT_PERSISTED"
+      }
+    },
+    {
+      "signalId": "NZDUSD_15m_FVG_1789581600000_1789581600000",
+      "instrument": "NZDUSD",
+      "cohort": "CORE_UNIVERSE",
+      "direction": "short",
+      "poiType": "FVG",
+      "timestamp": 1789621200000,
+      "dateStr": "2026-09-17T05:00:00.000Z",
+      "entry": 0.574995,
+      "stop": 0.57577,
+      "target": 0.5734450000000001,
+      "riskDistance": 0.0007749999999999702,
+      "outcomeStatus": "EXPIRED",
+      "outcomeReasonCode": "ENTRY_WINDOW_EXPIRED",
+      "rrAchieved": null,
+      "maximumFavorableExcursion": null,
+      "maximumAdverseExcursion": null,
+      "evaluatedCandles": 16,
+      "v1": {
+        "grade": "A",
+        "score": 6
+      },
+      "v2": {
+        "overallQuality": "Low",
+        "grade": "B",
+        "qualityBand": "Low",
+        "structureQuality": "High",
+        "displacementQuality": "Medium",
+        "poiQuality": "Medium",
+        "contextQuality": "Low",
+        "narrativeQuality": "Medium",
+        "caps": [],
+        "penalties": [
+          "Displacement is present but not strong."
+        ],
+        "stories": {
+          "context": "Neutral",
+          "liquidity": "Neutral",
+          "reaction": "Neutral",
+          "continuation": "Neutral"
+        },
+        "contextDetails": {
+          "htfAlignment": "Aligned",
+          "htfSupportsDirection": true,
+          "pd4H": "acceptable"
+        },
+        "explainability": {
+          "supportedBy": [
+            "4H bias supports direction",
+            "Sweep/liquidity event present",
+            "BOS present",
+            "Displacement present"
+          ],
+          "weakenedBy": [
+            "4H Premium/Discount does not ideally support short.",
+            "Context Story: Neutral (HTF=bearish/bearish | PD=eq/premium/premium | POI tests=1)",
+            "Liquidity Story: Neutral (Unknown sweep evidence present)",
+            "Reaction Story: Neutral (displacement grade points=1, POI tests=1)",
+            "Continuation Story: Neutral (BOS with HTF support=true)",
+            "Overall Narrative: Medium",
+            "MEDIUM_DISPLACEMENT: Displacement is present but not strong."
+          ],
+          "summary": "V2 shadow grade B: Narrative has 1 weak point(s). Narrative=Medium (60/100).",
+          "evidenceScore": 42
+        }
+      },
+      "validationCloseTimestamp": 1789621200000,
+      "marketDataTimestamp": 1789581600000,
+      "poiFormedTimestamp": 1789581600000,
+      "provenance": {
+        "structure": "EXACT_PERSISTED",
+        "displacement": "EXACT_PERSISTED",
+        "poi": "EXACT_PERSISTED",
+        "context": "EXACT_PERSISTED",
+        "narrative": "EXACT_PERSISTED",
+        "quality": "EXACT_PERSISTED",
+        "grade": "EXACT_PERSISTED",
+        "caps": "EXACT_PERSISTED",
+        "penalties": "EXACT_PERSISTED"
+      }
+    },
+    {
+      "signalId": "BTCUSD_15m_OB_1789349400000_1789350300000",
+      "instrument": "BTCUSD",
+      "cohort": "CRYPTO_UNIVERSE",
+      "direction": "long",
+      "poiType": "OB",
+      "timestamp": 1789445700000,
+      "dateStr": "2026-09-15T04:15:00.000Z",
+      "entry": 76799.82500000001,
+      "stop": 76635.41,
+      "target": 77128.65500000003,
+      "riskDistance": 164.41500000000815,
+      "outcomeStatus": "TAKE_PROFIT",
+      "outcomeReasonCode": "TAKE_PROFIT_REACHED",
+      "rrAchieved": 2,
+      "maximumFavorableExcursion": 376.24499999999534,
+      "maximumAdverseExcursion": 92.2050000000163,
+      "evaluatedCandles": 26,
+      "v1": {
+        "grade": "A",
+        "score": 8
+      },
+      "v2": {
+        "overallQuality": "High",
+        "grade": "B+",
+        "qualityBand": "Medium",
+        "structureQuality": "Medium",
+        "displacementQuality": "Medium",
+        "poiQuality": "High",
+        "contextQuality": "High",
+        "narrativeQuality": "High",
+        "caps": [
+          "POI quality is neutral or weak."
+        ],
+        "penalties": [
+          "Displacement is present but not strong.",
+          "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+        ],
+        "stories": {
+          "context": "Strong",
+          "liquidity": "Neutral",
+          "reaction": "Neutral",
+          "continuation": "Strong"
+        },
+        "contextDetails": {
+          "htfAlignment": "Aligned",
+          "htfSupportsDirection": true,
+          "pd4H": "acceptable"
+        },
+        "explainability": {
+          "supportedBy": [
+            "4H bias supports direction",
+            "Sweep/liquidity event present",
+            "CHoCH present",
+            "Displacement present"
+          ],
+          "weakenedBy": [
+            "Context Story: Strong (HTF=bullish/bullish | PD=discount/discount/discount | POI tests=0)",
+            "Liquidity Story: Neutral (Unknown sweep evidence present)",
+            "Reaction Story: Neutral (displacement grade points=1, POI tests=0)",
+            "Continuation Story: Strong (CHoCH with HTF support=true)",
+            "Overall Narrative: High",
+            "POI_NEUTRAL_OR_WEAK: POI quality is neutral or weak.",
+            "MEDIUM_DISPLACEMENT: Displacement is present but not strong.",
+            "CHoCH_REQUIRES_NARRATIVE_CONFIRMATION: CHoCH setup requires stronger narrative confirmation than continuation BOS."
+          ],
+          "summary": "V2 shadow grade B+: Context, structure, liquidity and POI story are coherent. Narrative=High (80/100).",
+          "evidenceScore": 71
+        }
+      },
+      "validationCloseTimestamp": 1789445700000,
+      "marketDataTimestamp": 1789350300000,
+      "poiFormedTimestamp": 1789349400000,
+      "provenance": {
+        "structure": "EXACT_PERSISTED",
+        "displacement": "EXACT_PERSISTED",
+        "poi": "EXACT_PERSISTED",
+        "context": "EXACT_PERSISTED",
+        "narrative": "EXACT_PERSISTED",
+        "quality": "EXACT_PERSISTED",
+        "grade": "EXACT_PERSISTED",
+        "caps": "EXACT_PERSISTED",
+        "penalties": "EXACT_PERSISTED"
+      }
+    }
+  ],
+  "onlyAudit": [
+    {
+      "symbol": "EURUSD",
+      "timestamp": 1787865300000,
+      "outcome": "EXPIRED"
+    },
+    {
+      "symbol": "EURUSD",
+      "timestamp": 1787913000000,
+      "outcome": "EXPIRED"
+    },
+    {
+      "symbol": "EURUSD",
+      "timestamp": 1788375600000,
+      "outcome": "EXPIRED"
+    },
+    {
+      "symbol": "GBPUSD",
+      "timestamp": 1789521300000,
+      "outcome": "EXPIRED"
+    },
+    {
+      "symbol": "AUDUSD",
+      "timestamp": 1789625700000,
+      "outcome": "EXPIRED"
+    },
+    {
+      "symbol": "USDJPY",
+      "timestamp": 1789750800000,
+      "outcome": "EXPIRED"
+    },
+    {
+      "symbol": "USDJPY",
+      "timestamp": 1789750800000,
+      "outcome": "EXPIRED"
+    },
+    {
+      "symbol": "USDJPY",
+      "timestamp": 1789750800000,
+      "outcome": "EXPIRED"
+    },
+    {
+      "symbol": "EURJPY",
+      "timestamp": 1789750800000,
+      "outcome": "EXPIRED"
+    },
+    {
+      "symbol": "EURJPY",
+      "timestamp": 1789750800000,
+      "outcome": "EXPIRED"
+    },
+    {
+      "symbol": "GBPCHF",
+      "timestamp": 1789701300000,
+      "outcome": "EXPIRED"
+    }
+  ],
+  "outcomeMismatches": [
+    {
+      "signalId": "EURJPY_15m_FVG_1789409700000_1789410600000",
+      "canonical": "STOP_LOSS",
+      "audit": "EXPIRED"
+    }
+  ],
+  "ablationRules": [
+    {
+      "rule": "BASELINE",
+      "reportedCount": 21,
+      "validity": "INVALID: baseline reconciliation failed & canonical outcome mismatch"
+    },
+    {
+      "rule": "NO_TTL",
+      "reportedCount": 23,
+      "validity": "INVALID: baseline reconciliation failed & canonical outcome mismatch"
+    },
+    {
+      "rule": "NO_4H_DIRECTION",
+      "reportedCount": 41,
+      "validity": "INVALID: baseline reconciliation failed & canonical outcome mismatch"
+    },
+    {
+      "rule": "NO_DISPLACEMENT",
+      "reportedCount": 52,
+      "validity": "INVALID: baseline reconciliation failed & canonical outcome mismatch"
+    },
+    {
+      "rule": "NO_DISTANCE",
+      "reportedCount": 29,
+      "validity": "INVALID: baseline reconciliation failed & canonical outcome mismatch"
+    },
+    {
+      "rule": "NO_MICRO_STOP",
+      "reportedCount": 41,
+      "validity": "INVALID: baseline reconciliation failed & canonical outcome mismatch"
+    },
+    {
+      "rule": "NO_4H_PD",
+      "reportedCount": 140,
+      "validity": "INVALID: baseline reconciliation failed & canonical outcome mismatch"
+    },
+    {
+      "rule": "NO_TEST_COUNT",
+      "reportedCount": 70,
+      "validity": "INVALID: baseline reconciliation failed & canonical outcome mismatch"
+    },
+    {
+      "rule": "NO_SWEEP",
+      "reportedCount": 36,
+      "validity": "INVALID: baseline reconciliation failed & canonical outcome mismatch"
+    },
+    {
+      "rule": "NO_POI_INTEGRITY",
+      "reportedCount": 21,
+      "validity": "INVALID: baseline reconciliation failed & canonical outcome mismatch"
+    },
+    {
+      "rule": "NO_1H_ALIGNMENT",
+      "reportedCount": 38,
+      "validity": "INVALID: baseline reconciliation failed & canonical outcome mismatch"
+    },
+    {
+      "rule": "NO_1H_15M_PD",
+      "reportedCount": 25,
+      "validity": "INVALID: baseline reconciliation failed & canonical outcome mismatch"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import { detectAllFVGs } from '../src/fvgDetector';
 import { findDisplacementLeg } from '../src/displacementLeg';
 import { scoreDisplacementQuality } from '../src/displacementQualityScorer';
 import { calculateRange } from '../src/rangeCalculator';
-import { detectSweeps, detectSwingSweeps, mergeSweepEvents } from '../src/sweepDetector';
+import { detectSweeps, detectSwingSweeps, mergeSweepEvents, SweepEvent } from '../src/sweepDetector';
 import { determineModel, ModelState } from '../src/modelDeterminer';
 import { countOBTests, countFVGTests } from '../src/poiTestCounter';
 import { calculateGrade, GradeInput, GradeResult } from '../src/gradeCalculator';
@@ -22,12 +22,20 @@ import { DetectorResult, SetupAssessment } from '../src/setupAssessment';
 import { recordPipelineFilterTelemetry, recordPoiLifecycleTelemetry } from './telemetry';
 import { Symbol, isSymbolBlacklisted } from './universe';
 import { getPipSize, calculateDistance, detectAssetClass, isBoxTooNarrow } from '../src/assetMetrics';
-import { isRiskBelowAtrNoiseFloor } from '../src/entryMechanics';
+import { isRiskBelowAtrNoiseFloor, calculateCeEntry } from '../src/entryMechanics';
 import { consolidateCandidates } from '../src/poiConsolidator';
 import { detectLiquidityMagnet, resolveDisplayLiquidityMagnet, detectInducementMagnet, LiquidityMagnet } from '../src/liquidityMagnetDetector';
 import { detectOpposingObstacle, OpposingObstacle } from '../src/opposingObstacleDetector';
 import { evaluateApproachVelocity, ApproachVelocityInfo } from '../src/approachVelocity';
-import { isPoiInvalidated as evaluatePoiInvalidation } from '../src/poiValidity';
+import {
+  detectMarketRegime,
+  findFresh4hExternalSweep,
+  MarketRegimeState,
+} from '../src/marketRegimeDetector';
+import {
+  isPoiInvalidated as evaluatePoiInvalidation,
+  isPoiHistoricallyInvalidated,
+} from '../src/poiValidity';
 import { SMC_ADMISSION_RULEBOOK_VERSION, getPoiTtlMs, getMinimumDisplacementGradePoints, getDistanceRule } from '../src/smcAdmissionRulebook';
 import { appendResearchPoiEvaluation, researchPoiInputBase } from './researchLedger';
 import { ActivePoiWatchlist } from './activePoiWatchlist';
@@ -68,6 +76,11 @@ export interface NotificationCandidate {
   modelState?: ModelState | null;
   approachVelocity?: ApproachVelocityInfo;
   allowTrendContinuationPD?: boolean;
+  triggerCandle?: Candle;
+  atr15mPips?: number | null;
+  isExhaustionSweepShallowFvg?: boolean;
+  marketRegime?: MarketRegimeState;
+  externalSweep4h?: SweepEvent | null;
 }
 
 export function evaluateLiquidityRunway(
@@ -75,12 +88,20 @@ export function evaluateLiquidityRunway(
   tradeDirection: 'long' | 'short',
   zone: { low: number; high: number },
   liquidityMagnet?: LiquidityMagnet | null,
-  opposingObstacle?: OpposingObstacle | null
+  opposingObstacle?: OpposingObstacle | null,
+  options?: { readonly atr15mPips?: number | null }
 ): { allowed: boolean; runwayR: number | null; barrierType: string | null } {
-  const pip = getPipSize(symbol);
-  const entryMidpoint = (zone.low + zone.high) / 2;
-  const invalidationStop = tradeDirection === 'long' ? (zone.low - pip) : (zone.high + pip);
-  const riskDistance = Math.abs(entryMidpoint - invalidationStop);
+  const plan = calculateCeEntry({
+    symbol,
+    direction: tradeDirection,
+    zoneLow: zone.low,
+    zoneHigh: zone.high,
+    entryModel: 'midpoint',
+    dynamicBuffer: true,
+    atr15mPips: options?.atr15mPips,
+  });
+  const entryMidpoint = plan.entryPrice;
+  const riskDistance = plan.riskDistance;
 
   if (riskDistance <= 0) {
     return { allowed: true, runwayR: null, barrierType: null };
@@ -337,6 +358,27 @@ export function runPipeline(
     detectSwingSweeps(candles15mCast, swings15m, symbol, '15m')
   );
 
+  // Macro Regime & 4H External Liquidity Sweep Gate
+  const marketRegime = detectMarketRegime(candles1HCast);
+  const sweeps4H = detectSwingSweeps(candles4HCast, swings4H, symbol, '4h');
+  const fresh4hExternalSweep = findFresh4hExternalSweep(
+    sweeps4H,
+    tradeDirection,
+    candles15mCast[lastIndex15m].timestamp
+  );
+  const getExpansionGateRejection = (approachVelocity: ApproachVelocityInfo): string | null => {
+    if (process.env.ENABLE_EXPANSION_EXTERNAL_SWEEP_MODE === 'false') {
+      return null;
+    }
+    if (approachVelocity.isHighKineticEnergy && !fresh4hExternalSweep) {
+      return 'high_kinetic_approach_slam';
+    }
+    if (marketRegime.regime === 'EXPANSION_LIQUIDATION' && !fresh4hExternalSweep) {
+      return 'expansion_requires_4h_external_sweep';
+    }
+    return null;
+  };
+
   const candidates: NotificationCandidate[] = [];
 
   const observePoiLifecycle = (
@@ -363,8 +405,16 @@ export function runPipeline(
       .map(event => ({ type: event.type, direction: event.direction, timestamp: event.breakTimestamp }));
     const invalidationTolerance = pipSize(symbol);
     const isInvalidated =
-      (tradeDirection === 'long' && validationCandle.close < zone.low - invalidationTolerance) ||
-      (tradeDirection === 'short' && validationCandle.close > zone.high + invalidationTolerance);
+      evaluatePoiInvalidation(tradeDirection, zone.low, zone.high, validationCandle.close, invalidationTolerance) ||
+      isPoiHistoricallyInvalidated(
+        tradeDirection,
+        zone.low,
+        zone.high,
+        candles15mCast,
+        origin.breakCandleIndex + 1,
+        lastIndex15m,
+        invalidationTolerance
+      );
     const poiTestCount = poiType === 'OB'
       ? countOBTests(candles15mCast, poi as OrderBlock, lastIndex15m).testCount
       : countFVGTests(candles15mCast, poi as FVG, lastIndex15m).testCount;
@@ -533,6 +583,40 @@ export function runPipeline(
     }
   };
 
+  const checkPoiValidityAndFreshness = (
+    zoneLow: number,
+    zoneHigh: number,
+    relatedEvent: import('../src/types').StructureEvent,
+    currentMarketTime: number
+  ): 'poi_invalidated' | 'stale_poi_15m_trend_reversed' | null => {
+    const tol = getPipSize(symbol);
+    if (
+      evaluatePoiInvalidation(tradeDirection, zoneLow, zoneHigh, validationCandle.close, tol) ||
+      isPoiHistoricallyInvalidated(
+        tradeDirection,
+        zoneLow,
+        zoneHigh,
+        candles15mCast,
+        relatedEvent.breakCandleIndex + 1,
+        lastIndex15m,
+        tol
+      )
+    ) {
+      return 'poi_invalidated';
+    }
+    if (
+      isStaleWithReversed15mTrend(
+        tradeDirection,
+        structureState15m.currentTrend,
+        relatedEvent.breakTimestamp,
+        currentMarketTime
+      )
+    ) {
+      return 'stale_poi_15m_trend_reversed';
+    }
+    return null;
+  };
+
   // Process OBs
   for (const ob of obs) {
     filterMetrics.evaluatedPois += 1;
@@ -606,10 +690,11 @@ export function runPipeline(
       continue;
     }
 
-    // POI invalidation is an admission gate, not telemetry-only.
-    if (evaluatePoiInvalidation(tradeDirection, ob.low, ob.high, validationCandle.close, getPipSize(symbol))) {
-      reject('poi_invalidated');
-      observePoiLifecycle('OB', ob, formedTimestamp, ['poi_invalidated']);
+    // POI invalidation & stale reversed-15M trend admission gates
+    const obInvalidOrStale = checkPoiValidityAndFreshness(ob.low, ob.high, ob.relatedEvent, currentMarketTime);
+    if (obInvalidOrStale !== null) {
+      reject(obInvalidOrStale);
+      observePoiLifecycle('OB', ob, formedTimestamp, [obInvalidOrStale]);
       continue;
     }
 
@@ -652,7 +737,14 @@ export function runPipeline(
       pd15M,
       modelState,
       dq,
-      pd1H
+      pd1H,
+      {
+        structureEvents4H: structureState4H.events,
+        structureEvents1H: structureState1H.events,
+        currentTrend15m: structureState15m.currentTrend,
+        poiStructureEventType: ob.relatedEvent.type,
+        opposingObstacle,
+      }
     );
 
     const approachVelocity = evaluateApproachVelocity(
@@ -665,8 +757,22 @@ export function runPipeline(
       atrPips
     );
 
+    const obExpansionRejection = getExpansionGateRejection(approachVelocity);
+    if (obExpansionRejection !== null) {
+      reject(obExpansionRejection);
+      observePoiLifecycle('OB', ob, formedTimestamp, [obExpansionRejection]);
+      continue;
+    }
+
     // Minimum 2.0R (1:2) Liquidity Runway Filter (Item 2)
-    const runwayCheck = evaluateLiquidityRunway(symbol, tradeDirection, { low: ob.low, high: ob.high }, liquidityMagnet, opposingObstacle);
+    const runwayCheck = evaluateLiquidityRunway(
+      symbol,
+      tradeDirection,
+      { low: ob.low, high: ob.high },
+      liquidityMagnet,
+      opposingObstacle,
+      { atr15mPips: atrPips }
+    );
     if (!runwayCheck.allowed) {
       reject('insufficient_liquidity_runway');
       observePoiLifecycle('OB', ob, formedTimestamp, ['insufficient_liquidity_runway']);
@@ -804,6 +910,10 @@ export function runPipeline(
         modelState,
         approachVelocity,
         allowTrendContinuationPD,
+        triggerCandle: candles15mCast[lastIndex15m],
+        atr15mPips: atrPips,
+        marketRegime,
+        externalSweep4h: fresh4hExternalSweep,
       });
     } else {
       recordGradeBlockOverlap(gradeResult.blockReasons);
@@ -887,10 +997,11 @@ export function runPipeline(
       continue;
     }
 
-    // POI invalidation is an admission gate, not telemetry-only.
-    if (evaluatePoiInvalidation(tradeDirection, fvg.gapLow, fvg.gapHigh, validationCandle.close, getPipSize(symbol))) {
-      reject('poi_invalidated');
-      observePoiLifecycle('FVG', fvg, formedTimestamp, ['poi_invalidated']);
+    // POI invalidation & stale reversed-15M trend admission gates
+    const fvgInvalidOrStale = checkPoiValidityAndFreshness(fvg.gapLow, fvg.gapHigh, fvg.relatedEvent, currentMarketTime);
+    if (fvgInvalidOrStale !== null) {
+      reject(fvgInvalidOrStale);
+      observePoiLifecycle('FVG', fvg, formedTimestamp, [fvgInvalidOrStale]);
       continue;
     }
 
@@ -925,6 +1036,17 @@ export function runPipeline(
       currentIndex1h: lastIndex1H,
     });
 
+    const isExhaustionSweepShallowFvg = evaluateIsExhaustionSweepShallowFvg(
+      tradeDirection,
+      fvg,
+      candles15mCast,
+      lastIndex15m,
+      sweeps,
+      pd1H,
+      pd4H,
+      pd15M
+    );
+
     const allowTrendContinuationPD = shouldAllowTrendContinuationPD(
       symbol,
       tradeDirection,
@@ -933,7 +1055,15 @@ export function runPipeline(
       pd15M,
       modelState,
       dq,
-      pd1H
+      pd1H,
+      {
+        structureEvents4H: structureState4H.events,
+        structureEvents1H: structureState1H.events,
+        currentTrend15m: structureState15m.currentTrend,
+        poiStructureEventType: fvg.relatedEvent.type,
+        opposingObstacle,
+        isExhaustionSweep: isExhaustionSweepShallowFvg,
+      }
     );
 
     const approachVelocity = evaluateApproachVelocity(
@@ -946,8 +1076,22 @@ export function runPipeline(
       atrPips
     );
 
+    const fvgExpansionRejection = getExpansionGateRejection(approachVelocity);
+    if (fvgExpansionRejection !== null) {
+      reject(fvgExpansionRejection);
+      observePoiLifecycle('FVG', fvg, formedTimestamp, [fvgExpansionRejection]);
+      continue;
+    }
+
     // Minimum 2.0R (1:2) Liquidity Runway Filter (Item 2)
-    const runwayCheck = evaluateLiquidityRunway(symbol, tradeDirection, { low: fvg.gapLow, high: fvg.gapHigh }, liquidityMagnet, opposingObstacle);
+    const runwayCheck = evaluateLiquidityRunway(
+      symbol,
+      tradeDirection,
+      { low: fvg.gapLow, high: fvg.gapHigh },
+      liquidityMagnet,
+      opposingObstacle,
+      { atr15mPips: atrPips }
+    );
     if (!runwayCheck.allowed) {
       reject('insufficient_liquidity_runway');
       observePoiLifecycle('FVG', fvg, formedTimestamp, ['insufficient_liquidity_runway']);
@@ -1100,6 +1244,11 @@ export function runPipeline(
         modelState,
         approachVelocity,
         allowTrendContinuationPD,
+        triggerCandle: candles15mCast[lastIndex15m],
+        atr15mPips: atrPips,
+        isExhaustionSweepShallowFvg,
+        marketRegime,
+        externalSweep4h: fresh4hExternalSweep,
       });
     } else {
       recordGradeBlockOverlap(gradeResult.blockReasons);
@@ -1199,6 +1348,15 @@ export function runPipeline(
   }
 }
 
+export interface TrendContinuationContext {
+  readonly structureEvents4H?: readonly { type: 'BOS' | 'CHoCH'; direction: 'bullish' | 'bearish' }[];
+  readonly structureEvents1H?: readonly { type: 'BOS' | 'CHoCH'; direction: 'bullish' | 'bearish' }[];
+  readonly currentTrend15m?: 'bullish' | 'bearish' | 'range' | 'undefined';
+  readonly poiStructureEventType?: 'BOS' | 'CHoCH';
+  readonly opposingObstacle?: OpposingObstacle | null;
+  readonly isExhaustionSweep?: boolean;
+}
+
 export function shouldAllowTrendContinuationPD(
   _symbol: string,
   tradeDirection: 'long' | 'short',
@@ -1207,16 +1365,56 @@ export function shouldAllowTrendContinuationPD(
   pd15M: PremiumDiscountState | undefined,
   modelState: ModelState,
   dq: DisplacementQuality | null,
-  pd1H?: PremiumDiscountState
+  pd1H?: PremiumDiscountState,
+  context?: TrendContinuationContext
 ): boolean {
+  // 1. Exhaustion & Immediate Opposing Wall Veto
+  if (context?.isExhaustionSweep) return false;
+  if (context?.opposingObstacle?.hasObstacle && context.opposingObstacle.distancePips <= 15) {
+    return false;
+  }
+
+  // 2. Must have a valid continuation or sweep-confirmed pullback model
   const hasValidModel =
     modelState.model === 'model2_continuation' ||
     (modelState.model === 'model1_reversal' && modelState.triggeringSweep !== null);
   if (!hasValidModel) return false;
 
+  // 3. Strict Multi-Timeframe Directional Alignment (4H + 1H aligned, 15M must NOT have broken opposite)
   const expectedBias = tradeDirection === 'long' ? 'bullish' : 'bearish';
+  const oppositeBias = tradeDirection === 'long' ? 'bearish' : 'bullish';
   if (bias4H !== expectedBias || bias1H !== expectedBias) return false;
+  if (context?.currentTrend15m === oppositeBias) return false;
 
+  // 4. Confirmed Institutional Trend Proof (BOS Stair-Stepping, not bare V-spike CHoCH)
+  const hasHtfEventHistory =
+    (context?.structureEvents1H?.length ?? 0) > 0 ||
+    (context?.structureEvents4H?.length ?? 0) > 0;
+  if (hasHtfEventHistory) {
+    const last1HEvent = context?.structureEvents1H?.length
+      ? context.structureEvents1H[context.structureEvents1H.length - 1]
+      : undefined;
+    const last4HEvent = context?.structureEvents4H?.length
+      ? context.structureEvents4H[context.structureEvents4H.length - 1]
+      : undefined;
+    const has1HBos =
+      last1HEvent !== undefined &&
+      last1HEvent.type === 'BOS' &&
+      last1HEvent.direction === expectedBias;
+    const has4HBosWith15mBos =
+      last4HEvent !== undefined &&
+      last4HEvent.type === 'BOS' &&
+      last4HEvent.direction === expectedBias &&
+      context?.poiStructureEventType === 'BOS';
+    if (!has1HBos && !has4HBosWith15mBos) return false;
+  }
+
+  // 5. Mandatory Local Pullback Geometry (Anti-FOMO / Never Chase Double-Premium or Double-Discount)
+  const is1HPDDirectlyOpposite = Boolean(
+    pd1H &&
+    ((tradeDirection === 'long' && pd1H.status === 'premium') ||
+     (tradeDirection === 'short' && pd1H.status === 'discount'))
+  );
   const is15MPDOpposite = Boolean(
     pd15M &&
     ((tradeDirection === 'long' && pd15M.status === 'premium') ||
@@ -1227,18 +1425,21 @@ export function shouldAllowTrendContinuationPD(
     ((tradeDirection === 'long' && pd1H.status === 'discount') ||
      (tradeDirection === 'short' && pd1H.status === 'premium'))
   );
-  if (is15MPDOpposite && !is1HPDInIdealZone) return false;
-
   const is15MPDInIdealZone = Boolean(
     pd15M &&
     ((tradeDirection === 'long' && pd15M.status === 'discount') ||
      (tradeDirection === 'short' && pd15M.status === 'premium'))
   );
-  if (dq !== null && dq.gradePoints >= 1 && (is1HPDInIdealZone || is15MPDInIdealZone)) {
+  if (is15MPDOpposite && !is1HPDInIdealZone) return false;
+  if (is1HPDDirectlyOpposite && !is15MPDInIdealZone) return false;
+
+  // 6. Institutional Momentum Requirement
+  if (dq === null || dq.gradePoints < 1) return false;
+  if (dq.gradePoints >= 2 && dq.quality === 'güçlü') {
     return true;
   }
 
-  return dq !== null && dq.gradePoints >= 2 && dq.quality === 'güçlü';
+  return (is1HPDInIdealZone || is15MPDInIdealZone) && modelState.triggeringSweep !== null;
 }
 
 function isStructureEventUsable(event: import('../src/types').StructureEvent, currentIndex: number): boolean {
@@ -1264,6 +1465,30 @@ export function filterClosedCandles(
 }
 
 export const MAX_POI_AGE_MS = getPoiTtlMs();
+export const STALE_REVERSED_15M_TREND_MS = 9 * 60 * 60 * 1000; // 9 hours
+
+/**
+ * Rejects stale POIs (> 9h since break) only when the 15M structure trend has reversed against
+ * the trade direction, preserving normal < 9h pullback setups.
+ */
+export function isStaleWithReversed15mTrend(
+  tradeDirection: 'long' | 'short',
+  currentTrend15m: 'bullish' | 'bearish' | 'range' | 'undefined',
+  breakTimestamp: number,
+  currentMarketTime: number
+): boolean {
+  if (!Number.isFinite(breakTimestamp) || !Number.isFinite(currentMarketTime)) {
+    return false;
+  }
+  const ageSinceBreakMs = currentMarketTime - breakTimestamp;
+  if (ageSinceBreakMs <= STALE_REVERSED_15M_TREND_MS) {
+    return false;
+  }
+  return (
+    (tradeDirection === 'long' && currentTrend15m === 'bearish') ||
+    (tradeDirection === 'short' && currentTrend15m === 'bullish')
+  );
+}
 
 export function isDistanceExcessive(
   symbol: string,
@@ -1568,4 +1793,62 @@ function resolvePoiZone(type: 'OB' | 'FVG', poi: OrderBlock | FVG): { high: numb
   }
   const fvg = poi as FVG;
   return { high: fvg.gapHigh, low: fvg.gapLow };
+}
+
+export function evaluateIsExhaustionSweepShallowFvg(
+  tradeDirection: 'long' | 'short',
+  fvg: FVG,
+  candles: Candle[],
+  lastIndex: number,
+  sweeps: readonly SweepEvent[],
+  pd1H: PremiumDiscountState,
+  pd4H: PremiumDiscountState,
+  pd15M?: PremiumDiscountState
+): boolean {
+  const isHtfOpposing =
+    (tradeDirection === 'long' && (pd1H.status === 'premium' || pd4H.status === 'premium')) ||
+    (tradeDirection === 'short' && (pd1H.status === 'discount' || pd4H.status === 'discount'));
+
+  if (!isHtfOpposing) return false;
+
+  const checkStartIndex = Math.max(0, lastIndex - 16);
+  const recentSweeps = sweeps.filter(s => s.candleIndex >= checkStartIndex && s.candleIndex <= lastIndex);
+
+  if (tradeDirection === 'long') {
+    const hasHighSweep = recentSweeps.some(s => s.type === 'sweep_high');
+    let hasWickRejection = false;
+    for (let i = checkStartIndex; i <= Math.min(lastIndex, candles.length - 1); i++) {
+      const c = candles[i];
+      if (!c) continue;
+      const range = c.high - c.low;
+      const upperWick = c.high - Math.max(c.open, c.close);
+      if (range > 0 && upperWick / range >= 0.35 && c.high >= fvg.gapHigh) {
+        hasWickRejection = true;
+        break;
+      }
+    }
+
+    if (!hasHighSweep && !hasWickRejection) return false;
+
+    const isShallow = pd15M?.status === 'premium' || pd15M?.status === 'eq';
+    return isShallow;
+  } else {
+    const hasLowSweep = recentSweeps.some(s => s.type === 'sweep_low');
+    let hasWickRejection = false;
+    for (let i = checkStartIndex; i <= Math.min(lastIndex, candles.length - 1); i++) {
+      const c = candles[i];
+      if (!c) continue;
+      const range = c.high - c.low;
+      const lowerWick = Math.min(c.open, c.close) - c.low;
+      if (range > 0 && lowerWick / range >= 0.35 && c.low <= fvg.gapLow) {
+        hasWickRejection = true;
+        break;
+      }
+    }
+
+    if (!hasLowSweep && !hasWickRejection) return false;
+
+    const isShallow = pd15M?.status === 'discount' || pd15M?.status === 'eq';
+    return isShallow;
+  }
 }

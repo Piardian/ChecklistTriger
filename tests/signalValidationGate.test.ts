@@ -182,4 +182,131 @@ describe('Signal Validation Gate', () => {
     expect(evaluateSignalValidationGate(structureMismatch, execution).rejectionReason)
       .toContain('structure direction conflicts with trade direction');
   });
+
+  test('rejects adverse momentum marubozu candle into entry zone without rejection', () => {
+    const c = candidate();
+    c.tradeDirection = 'long';
+    c.atr15mPips = 10;
+    c.validationClosePrice = 1.1001;
+    c.triggerCandle = {
+      timestamp: Date.now(),
+      open: 1.1020,
+      high: 1.1020,
+      low: 1.1000,
+      close: 1.1001,
+    };
+
+    const result = evaluateSignalValidationGate(c, execution);
+    expect(result.validationDecision).toBe('FAIL');
+    expect(result.rejectionReason).toContain('adverse momentum marubozu candle into entry zone without rejection');
+  });
+
+  test('rejects exhaustion sweep with shallow FVG in HTF opposing territory', () => {
+    const c = candidate();
+    c.tradeDirection = 'long';
+    c.poiType = 'FVG';
+    c.poi = {
+      direction: 'bullish',
+      gapLow: 1.1000,
+      gapHigh: 1.1010,
+      relatedEvent: { ...c.poi.relatedEvent, direction: 'bullish' },
+    } as any;
+    c.pd4H = 'discount';
+    c.pd1H = 'premium';
+    c.pd15M = 'eq';
+    c.triggerCandle = {
+      timestamp: Date.now(),
+      open: 1.1005,
+      high: 1.1020,
+      low: 1.1004,
+      close: 1.1006,
+    };
+
+    const result = evaluateSignalValidationGate(c, execution);
+    expect(result.validationDecision).toBe('FAIL');
+    expect(result.rejectionReason).toContain(
+      'exhaustion sweep with premature shallow FVG in HTF opposing territory; deep discount/OTE retracement required'
+    );
+  });
+
+  test('rejects during active NewsGuard freeze window and recovers once cleared', () => {
+    const { NewsGuard } = require('../server/newsGuard') as typeof import('../server/newsGuard');
+    const guard = NewsGuard.getInstance();
+    const eventTimeMs = Date.now();
+    try {
+      guard.registerEvent({
+        id: 'TEST_CPI_FREEZE',
+        name: 'Test US CPI Release',
+        event_time_utc: new Date(eventTimeMs).toISOString(),
+        currency: 'USD',
+        impact: 'CRITICAL',
+      });
+
+      const frozenCandidate = candidate();
+      frozenCandidate.symbol = 'EURUSD';
+      frozenCandidate.marketDataTimestamp = eventTimeMs;
+
+      const blocked = evaluateSignalValidationGate(frozenCandidate, execution);
+      expect(blocked.validationDecision).toBe('FAIL');
+      expect(blocked.rejectionReason.some(r => r.includes('high-impact economic news freeze window active'))).toBe(true);
+
+      guard.clearCustomEvents();
+      const recovered = evaluateSignalValidationGate(frozenCandidate, execution);
+      expect(recovered.rejectionReason.some(r => r.includes('high-impact economic news freeze window active'))).toBe(false);
+    } finally {
+      guard.clearCustomEvents();
+    }
+  });
+
+  test('rejects during midnight rollover spread window when ENABLE_ROLLOVER_SPREAD_GUARD is true', () => {
+    const prevFlag = process.env.ENABLE_ROLLOVER_SPREAD_GUARD;
+    jest.useFakeTimers().setSystemTime(Date.UTC(2026, 9, 15, 21, 15, 0));
+    try {
+      process.env.ENABLE_ROLLOVER_SPREAD_GUARD = 'true';
+      const c = candidate();
+      c.marketDataTimestamp = Date.UTC(2026, 9, 15, 21, 10, 0);
+
+      const result = evaluateSignalValidationGate(c, execution);
+      expect(result.validationDecision).toBe('FAIL');
+      expect(result.rejectionReason.some(r => r.includes('prop firm midnight rollover spread spike window'))).toBe(true);
+    } finally {
+      jest.useRealTimers();
+      if (prevFlag === undefined) {
+        delete process.env.ENABLE_ROLLOVER_SPREAD_GUARD;
+      } else {
+        process.env.ENABLE_ROLLOVER_SPREAD_GUARD = prevFlag;
+      }
+    }
+  });
+
+  test('enforces proximity-bounded inducementMagnet (blocks near cluster, allows far cluster)', () => {
+    const nearCandidate = candidate();
+    nearCandidate.atr15mPips = 12;
+    nearCandidate.inducementMagnet = {
+      type: 'EQL',
+      priceLevel: 1.0992,
+      pointsCount: 2,
+      distancePips: 8,
+      isActive: true,
+      description: 'Near EQL cluster within dynamic stop-sweep reach',
+    };
+
+    const nearResult = evaluateSignalValidationGate(nearCandidate, execution);
+    expect(nearResult.validationDecision).toBe('FAIL');
+    expect(nearResult.rejectionReason).toContain('active inducement liquidity cluster exists behind the stop loss');
+
+    const farCandidate = candidate();
+    farCandidate.atr15mPips = 12;
+    farCandidate.inducementMagnet = {
+      type: 'EQL',
+      priceLevel: 1.0960,
+      pointsCount: 2,
+      distancePips: 40,
+      isActive: true,
+      description: 'Distant EQL cluster beyond dynamic max distance',
+    };
+
+    const farResult = evaluateSignalValidationGate(farCandidate, execution);
+    expect(farResult.rejectionReason).not.toContain('active inducement liquidity cluster exists behind the stop loss');
+  });
 });

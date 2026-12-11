@@ -96,6 +96,7 @@ export function buildDefaultExecutionView(candidate: NotificationCandidate): Exe
 }
 
 import { formatPrice, calculateDistance, getPipSize } from '../src/assetMetrics';
+import { calculateCeEntry } from '../src/entryMechanics';
 
 export function extractCandidateDisplay(candidate: NotificationCandidate) {
   const { poiType, poi, tradeDirection, currentPrice } = candidate;
@@ -115,15 +116,25 @@ export function extractCandidateDisplay(candidate: NotificationCandidate) {
     : 'Fiyat giriş bölgesinde değil. Önce bölgeye retest, ardından 1 dakikalık manuel onay.';
 
   const pip = getPipSize(candidate.symbol);
-  const entryMidpoint = (zoneLow + zoneHigh) / 2;
-  const invalidationStop = tradeDirection === 'long' ? (zoneLow - pip) : (zoneHigh + pip);
-  const riskDist = Math.abs(entryMidpoint - invalidationStop);
+  const entryPlan = calculateCeEntry({
+    symbol: candidate.symbol,
+    direction: tradeDirection,
+    zoneLow,
+    zoneHigh,
+    entryModel: 'midpoint',
+    dynamicBuffer: true,
+    atr15mPips: candidate.atr15mPips,
+  });
+
+  const entryMidpoint = entryPlan.entryPrice;
+  const invalidationStop = entryPlan.stopPrice;
+  const riskDist = entryPlan.riskDistance;
   const riskPips = Math.round((riskDist / pip) * 10) / 10;
 
-  const tp1Price = tradeDirection === 'long' ? (entryMidpoint + riskDist * 1.0) : (entryMidpoint - riskDist * 1.0);
-  const tp2Price = tradeDirection === 'long' ? (entryMidpoint + riskDist * 2.0) : (entryMidpoint - riskDist * 2.0);
+  const tp1Price = entryPlan.tp1Price;
+  const tp2Price = entryPlan.tp2Price;
 
-  let tp3Price = tradeDirection === 'long' ? (entryMidpoint + riskDist * 3.0) : (entryMidpoint - riskDist * 3.0);
+  let tp3Price = entryPlan.tp3Price;
   let tp3Label = '3.0R Açık Likidite';
 
   if (candidate.liquidityMagnet && candidate.liquidityMagnet.isActive) {

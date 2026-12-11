@@ -1,0 +1,262 @@
+{
+  "researchTitle": "V2 A+ Elite Criteria — Causal Research & Counterfactual Audit",
+  "datasetSize": 56,
+  "terminalCount": 23,
+  "v1Reference": {
+    "totalTrades": 23,
+    "tp": 12,
+    "stop": 11,
+    "winRate": "52.2%",
+    "totalR": "+18.41R",
+    "v1APlus": {
+      "total": 4,
+      "tp": 1,
+      "stop": 3,
+      "winRate": "25.0%",
+      "trades": [
+        "SIG-008 (STOP)",
+        "SIG-018 (STOP)",
+        "SIG-025 (STOP)",
+        "SIG-023 (TP)"
+      ]
+    }
+  },
+  "currentV2Baseline": {
+    "aggregateQualityRule": "Invalid/Unknown -> Invalid; Low -> Low; average >= 3.5 -> High; >=2 Elite + avg >= 4 -> Elite; else Medium",
+    "grades": {
+      "A+": 0,
+      "A": 6,
+      "A-": 20,
+      "B+": 7,
+      "B": 23,
+      "Reject": 0
+    },
+    "terminalBreakdown": {
+      "A+": {
+        "tp": 0,
+        "stop": 0,
+        "total": 0,
+        "winRate": "N/A"
+      },
+      "A": {
+        "tp": 1,
+        "stop": 3,
+        "total": 4,
+        "winRate": "25.0%",
+        "netR": "-1.00R"
+      },
+      "A-": {
+        "tp": 5,
+        "stop": 6,
+        "total": 11,
+        "winRate": "45.5%",
+        "netR": "+5.70R"
+      },
+      "B+": {
+        "tp": 0,
+        "stop": 0,
+        "total": 0,
+        "winRate": "N/A"
+      },
+      "B": {
+        "tp": 6,
+        "stop": 2,
+        "total": 8,
+        "winRate": "75.0%",
+        "netR": "+13.71R"
+      },
+      "Reject": {
+        "tp": 0,
+        "stop": 0,
+        "total": 0,
+        "winRate": "N/A"
+      }
+    }
+  },
+  "rootCauseAnalysis": {
+    "whyAPlusUnreachable": [
+      "1. Kod Mimarisinde 5 Boyutun 3'u (POI, Displacement, Context) Asla Elite Uretemez: poiQuality maksimum High (testCount 0), displacementQuality maksimum High (gradePoints 2), contextQuality maksimum High (Aligned + Ideal).",
+      "2. Geriye Kalan 2 Boyutun (Structure ve Narrative) Ikisinin Birden Elite Olmasi Zorunludur: Cunku aggregateQuality kurali en az 2 Elite gerektirmektedir.",
+      "3. Structure Elite ile Narrative Elite Arasinda Sifir Ortusme (Zero Overlap) Vardir: 56 islemde structureQuality Elite olan 3 islemde (SIG-008, SIG-020, SIG-026) likidite sweep eksikligi nedeniyle narrativeQuality Medium kalmistir. narrativeQuality Elite olan 4 islemde (SIG-023, SIG-049, SIG-053, SIG-056) ise yapi CHoCH reversal oldugu icin structureQuality Medium kalmistir.",
+      "4. POI Freshness Paradoksu (GradeCap Engeli): testCount === 0 olan taze POI'ler poiQuality = High alsa bile, setupQualityRules icindeki POI_NEUTRAL_OR_WEAK kurali (testCount !== 1) nedeniyle otomatik olarak B+ ile cap'lenmektedir."
+    ]
+  },
+  "featureInventory": [
+    {
+      "dimension": "POI Quality",
+      "existingFeatures": [
+        "poi.type (OB/FVG)",
+        "poi.testCount (0/1/2/3+)",
+        "poi.zoneHigh/Low",
+        "zoneState (Active/Invalidated)",
+        "zoneFreshness (Fresh/Tested)"
+      ],
+      "source": "src/poiTestCounter.ts, src/obDetector.ts, src/fvgDetector.ts",
+      "signalTimeAvailable": true,
+      "currentUsage": "testCount === 0 -> High, 1 -> Medium, 2 -> Low, >=3 -> Invalid. Elite YOK.",
+      "potentialStrongerUsage": "testCount === 0 (Fresh) + zoneState === Active -> Elite. Ancak POI_NEUTRAL_OR_WEAK cap engeli mevcuttur."
+    },
+    {
+      "dimension": "Displacement Quality",
+      "existingFeatures": [
+        "displacement.gradePoints (2/1/0/-2)",
+        "displacement.quality (guclu/orta/zayif/yok)",
+        "displacement.totalScore (0-4)",
+        "bodyRatioScore",
+        "consecutiveScore",
+        "fvgScore",
+        "sizeScore"
+      ],
+      "source": "src/displacementQualityScorer.ts",
+      "signalTimeAvailable": true,
+      "currentUsage": "gradePoints === 2 -> High, 1 -> Medium, 0 -> Low. Elite YOK.",
+      "potentialStrongerUsage": "gradePoints === 2 (totalScore >= 3.5) -> Elite. Ancak canli veride guclu displacement alan islemlerin %80'i (4/5) STOP olmustur."
+    },
+    {
+      "dimension": "Structure Quality",
+      "existingFeatures": [
+        "structure.eventType (BOS/CHoCH/None)",
+        "structure.direction",
+        "structure.brokenSwing",
+        "displacement.gradePoints",
+        "context.htfAlignment.supportsDirection"
+      ],
+      "source": "src/structureDetector.ts, src/setupIntelligenceEvaluator.ts",
+      "signalTimeAvailable": true,
+      "currentUsage": "BOS + disp2 + htfSupport -> Elite; BOS + (disp2 || htfSupport) -> High; CHoCH -> Medium.",
+      "potentialStrongerUsage": "Mevcut kural cok isabetlidir: BOS %69.2 kazanirken CHoCH %30.0 kazanmistir."
+    },
+    {
+      "dimension": "Context Quality",
+      "existingFeatures": [
+        "htfBias.fourHour / oneHour",
+        "premiumDiscount.fourHour / oneHour / 15m",
+        "htfAlignment.quality",
+        "premiumDiscount.quality"
+      ],
+      "source": "src/htfBiasCalculator.ts, src/premiumDiscountCalculator.ts",
+      "signalTimeAvailable": true,
+      "currentUsage": "Aligned && Ideal -> High, Conflicting || Weak -> Low, else -> Medium. Elite YOK.",
+      "potentialStrongerUsage": "Aligned + Ideal -> Elite."
+    },
+    {
+      "dimension": "Narrative Quality",
+      "existingFeatures": [
+        "contextStory",
+        "liquidityStory",
+        "reactionStory",
+        "continuationStory",
+        "overallNarrative",
+        "consistency"
+      ],
+      "source": "src/narrativeEngine.ts (assessNarrativeV1)",
+      "signalTimeAvailable": true,
+      "currentUsage": "4 Strong -> Elite; 0 Weak + >=2 Strong -> High; else Medium/Low. Elite VARDIR.",
+      "potentialStrongerUsage": "Mevcut narrative engine yapisi korunmalidir."
+    }
+  ],
+  "counterfactualCandidateAudits": [
+    {
+      "id": "C1",
+      "name": "Context Elite (Aligned + Ideal P/D)",
+      "rule": "htfAlignment === Aligned && premiumDiscount === Ideal -> contextQuality = Elite",
+      "aPlusCount": 3,
+      "terminalCount": 2,
+      "tpCount": 0,
+      "stopCount": 2,
+      "winRate": "0.0%",
+      "netR": "-2.00R",
+      "tradesSelected": [
+        "SIG-008 (STOP, -1.0R)",
+        "SIG-049 (STOP, -1.0R)",
+        "SIG-056 (AVERTED_LOSS, 0R)"
+      ],
+      "verdict": "FAILURE: Secilen terminal islemlerin %100'u STOP olmustur."
+    },
+    {
+      "id": "C2",
+      "name": "Displacement Elite (gradePoints === 2)",
+      "rule": "displacement.gradePoints === 2 -> displacementQuality = Elite",
+      "aPlusCount": 3,
+      "terminalCount": 2,
+      "tpCount": 0,
+      "stopCount": 2,
+      "winRate": "0.0%",
+      "netR": "-2.00R",
+      "tradesSelected": [
+        "SIG-008 (STOP, -1.0R)",
+        "SIG-049 (STOP, -1.0R)",
+        "SIG-056 (AVERTED_LOSS, 0R)"
+      ],
+      "verdict": "FAILURE: Guclu displacement alan islemler canli veride %80 oraninda stop olmustur."
+    },
+    {
+      "id": "C3",
+      "name": "Displacement + Context Combo Elite",
+      "rule": "disp === 2 -> Elite VE Aligned + Ideal -> Elite",
+      "aPlusCount": 3,
+      "terminalCount": 2,
+      "tpCount": 0,
+      "stopCount": 2,
+      "winRate": "0.0%",
+      "netR": "-2.00R",
+      "tradesSelected": [
+        "SIG-008 (STOP, -1.0R)",
+        "SIG-049 (STOP, -1.0R)",
+        "SIG-056 (AVERTED_LOSS, 0R)"
+      ],
+      "verdict": "FAILURE: Ayni 2 stop secilmistir."
+    },
+    {
+      "id": "C4",
+      "name": "Clean Continuation BOS Elite",
+      "rule": "BOS + HTF Aligned + Ideal P/D + disp 1 -> structureQuality = Elite & contextQuality = Elite",
+      "aPlusCount": 2,
+      "terminalCount": 1,
+      "tpCount": 0,
+      "stopCount": 1,
+      "winRate": "0.0%",
+      "netR": "-1.00R",
+      "tradesSelected": [
+        "SIG-016 (STOP, -1.0R)",
+        "SIG-046 (EXPIRED, null)"
+      ],
+      "verdict": "FAILURE: 1 terminal islem secilmis, o da STOP olmustur."
+    }
+  ],
+  "hardCapInteractions": [
+    {
+      "ruleId": "POI_NEUTRAL_OR_WEAK",
+      "maxGrade": "B+",
+      "condition": "detector.poi.testCount !== 1",
+      "impactOnAPlus": "CRITICAL BLOCKER: testCount === 0 olan taze/untested POI'lerin tamamini (15 islem) dogrudan B+'a kilitler."
+    },
+    {
+      "ruleId": "SELL_IN_4H_DISCOUNT",
+      "maxGrade": "A-",
+      "condition": "short && 4H discount",
+      "impactOnAPlus": "Kismi: SIG-030 (+4.0R TP) bu kural nedeniyle A-'ye cap'lenmistir."
+    },
+    {
+      "ruleId": "BUY_IN_4H_PREMIUM",
+      "maxGrade": "A-",
+      "condition": "long && 4H premium",
+      "impactOnAPlus": "Dogru Koruma: SIG-040 (-1.0R STOP) 4H pahali bolgede tepeden long aradigi icin A-'ye cap'lenmistir."
+    },
+    {
+      "ruleId": "HTF_ALIGNMENT_MIXED",
+      "maxGrade": "B+",
+      "condition": "context.htfAlignment.quality !== Aligned",
+      "impactOnAPlus": "Dogru Koruma: 4H ve 1H bias uyumsuz oldugunda B+'a cap'ler."
+    }
+  ],
+  "recommendation": {
+    "finalVerdict": "DO NOT IMPLEMENT",
+    "scientificRationale": "Canli 56 islem veri setinde, A+ uretimini saglayacak sekilde gevsetilen veya turetilebilen TUM aday Elite kurallari, gercek canli piyasada STOP olmus islemleri (ozellikle SIG-008 ve SIG-049) A+ seviyesine yukseltmekte ve %0.0 win rate (0 TP / 2 STOP) uretmektedir. V2'nin 0 A+ uretmesi bir bug degil, gercekte canli 56 islem icerisinde kusursuz bir A+ setup olmadigini gosteren dogru ve kati bir guvenlik filtresidir.",
+    "bestCandidateIfEverPursued": {
+      "name": "Prism Context & Continuation Elite (PCC-Elite)",
+      "conditions": "structureQuality = Elite (BOS + HTF Destek) VE contextQuality = Elite (4H+1H Aligned + Ideal P/D)",
+      "status": "EXPERIMENTAL ONLY — NOT READY FOR IMPLEMENTATION"
+    }
+  }
+}

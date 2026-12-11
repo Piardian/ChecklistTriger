@@ -1,0 +1,4789 @@
+{
+  "metadata": {
+    "title": "V2 Expanded Historical Out-of-Sample Audit",
+    "timestamp": "2026-09-18T14:20:57.192Z",
+    "evaluatorVersion": "SetupAssessment.v2",
+    "rulebookVersion": "SetupQualityRulebook.v1",
+    "branch": "audit-fixes-2026-09",
+    "totalInstruments": 27
+  },
+  "dataQualityGate": {
+    "gateStatus": "PASS",
+    "totalDuplicates": 0,
+    "totalOrderingErrors": 0,
+    "totalInvalidOhlc": 0,
+    "totalTimestampErrors": 0,
+    "interpolationApplied": false,
+    "syntheticCandlesGenerated": false
+  },
+  "inventorySummary": {
+    "EURUSD": {
+      "symbol": "EURUSD",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\historical\\EURUSD_15m.json",
+        "count": 2995,
+        "firstTimestamp": 1786970700000,
+        "firstDate": "2026-08-17T12:45:00.000Z",
+        "lastTimestamp": 1789665300000,
+        "lastDate": "2026-09-17T17:15:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 0,
+        "weekendGaps": 0,
+        "weekdayGaps": 0,
+        "gaps": []
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\historical\\EURUSD_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787580000000,
+        "firstDate": "2026-08-24T14:00:00.000Z",
+        "lastTimestamp": 1789660800000,
+        "lastDate": "2026-09-17T16:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T10:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T11:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T19:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\historical\\EURUSD_4h.json",
+        "count": 500,
+        "firstTimestamp": 1782435600000,
+        "firstDate": "2026-06-26T01:00:00.000Z",
+        "lastTimestamp": 1789635600000,
+        "lastDate": "2026-09-17T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T17:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-08-24T14:00:00.000Z",
+        "end": "2026-09-17T09:00:00.000Z",
+        "startTimestamp": 1787580000000,
+        "endTimestamp": 1789635600000
+      }
+    },
+    "GBPUSD": {
+      "symbol": "GBPUSD",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\GBPUSD_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789281900000,
+        "firstDate": "2026-09-13T06:45:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:30:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:15:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\GBPUSD_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787655600000,
+        "firstDate": "2026-08-25T11:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T10:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T11:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T19:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\GBPUSD_4h.json",
+        "count": 500,
+        "firstTimestamp": 1782507600000,
+        "firstDate": "2026-06-26T21:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-08-28T13:00:00.000Z",
+            "to": "2026-08-28T21:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T17:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:45:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789281900000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "AUDUSD": {
+      "symbol": "AUDUSD",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\AUDUSD_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789281900000,
+        "firstDate": "2026-09-13T06:45:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:30:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:15:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\AUDUSD_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787655600000,
+        "firstDate": "2026-08-25T11:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T10:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T11:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T19:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\AUDUSD_4h.json",
+        "count": 442,
+        "firstTimestamp": 1783357200000,
+        "firstDate": "2026-07-06T17:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T17:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:45:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789281900000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "USDCAD": {
+      "symbol": "USDCAD",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\USDCAD_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789281900000,
+        "firstDate": "2026-09-13T06:45:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:30:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:15:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\USDCAD_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787652000000,
+        "firstDate": "2026-08-25T10:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 8,
+        "weekendGaps": 1,
+        "weekdayGaps": 7,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T10:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-08T13:00:00.000Z",
+            "to": "2026-09-08T15:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T11:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T19:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\USDCAD_4h.json",
+        "count": 441,
+        "firstTimestamp": 1783357200000,
+        "firstDate": "2026-07-06T17:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T21:00:00.000Z",
+            "missingBars": 2,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:45:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789281900000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "USDJPY": {
+      "symbol": "USDJPY",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\USDJPY_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789281900000,
+        "firstDate": "2026-09-13T06:45:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:30:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:15:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\USDJPY_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787652000000,
+        "firstDate": "2026-08-25T10:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T10:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T22:00:00.000Z",
+            "missingBars": 32,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T11:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T19:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\USDJPY_4h.json",
+        "count": 276,
+        "firstTimestamp": 1785747600000,
+        "firstDate": "2026-08-03T09:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T17:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:45:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789281900000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "NZDUSD": {
+      "symbol": "NZDUSD",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\NZDUSD_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789281900000,
+        "firstDate": "2026-09-13T06:45:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:30:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:15:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\NZDUSD_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787648400000,
+        "firstDate": "2026-08-25T09:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T11:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T10:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T19:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\NZDUSD_4h.json",
+        "count": 276,
+        "firstTimestamp": 1785747600000,
+        "firstDate": "2026-08-03T09:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T17:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:45:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789281900000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "USDCHF": {
+      "symbol": "USDCHF",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\USDCHF_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789281900000,
+        "firstDate": "2026-09-13T06:45:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:30:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:15:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\USDCHF_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787652000000,
+        "firstDate": "2026-08-25T10:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T11:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T11:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T19:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\USDCHF_4h.json",
+        "count": 276,
+        "firstTimestamp": 1785747600000,
+        "firstDate": "2026-08-03T09:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T17:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:45:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789281900000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "AUDCAD": {
+      "symbol": "AUDCAD",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\AUDCAD_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789281900000,
+        "firstDate": "2026-09-13T06:45:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:30:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:15:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\AUDCAD_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787655600000,
+        "firstDate": "2026-08-25T11:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T11:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T11:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T20:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\AUDCAD_4h.json",
+        "count": 322,
+        "firstTimestamp": 1785085200000,
+        "firstDate": "2026-07-26T17:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T17:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:45:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789281900000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "EURGBP": {
+      "symbol": "EURGBP",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\EURGBP_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789281000000,
+        "firstDate": "2026-09-13T06:30:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:30:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:00:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\EURGBP_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787655600000,
+        "firstDate": "2026-08-25T11:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T11:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T11:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T20:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\EURGBP_4h.json",
+        "count": 322,
+        "firstTimestamp": 1785085200000,
+        "firstDate": "2026-07-26T17:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T17:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:30:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789281000000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "EURJPY": {
+      "symbol": "EURJPY",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\EURJPY_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789281900000,
+        "firstDate": "2026-09-13T06:45:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:30:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:15:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\EURJPY_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787652000000,
+        "firstDate": "2026-08-25T10:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T11:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T11:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T19:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\EURJPY_4h.json",
+        "count": 322,
+        "firstTimestamp": 1785085200000,
+        "firstDate": "2026-07-26T17:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T17:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:45:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789281900000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "GBPJPY": {
+      "symbol": "GBPJPY",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\GBPJPY_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789281000000,
+        "firstDate": "2026-09-13T06:30:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:30:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:00:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\GBPJPY_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787655600000,
+        "firstDate": "2026-08-25T11:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T11:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T11:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T20:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\GBPJPY_4h.json",
+        "count": 322,
+        "firstTimestamp": 1785085200000,
+        "firstDate": "2026-07-26T17:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T17:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:30:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789281000000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "CADJPY": {
+      "symbol": "CADJPY",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\CADJPY_15m.json",
+        "count": 376,
+        "firstTimestamp": 1789398000000,
+        "firstDate": "2026-09-14T15:00:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-16T20:00:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\CADJPY_1h.json",
+        "count": 170,
+        "firstTimestamp": 1789128000000,
+        "firstDate": "2026-09-11T12:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 0,
+        "weekendGaps": 0,
+        "weekdayGaps": 0,
+        "gaps": []
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\CADJPY_4h.json",
+        "count": 117,
+        "firstTimestamp": 1788051600000,
+        "firstDate": "2026-08-30T01:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 0,
+        "weekendGaps": 0,
+        "weekdayGaps": 0,
+        "gaps": []
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-14T15:00:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789398000000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "AUDJPY": {
+      "symbol": "AUDJPY",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\AUDJPY_15m.json",
+        "count": 376,
+        "firstTimestamp": 1789398000000,
+        "firstDate": "2026-09-14T15:00:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-16T20:00:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\AUDJPY_1h.json",
+        "count": 170,
+        "firstTimestamp": 1789128000000,
+        "firstDate": "2026-09-11T12:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 0,
+        "weekendGaps": 0,
+        "weekdayGaps": 0,
+        "gaps": []
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\AUDJPY_4h.json",
+        "count": 117,
+        "firstTimestamp": 1788051600000,
+        "firstDate": "2026-08-30T01:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 0,
+        "weekendGaps": 0,
+        "weekdayGaps": 0,
+        "gaps": []
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-14T15:00:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789398000000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "EURAUD": {
+      "symbol": "EURAUD",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\EURAUD_15m.json",
+        "count": 376,
+        "firstTimestamp": 1789398000000,
+        "firstDate": "2026-09-14T15:00:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-16T20:00:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\EURAUD_1h.json",
+        "count": 170,
+        "firstTimestamp": 1789128000000,
+        "firstDate": "2026-09-11T12:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 0,
+        "weekendGaps": 0,
+        "weekdayGaps": 0,
+        "gaps": []
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\EURAUD_4h.json",
+        "count": 117,
+        "firstTimestamp": 1788051600000,
+        "firstDate": "2026-08-30T01:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 0,
+        "weekendGaps": 0,
+        "weekdayGaps": 0,
+        "gaps": []
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-14T15:00:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789398000000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "NZDCAD": {
+      "symbol": "NZDCAD",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\NZDCAD_15m.json",
+        "count": 375,
+        "firstTimestamp": 1789398000000,
+        "firstDate": "2026-09-14T15:00:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-16T20:00:00.000Z",
+            "to": "2026-09-16T21:45:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\NZDCAD_1h.json",
+        "count": 170,
+        "firstTimestamp": 1789128000000,
+        "firstDate": "2026-09-11T12:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 0,
+        "weekendGaps": 0,
+        "weekdayGaps": 0,
+        "gaps": []
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\NZDCAD_4h.json",
+        "count": 117,
+        "firstTimestamp": 1788051600000,
+        "firstDate": "2026-08-30T01:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 0,
+        "weekendGaps": 0,
+        "weekdayGaps": 0,
+        "gaps": []
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-14T15:00:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789398000000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "EURCHF": {
+      "symbol": "EURCHF",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\EURCHF_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789281000000,
+        "firstDate": "2026-09-13T06:30:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:30:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:00:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\EURCHF_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787655600000,
+        "firstDate": "2026-08-25T11:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T11:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T11:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T20:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\EURCHF_4h.json",
+        "count": 276,
+        "firstTimestamp": 1785747600000,
+        "firstDate": "2026-08-03T09:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T17:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:30:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789281000000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "GBPCHF": {
+      "symbol": "GBPCHF",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\GBPCHF_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789281000000,
+        "firstDate": "2026-09-13T06:30:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:30:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:00:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\GBPCHF_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787655600000,
+        "firstDate": "2026-08-25T11:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T11:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T11:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T20:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\GBPCHF_4h.json",
+        "count": 276,
+        "firstTimestamp": 1785747600000,
+        "firstDate": "2026-08-03T09:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T17:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:30:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789281000000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "AUDCHF": {
+      "symbol": "AUDCHF",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\AUDCHF_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789281000000,
+        "firstDate": "2026-09-13T06:30:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:30:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:00:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\AUDCHF_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787655600000,
+        "firstDate": "2026-08-25T11:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T11:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T11:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T20:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\AUDCHF_4h.json",
+        "count": 276,
+        "firstTimestamp": 1785747600000,
+        "firstDate": "2026-08-03T09:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T17:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:30:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789281000000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "CADCHF": {
+      "symbol": "CADCHF",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\CADCHF_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789281000000,
+        "firstDate": "2026-09-13T06:30:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:30:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:00:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\CADCHF_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787652000000,
+        "firstDate": "2026-08-25T10:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T11:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T11:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T19:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\CADCHF_4h.json",
+        "count": 276,
+        "firstTimestamp": 1785747600000,
+        "firstDate": "2026-08-03T09:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T17:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:30:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789281000000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "NZDCHF": {
+      "symbol": "NZDCHF",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\NZDCHF_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789281000000,
+        "firstDate": "2026-09-13T06:30:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:30:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:00:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\NZDCHF_1h.json",
+        "count": 105,
+        "firstTimestamp": 1789362000000,
+        "firstDate": "2026-09-14T05:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 0,
+        "weekendGaps": 0,
+        "weekdayGaps": 0,
+        "gaps": []
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\NZDCHF_4h.json",
+        "count": 276,
+        "firstTimestamp": 1785747600000,
+        "firstDate": "2026-08-03T09:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T17:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-14T05:00:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789362000000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "CHFJPY": {
+      "symbol": "CHFJPY",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\CHFJPY_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789280100000,
+        "firstDate": "2026-09-13T06:15:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:45:00.000Z",
+            "missingBars": 7,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:00:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\CHFJPY_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787655600000,
+        "firstDate": "2026-08-25T11:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T11:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T11:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T20:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\CHFJPY_4h.json",
+        "count": 276,
+        "firstTimestamp": 1785747600000,
+        "firstDate": "2026-08-03T09:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T17:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:15:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789280100000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "NAS100": {
+      "symbol": "NAS100",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\NAS100_15m.json",
+        "count": 140,
+        "firstTimestamp": 1789064100000,
+        "firstDate": "2026-09-10T18:15:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 6,
+        "weekendGaps": 1,
+        "weekdayGaps": 5,
+        "gaps": [
+          {
+            "from": "2026-09-10T19:45:00.000Z",
+            "to": "2026-09-11T13:30:00.000Z",
+            "missingBars": 70,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T19:45:00.000Z",
+            "to": "2026-09-14T13:30:00.000Z",
+            "missingBars": 262,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-15T13:30:00.000Z",
+            "missingBars": 70,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-15T19:45:00.000Z",
+            "to": "2026-09-16T13:30:00.000Z",
+            "missingBars": 70,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T19:45:00.000Z",
+            "to": "2026-09-17T13:30:00.000Z",
+            "missingBars": 70,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-17T19:45:00.000Z",
+            "to": "2026-09-18T13:30:00.000Z",
+            "missingBars": 70,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\NAS100_1h.json",
+        "count": 248,
+        "firstTimestamp": 1785349800000,
+        "firstDate": "2026-07-29T18:30:00.000Z",
+        "lastTimestamp": 1789738200000,
+        "lastDate": "2026-09-18T13:30:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 36,
+        "weekendGaps": 6,
+        "weekdayGaps": 30,
+        "gaps": [
+          {
+            "from": "2026-07-29T19:30:00.000Z",
+            "to": "2026-07-30T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-30T19:30:00.000Z",
+            "to": "2026-07-31T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-31T19:30:00.000Z",
+            "to": "2026-08-03T13:30:00.000Z",
+            "missingBars": 65,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-08-03T19:30:00.000Z",
+            "to": "2026-08-04T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-04T19:30:00.000Z",
+            "to": "2026-08-05T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-05T19:30:00.000Z",
+            "to": "2026-08-06T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-06T19:30:00.000Z",
+            "to": "2026-08-07T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-07T19:30:00.000Z",
+            "to": "2026-08-10T13:30:00.000Z",
+            "missingBars": 65,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-08-10T19:30:00.000Z",
+            "to": "2026-08-11T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-11T19:30:00.000Z",
+            "to": "2026-08-12T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-12T19:30:00.000Z",
+            "to": "2026-08-13T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-13T19:30:00.000Z",
+            "to": "2026-08-14T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-14T19:30:00.000Z",
+            "to": "2026-08-17T13:30:00.000Z",
+            "missingBars": 65,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-08-17T19:30:00.000Z",
+            "to": "2026-08-18T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-18T19:30:00.000Z",
+            "to": "2026-08-19T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-19T19:30:00.000Z",
+            "to": "2026-08-20T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-20T19:30:00.000Z",
+            "to": "2026-08-21T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-21T19:30:00.000Z",
+            "to": "2026-08-24T13:30:00.000Z",
+            "missingBars": 65,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-08-24T19:30:00.000Z",
+            "to": "2026-08-25T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-25T19:30:00.000Z",
+            "to": "2026-08-26T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-26T19:30:00.000Z",
+            "to": "2026-08-27T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:30:00.000Z",
+            "to": "2026-08-28T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T19:30:00.000Z",
+            "to": "2026-08-31T13:30:00.000Z",
+            "missingBars": 65,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-08-31T19:30:00.000Z",
+            "to": "2026-09-01T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-01T19:30:00.000Z",
+            "to": "2026-09-02T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-02T19:30:00.000Z",
+            "to": "2026-09-03T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-03T19:30:00.000Z",
+            "to": "2026-09-04T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-04T19:30:00.000Z",
+            "to": "2026-09-08T13:30:00.000Z",
+            "missingBars": 89,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-08T19:30:00.000Z",
+            "to": "2026-09-09T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T19:30:00.000Z",
+            "to": "2026-09-10T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-10T19:30:00.000Z",
+            "to": "2026-09-11T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T19:30:00.000Z",
+            "to": "2026-09-14T13:30:00.000Z",
+            "missingBars": 65,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-14T19:30:00.000Z",
+            "to": "2026-09-15T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-15T19:30:00.000Z",
+            "to": "2026-09-16T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T19:30:00.000Z",
+            "to": "2026-09-17T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-17T19:30:00.000Z",
+            "to": "2026-09-18T13:30:00.000Z",
+            "missingBars": 17,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\NAS100_4h.json",
+        "count": 142,
+        "firstTimestamp": 1780925400000,
+        "firstDate": "2026-06-08T13:30:00.000Z",
+        "lastTimestamp": 1789666200000,
+        "lastDate": "2026-09-17T17:30:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 70,
+        "weekendGaps": 11,
+        "weekdayGaps": 59,
+        "gaps": [
+          {
+            "from": "2026-06-08T17:30:00.000Z",
+            "to": "2026-06-09T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-06-09T17:30:00.000Z",
+            "to": "2026-06-10T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-06-10T17:30:00.000Z",
+            "to": "2026-06-11T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-06-11T17:30:00.000Z",
+            "to": "2026-06-12T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-06-12T17:30:00.000Z",
+            "to": "2026-06-15T13:30:00.000Z",
+            "missingBars": 16,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-06-15T17:30:00.000Z",
+            "to": "2026-06-16T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-06-16T17:30:00.000Z",
+            "to": "2026-06-17T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-06-17T17:30:00.000Z",
+            "to": "2026-06-18T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-06-18T17:30:00.000Z",
+            "to": "2026-06-22T13:30:00.000Z",
+            "missingBars": 22,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-06-22T17:30:00.000Z",
+            "to": "2026-06-23T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-06-23T17:30:00.000Z",
+            "to": "2026-06-24T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-06-24T17:30:00.000Z",
+            "to": "2026-06-25T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-06-25T17:30:00.000Z",
+            "to": "2026-06-26T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-06-26T17:30:00.000Z",
+            "to": "2026-06-29T13:30:00.000Z",
+            "missingBars": 16,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-06-29T17:30:00.000Z",
+            "to": "2026-06-30T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-06-30T17:30:00.000Z",
+            "to": "2026-07-01T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-01T17:30:00.000Z",
+            "to": "2026-07-02T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-02T17:30:00.000Z",
+            "to": "2026-07-06T13:30:00.000Z",
+            "missingBars": 22,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-06T17:30:00.000Z",
+            "to": "2026-07-07T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-07T17:30:00.000Z",
+            "to": "2026-07-08T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-08T17:30:00.000Z",
+            "to": "2026-07-09T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-09T17:30:00.000Z",
+            "to": "2026-07-10T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-10T17:30:00.000Z",
+            "to": "2026-07-13T13:30:00.000Z",
+            "missingBars": 16,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-07-13T17:30:00.000Z",
+            "to": "2026-07-14T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-14T17:30:00.000Z",
+            "to": "2026-07-15T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-15T17:30:00.000Z",
+            "to": "2026-07-16T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-16T17:30:00.000Z",
+            "to": "2026-07-17T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-17T17:30:00.000Z",
+            "to": "2026-07-20T13:30:00.000Z",
+            "missingBars": 16,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-07-20T17:30:00.000Z",
+            "to": "2026-07-21T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-21T17:30:00.000Z",
+            "to": "2026-07-22T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-22T17:30:00.000Z",
+            "to": "2026-07-23T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-23T17:30:00.000Z",
+            "to": "2026-07-24T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-24T17:30:00.000Z",
+            "to": "2026-07-27T13:30:00.000Z",
+            "missingBars": 16,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-07-27T17:30:00.000Z",
+            "to": "2026-07-28T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-28T17:30:00.000Z",
+            "to": "2026-07-29T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-29T17:30:00.000Z",
+            "to": "2026-07-30T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-30T17:30:00.000Z",
+            "to": "2026-07-31T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-07-31T17:30:00.000Z",
+            "to": "2026-08-03T13:30:00.000Z",
+            "missingBars": 16,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-08-03T17:30:00.000Z",
+            "to": "2026-08-04T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-04T17:30:00.000Z",
+            "to": "2026-08-05T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-05T17:30:00.000Z",
+            "to": "2026-08-06T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-06T17:30:00.000Z",
+            "to": "2026-08-07T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-07T17:30:00.000Z",
+            "to": "2026-08-10T13:30:00.000Z",
+            "missingBars": 16,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-08-10T17:30:00.000Z",
+            "to": "2026-08-11T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-11T17:30:00.000Z",
+            "to": "2026-08-12T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-12T17:30:00.000Z",
+            "to": "2026-08-13T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-13T17:30:00.000Z",
+            "to": "2026-08-14T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-14T17:30:00.000Z",
+            "to": "2026-08-17T13:30:00.000Z",
+            "missingBars": 16,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-08-17T17:30:00.000Z",
+            "to": "2026-08-18T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-18T17:30:00.000Z",
+            "to": "2026-08-19T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-19T17:30:00.000Z",
+            "to": "2026-08-20T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-20T17:30:00.000Z",
+            "to": "2026-08-21T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-21T17:30:00.000Z",
+            "to": "2026-08-24T13:30:00.000Z",
+            "missingBars": 16,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-08-24T17:30:00.000Z",
+            "to": "2026-08-25T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-25T17:30:00.000Z",
+            "to": "2026-08-26T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-26T17:30:00.000Z",
+            "to": "2026-08-27T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T17:30:00.000Z",
+            "to": "2026-08-28T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T17:30:00.000Z",
+            "to": "2026-08-31T13:30:00.000Z",
+            "missingBars": 16,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-08-31T17:30:00.000Z",
+            "to": "2026-09-01T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-01T17:30:00.000Z",
+            "to": "2026-09-02T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-02T17:30:00.000Z",
+            "to": "2026-09-03T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-03T17:30:00.000Z",
+            "to": "2026-09-04T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-04T17:30:00.000Z",
+            "to": "2026-09-08T13:30:00.000Z",
+            "missingBars": 22,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-08T17:30:00.000Z",
+            "to": "2026-09-09T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T17:30:00.000Z",
+            "to": "2026-09-10T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-10T17:30:00.000Z",
+            "to": "2026-09-11T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T17:30:00.000Z",
+            "to": "2026-09-14T13:30:00.000Z",
+            "missingBars": 16,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-14T17:30:00.000Z",
+            "to": "2026-09-15T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-15T17:30:00.000Z",
+            "to": "2026-09-16T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T17:30:00.000Z",
+            "to": "2026-09-17T13:30:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-10T18:15:00.000Z",
+        "end": "2026-09-17T17:30:00.000Z",
+        "startTimestamp": 1789064100000,
+        "endTimestamp": 1789666200000
+      }
+    },
+    "XAUUSD": {
+      "symbol": "XAUUSD",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\XAUUSD_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789280100000,
+        "firstDate": "2026-09-13T06:15:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:45:00.000Z",
+            "missingBars": 7,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:00:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\XAUUSD_1h.json",
+        "count": 126,
+        "firstTimestamp": 1789286400000,
+        "firstDate": "2026-09-13T08:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 0,
+        "weekendGaps": 0,
+        "weekdayGaps": 0,
+        "gaps": []
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\XAUUSD_4h.json",
+        "count": 280,
+        "firstTimestamp": 1785690000000,
+        "firstDate": "2026-08-02T17:00:00.000Z",
+        "lastTimestamp": 1789722000000,
+        "lastDate": "2026-09-18T09:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T09:00:00.000Z",
+            "to": "2026-09-06T17:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T08:00:00.000Z",
+        "end": "2026-09-18T09:00:00.000Z",
+        "startTimestamp": 1789286400000,
+        "endTimestamp": 1789722000000
+      }
+    },
+    "BTCUSD": {
+      "symbol": "BTCUSD",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\BTCUSD_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789280100000,
+        "firstDate": "2026-09-13T06:15:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:45:00.000Z",
+            "missingBars": 7,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:00:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\BTCUSD_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787652000000,
+        "firstDate": "2026-08-25T10:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T11:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T10:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T20:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\BTCUSD_4h.json",
+        "count": 277,
+        "firstTimestamp": 1785744000000,
+        "firstDate": "2026-08-03T08:00:00.000Z",
+        "lastTimestamp": 1789732800000,
+        "lastDate": "2026-09-18T12:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T12:00:00.000Z",
+            "to": "2026-09-06T20:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:15:00.000Z",
+        "end": "2026-09-18T12:00:00.000Z",
+        "startTimestamp": 1789280100000,
+        "endTimestamp": 1789732800000
+      }
+    },
+    "ETHUSD": {
+      "symbol": "ETHUSD",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\ETHUSD_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789280100000,
+        "firstDate": "2026-09-13T06:15:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:45:00.000Z",
+            "missingBars": 7,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:00:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\ETHUSD_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787652000000,
+        "firstDate": "2026-08-25T10:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T11:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T10:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T20:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\ETHUSD_4h.json",
+        "count": 276,
+        "firstTimestamp": 1785744000000,
+        "firstDate": "2026-08-03T08:00:00.000Z",
+        "lastTimestamp": 1789732800000,
+        "lastDate": "2026-09-18T12:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T12:00:00.000Z",
+            "to": "2026-09-07T00:00:00.000Z",
+            "missingBars": 2,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:15:00.000Z",
+        "end": "2026-09-18T12:00:00.000Z",
+        "startTimestamp": 1789280100000,
+        "endTimestamp": 1789732800000
+      }
+    },
+    "LTCUSD": {
+      "symbol": "LTCUSD",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\LTCUSD_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789280100000,
+        "firstDate": "2026-09-13T06:15:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:45:00.000Z",
+            "missingBars": 7,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:00:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\LTCUSD_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787652000000,
+        "firstDate": "2026-08-25T10:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 7,
+        "weekendGaps": 1,
+        "weekdayGaps": 6,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T11:00:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T10:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T20:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\LTCUSD_4h.json",
+        "count": 277,
+        "firstTimestamp": 1785744000000,
+        "firstDate": "2026-08-03T08:00:00.000Z",
+        "lastTimestamp": 1789732800000,
+        "lastDate": "2026-09-18T12:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T12:00:00.000Z",
+            "to": "2026-09-06T20:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:15:00.000Z",
+        "end": "2026-09-18T12:00:00.000Z",
+        "startTimestamp": 1789280100000,
+        "endTimestamp": 1789732800000
+      }
+    },
+    "SOLUSD": {
+      "symbol": "SOLUSD",
+      "15m": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\SOLUSD_15m.json",
+        "count": 500,
+        "firstTimestamp": 1789280100000,
+        "firstDate": "2026-09-13T06:15:00.000Z",
+        "lastTimestamp": 1789740000000,
+        "lastDate": "2026-09-18T14:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 2,
+        "weekendGaps": 0,
+        "weekdayGaps": 2,
+        "gaps": [
+          {
+            "from": "2026-09-14T19:45:00.000Z",
+            "to": "2026-09-14T21:45:00.000Z",
+            "missingBars": 7,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-16T20:00:00.000Z",
+            "to": "2026-09-16T21:30:00.000Z",
+            "missingBars": 5,
+            "isWeekend": false
+          }
+        ]
+      },
+      "1h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\SOLUSD_1h.json",
+        "count": 500,
+        "firstTimestamp": 1787652000000,
+        "firstDate": "2026-08-25T10:00:00.000Z",
+        "lastTimestamp": 1789736400000,
+        "lastDate": "2026-09-18T13:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 8,
+        "weekendGaps": 1,
+        "weekdayGaps": 7,
+        "gaps": [
+          {
+            "from": "2026-08-26T14:00:00.000Z",
+            "to": "2026-08-26T21:00:00.000Z",
+            "missingBars": 6,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-27T19:00:00.000Z",
+            "to": "2026-08-27T23:00:00.000Z",
+            "missingBars": 3,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-08-28T20:00:00.000Z",
+            "to": "2026-08-30T00:00:00.000Z",
+            "missingBars": 27,
+            "isWeekend": true
+          },
+          {
+            "from": "2026-09-05T05:00:00.000Z",
+            "to": "2026-09-05T10:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-06T13:00:00.000Z",
+            "to": "2026-09-07T21:00:00.000Z",
+            "missingBars": 31,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-08T13:00:00.000Z",
+            "to": "2026-09-08T15:00:00.000Z",
+            "missingBars": 1,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-09T10:00:00.000Z",
+            "to": "2026-09-09T15:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          },
+          {
+            "from": "2026-09-11T20:00:00.000Z",
+            "to": "2026-09-12T01:00:00.000Z",
+            "missingBars": 4,
+            "isWeekend": false
+          }
+        ]
+      },
+      "4h": {
+        "status": "OK",
+        "path": "c:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\data\\SOLUSD_4h.json",
+        "count": 276,
+        "firstTimestamp": 1785744000000,
+        "firstDate": "2026-08-03T08:00:00.000Z",
+        "lastTimestamp": 1789732800000,
+        "lastDate": "2026-09-18T12:00:00.000Z",
+        "duplicates": 0,
+        "orderingErrors": 0,
+        "invalidOhlc": 0,
+        "timestampErrors": 0,
+        "totalGaps": 1,
+        "weekendGaps": 0,
+        "weekdayGaps": 1,
+        "gaps": [
+          {
+            "from": "2026-09-06T08:00:00.000Z",
+            "to": "2026-09-06T20:00:00.000Z",
+            "missingBars": 2,
+            "isWeekend": false
+          }
+        ]
+      },
+      "usableWindow": {
+        "status": "VALID",
+        "start": "2026-09-13T06:15:00.000Z",
+        "end": "2026-09-18T12:00:00.000Z",
+        "startTimestamp": 1789280100000,
+        "endTimestamp": 1789732800000
+      }
+    }
+  },
+  "replayResults": {
+    "totalCandles15mReplayed": 15138,
+    "totalCandidatesGenerated": 12,
+    "gradeDistribution": {
+      "A+": 0,
+      "A": 1,
+      "A-": 4,
+      "B+": 4,
+      "B": 3
+    },
+    "outcomesByGrade": {
+      "A+": {
+        "totalCandidates": 0,
+        "tpCount": 0,
+        "stopCount": 0,
+        "expiredCount": 0,
+        "unresolvedCount": 0,
+        "terminalN": 0,
+        "winRate": null,
+        "realizedR": 0,
+        "mfeList": [],
+        "maeList": [],
+        "avgMFE": null,
+        "avgMAE": null
+      },
+      "A": {
+        "totalCandidates": 1,
+        "tpCount": 0,
+        "stopCount": 0,
+        "expiredCount": 1,
+        "unresolvedCount": 0,
+        "terminalN": 0,
+        "winRate": null,
+        "realizedR": 0,
+        "mfeList": [],
+        "maeList": [],
+        "avgMFE": null,
+        "avgMAE": null
+      },
+      "A-": {
+        "totalCandidates": 4,
+        "tpCount": 0,
+        "stopCount": 2,
+        "expiredCount": 2,
+        "unresolvedCount": 0,
+        "terminalN": 2,
+        "winRate": 0,
+        "realizedR": -2,
+        "mfeList": [
+          0.00024000000000001798,
+          0.00026500000000018176
+        ],
+        "maeList": [
+          0.00046999999999997044,
+          0.0008349999999999191
+        ],
+        "avgMFE": 0,
+        "avgMAE": 0
+      },
+      "B+": {
+        "totalCandidates": 4,
+        "tpCount": 1,
+        "stopCount": 2,
+        "expiredCount": 1,
+        "unresolvedCount": 0,
+        "terminalN": 3,
+        "winRate": 33.3,
+        "realizedR": 0,
+        "mfeList": [
+          0,
+          0.05407500000001164,
+          376.24499999999534
+        ],
+        "maeList": [
+          0.11601500000000442,
+          0.16230499999997505,
+          92.2050000000163
+        ],
+        "avgMFE": 125.43,
+        "avgMAE": 30.83
+      },
+      "B": {
+        "totalCandidates": 3,
+        "tpCount": 0,
+        "stopCount": 0,
+        "expiredCount": 3,
+        "unresolvedCount": 0,
+        "terminalN": 0,
+        "winRate": null,
+        "realizedR": 0,
+        "mfeList": [],
+        "maeList": [],
+        "avgMFE": null,
+        "avgMAE": null
+      }
+    },
+    "trades": [
+      {
+        "signalId": "EURUSD_15m_OB_1788217200000_1788220800000",
+        "instrument": "EURUSD",
+        "cohort": "CORE_UNIVERSE",
+        "direction": "long",
+        "poiType": "OB",
+        "timestamp": 1788354000000,
+        "dateStr": "2026-09-02T13:00:00.000Z",
+        "entry": 1.161395,
+        "stop": 1.16115,
+        "target": 1.161885,
+        "riskDistance": 0.00024500000000005073,
+        "outcomeStatus": "EXPIRED",
+        "outcomeReasonCode": "ENTRY_WINDOW_EXPIRED",
+        "rrAchieved": null,
+        "maximumFavorableExcursion": null,
+        "maximumAdverseExcursion": null,
+        "evaluatedCandles": 16,
+        "v1": {
+          "grade": "A",
+          "score": 7
+        },
+        "v2": {
+          "overallQuality": "Medium",
+          "grade": "A-",
+          "qualityBand": "High",
+          "structureQuality": "Medium",
+          "displacementQuality": "Medium",
+          "poiQuality": "Medium",
+          "contextQuality": "Medium",
+          "narrativeQuality": "High",
+          "caps": [],
+          "penalties": [
+            "Displacement is present but not strong.",
+            "1H Premium/Discount context is not ideal.",
+            "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+          ],
+          "stories": {
+            "context": "Strong",
+            "liquidity": "Neutral",
+            "reaction": "Neutral",
+            "continuation": "Strong"
+          },
+          "contextDetails": {
+            "htfAlignment": "Aligned",
+            "htfSupportsDirection": true,
+            "pd4H": "acceptable"
+          },
+          "explainability": {
+            "supportedBy": [
+              "4H bias supports direction",
+              "Sweep/liquidity event present",
+              "CHoCH present",
+              "Displacement present"
+            ],
+            "weakenedBy": [
+              "1H Premium is weak context for long continuation.",
+              "Context Story: Strong (HTF=bullish/bullish | PD=discount/premium/eq | POI tests=1)",
+              "Liquidity Story: Neutral (Unknown sweep evidence present)",
+              "Reaction Story: Neutral (displacement grade points=1, POI tests=1)",
+              "Continuation Story: Strong (CHoCH with HTF support=true)",
+              "Overall Narrative: High",
+              "MEDIUM_DISPLACEMENT: Displacement is present but not strong.",
+              "NON_IDEAL_1H_PD: 1H Premium/Discount context is not ideal.",
+              "CHoCH_REQUIRES_NARRATIVE_CONFIRMATION: CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ],
+            "summary": "V2 shadow grade A-: Context, structure, liquidity and POI story are coherent. Narrative=High (80/100).",
+            "evidenceScore": 61
+          }
+        },
+        "validationCloseTimestamp": 1788354000000,
+        "marketDataTimestamp": 1788220800000,
+        "poiFormedTimestamp": 1788217200000,
+        "provenance": {
+          "structure": "EXACT_PERSISTED",
+          "displacement": "EXACT_PERSISTED",
+          "poi": "EXACT_PERSISTED",
+          "context": "EXACT_PERSISTED",
+          "narrative": "EXACT_PERSISTED",
+          "quality": "EXACT_PERSISTED",
+          "grade": "EXACT_PERSISTED",
+          "caps": "EXACT_PERSISTED",
+          "penalties": "EXACT_PERSISTED"
+        }
+      },
+      {
+        "signalId": "EURUSD_15m_OB_1789364700000_1789365600000",
+        "instrument": "EURUSD",
+        "cohort": "CORE_UNIVERSE",
+        "direction": "short",
+        "poiType": "OB",
+        "timestamp": 1789524000000,
+        "dateStr": "2026-09-16T02:00:00.000Z",
+        "entry": 1.1569099999999999,
+        "stop": 1.15716,
+        "target": 1.1564099999999997,
+        "riskDistance": 0.0002500000000000835,
+        "outcomeStatus": "EXPIRED",
+        "outcomeReasonCode": "ENTRY_WINDOW_EXPIRED",
+        "rrAchieved": null,
+        "maximumFavorableExcursion": null,
+        "maximumAdverseExcursion": null,
+        "evaluatedCandles": 16,
+        "v1": {
+          "grade": "A",
+          "score": 8
+        },
+        "v2": {
+          "overallQuality": "High",
+          "grade": "B+",
+          "qualityBand": "Medium",
+          "structureQuality": "High",
+          "displacementQuality": "Medium",
+          "poiQuality": "High",
+          "contextQuality": "High",
+          "narrativeQuality": "High",
+          "caps": [
+            "POI quality is neutral or weak."
+          ],
+          "penalties": [
+            "Displacement is present but not strong."
+          ],
+          "stories": {
+            "context": "Strong",
+            "liquidity": "Neutral",
+            "reaction": "Neutral",
+            "continuation": "Strong"
+          },
+          "contextDetails": {
+            "htfAlignment": "Aligned",
+            "htfSupportsDirection": true,
+            "pd4H": "acceptable"
+          },
+          "explainability": {
+            "supportedBy": [
+              "4H bias supports direction",
+              "Sweep/liquidity event present",
+              "BOS present",
+              "Displacement present"
+            ],
+            "weakenedBy": [
+              "Context Story: Strong (HTF=bearish/bearish | PD=premium/premium/premium | POI tests=0)",
+              "Liquidity Story: Neutral (Unknown sweep evidence present)",
+              "Reaction Story: Neutral (displacement grade points=1, POI tests=0)",
+              "Continuation Story: Strong (BOS with HTF support=true)",
+              "Overall Narrative: High",
+              "POI_NEUTRAL_OR_WEAK: POI quality is neutral or weak.",
+              "MEDIUM_DISPLACEMENT: Displacement is present but not strong."
+            ],
+            "summary": "V2 shadow grade B+: Context, structure, liquidity and POI story are coherent. Narrative=High (80/100).",
+            "evidenceScore": 74
+          }
+        },
+        "validationCloseTimestamp": 1789524000000,
+        "marketDataTimestamp": 1789365600000,
+        "poiFormedTimestamp": 1789364700000,
+        "provenance": {
+          "structure": "EXACT_PERSISTED",
+          "displacement": "EXACT_PERSISTED",
+          "poi": "EXACT_PERSISTED",
+          "context": "EXACT_PERSISTED",
+          "narrative": "EXACT_PERSISTED",
+          "quality": "EXACT_PERSISTED",
+          "grade": "EXACT_PERSISTED",
+          "caps": "EXACT_PERSISTED",
+          "penalties": "EXACT_PERSISTED"
+        }
+      },
+      {
+        "signalId": "AUDUSD_15m_OB_1789340400000_1789342200000",
+        "instrument": "AUDUSD",
+        "cohort": "CORE_UNIVERSE",
+        "direction": "short",
+        "poiType": "OB",
+        "timestamp": 1789506000000,
+        "dateStr": "2026-09-15T21:00:00.000Z",
+        "entry": 0.71609,
+        "stop": 0.71638,
+        "target": 0.71551,
+        "riskDistance": 0.00029000000000001247,
+        "outcomeStatus": "EXPIRED",
+        "outcomeReasonCode": "ENTRY_WINDOW_EXPIRED",
+        "rrAchieved": null,
+        "maximumFavorableExcursion": null,
+        "maximumAdverseExcursion": null,
+        "evaluatedCandles": 16,
+        "v1": {
+          "grade": "A",
+          "score": 6
+        },
+        "v2": {
+          "overallQuality": "Low",
+          "grade": "B",
+          "qualityBand": "Low",
+          "structureQuality": "High",
+          "displacementQuality": "Medium",
+          "poiQuality": "High",
+          "contextQuality": "Low",
+          "narrativeQuality": "Medium",
+          "caps": [
+            "POI quality is neutral or weak."
+          ],
+          "penalties": [
+            "Displacement is present but not strong."
+          ],
+          "stories": {
+            "context": "Neutral",
+            "liquidity": "Neutral",
+            "reaction": "Neutral",
+            "continuation": "Neutral"
+          },
+          "contextDetails": {
+            "htfAlignment": "Aligned",
+            "htfSupportsDirection": true,
+            "pd4H": "acceptable"
+          },
+          "explainability": {
+            "supportedBy": [
+              "4H bias supports direction",
+              "Sweep/liquidity event present",
+              "BOS present",
+              "Displacement present"
+            ],
+            "weakenedBy": [
+              "4H Premium/Discount does not ideally support short.",
+              "Context Story: Neutral (HTF=bearish/bearish | PD=eq/premium/discount | POI tests=0)",
+              "Liquidity Story: Neutral (Unknown sweep evidence present)",
+              "Reaction Story: Neutral (displacement grade points=1, POI tests=0)",
+              "Continuation Story: Neutral (BOS with HTF support=true)",
+              "Overall Narrative: Medium",
+              "POI_NEUTRAL_OR_WEAK: POI quality is neutral or weak.",
+              "MEDIUM_DISPLACEMENT: Displacement is present but not strong."
+            ],
+            "summary": "V2 shadow grade B: Narrative has 1 weak point(s). Narrative=Medium (60/100).",
+            "evidenceScore": 34
+          }
+        },
+        "validationCloseTimestamp": 1789506000000,
+        "marketDataTimestamp": 1789342200000,
+        "poiFormedTimestamp": 1789340400000,
+        "provenance": {
+          "structure": "EXACT_PERSISTED",
+          "displacement": "EXACT_PERSISTED",
+          "poi": "EXACT_PERSISTED",
+          "context": "EXACT_PERSISTED",
+          "narrative": "EXACT_PERSISTED",
+          "quality": "EXACT_PERSISTED",
+          "grade": "EXACT_PERSISTED",
+          "caps": "EXACT_PERSISTED",
+          "penalties": "EXACT_PERSISTED"
+        }
+      },
+      {
+        "signalId": "USDCAD_15m_FVG_1789581600000_1789581600000",
+        "instrument": "USDCAD",
+        "cohort": "CORE_UNIVERSE",
+        "direction": "long",
+        "poiType": "FVG",
+        "timestamp": 1789693200000,
+        "dateStr": "2026-09-18T01:00:00.000Z",
+        "entry": 1.395235,
+        "stop": 1.39455,
+        "target": 1.396605,
+        "riskDistance": 0.0006850000000000467,
+        "outcomeStatus": "EXPIRED",
+        "outcomeReasonCode": "ENTRY_WINDOW_EXPIRED",
+        "rrAchieved": null,
+        "maximumFavorableExcursion": null,
+        "maximumAdverseExcursion": null,
+        "evaluatedCandles": 16,
+        "v1": {
+          "grade": "A",
+          "score": 7
+        },
+        "v2": {
+          "overallQuality": "Medium",
+          "grade": "A-",
+          "qualityBand": "High",
+          "structureQuality": "High",
+          "displacementQuality": "Medium",
+          "poiQuality": "Medium",
+          "contextQuality": "Medium",
+          "narrativeQuality": "High",
+          "caps": [],
+          "penalties": [
+            "Displacement is present but not strong.",
+            "1H Premium/Discount context is not ideal."
+          ],
+          "stories": {
+            "context": "Strong",
+            "liquidity": "Neutral",
+            "reaction": "Neutral",
+            "continuation": "Strong"
+          },
+          "contextDetails": {
+            "htfAlignment": "Aligned",
+            "htfSupportsDirection": true,
+            "pd4H": "acceptable"
+          },
+          "explainability": {
+            "supportedBy": [
+              "4H bias supports direction",
+              "Sweep/liquidity event present",
+              "BOS present",
+              "Displacement present"
+            ],
+            "weakenedBy": [
+              "1H Premium is weak context for long continuation.",
+              "Context Story: Strong (HTF=bullish/bullish | PD=discount/premium/discount | POI tests=1)",
+              "Liquidity Story: Neutral (Unknown sweep evidence present)",
+              "Reaction Story: Neutral (displacement grade points=1, POI tests=1)",
+              "Continuation Story: Strong (BOS with HTF support=true)",
+              "Overall Narrative: High",
+              "MEDIUM_DISPLACEMENT: Displacement is present but not strong.",
+              "NON_IDEAL_1H_PD: 1H Premium/Discount context is not ideal."
+            ],
+            "summary": "V2 shadow grade A-: Context, structure, liquidity and POI story are coherent. Narrative=High (80/100).",
+            "evidenceScore": 64
+          }
+        },
+        "validationCloseTimestamp": 1789693200000,
+        "marketDataTimestamp": 1789581600000,
+        "poiFormedTimestamp": 1789581600000,
+        "provenance": {
+          "structure": "EXACT_PERSISTED",
+          "displacement": "EXACT_PERSISTED",
+          "poi": "EXACT_PERSISTED",
+          "context": "EXACT_PERSISTED",
+          "narrative": "EXACT_PERSISTED",
+          "quality": "EXACT_PERSISTED",
+          "grade": "EXACT_PERSISTED",
+          "caps": "EXACT_PERSISTED",
+          "penalties": "EXACT_PERSISTED"
+        }
+      },
+      {
+        "signalId": "NZDUSD_15m_FVG_1789581600000_1789581600000",
+        "instrument": "NZDUSD",
+        "cohort": "CORE_UNIVERSE",
+        "direction": "short",
+        "poiType": "FVG",
+        "timestamp": 1789621200000,
+        "dateStr": "2026-09-17T05:00:00.000Z",
+        "entry": 0.574995,
+        "stop": 0.57577,
+        "target": 0.5734450000000001,
+        "riskDistance": 0.0007749999999999702,
+        "outcomeStatus": "EXPIRED",
+        "outcomeReasonCode": "ENTRY_WINDOW_EXPIRED",
+        "rrAchieved": null,
+        "maximumFavorableExcursion": null,
+        "maximumAdverseExcursion": null,
+        "evaluatedCandles": 16,
+        "v1": {
+          "grade": "A",
+          "score": 6
+        },
+        "v2": {
+          "overallQuality": "Low",
+          "grade": "B",
+          "qualityBand": "Low",
+          "structureQuality": "High",
+          "displacementQuality": "Medium",
+          "poiQuality": "Medium",
+          "contextQuality": "Low",
+          "narrativeQuality": "Medium",
+          "caps": [],
+          "penalties": [
+            "Displacement is present but not strong."
+          ],
+          "stories": {
+            "context": "Neutral",
+            "liquidity": "Strong",
+            "reaction": "Neutral",
+            "continuation": "Neutral"
+          },
+          "contextDetails": {
+            "htfAlignment": "Aligned",
+            "htfSupportsDirection": true,
+            "pd4H": "acceptable"
+          },
+          "explainability": {
+            "supportedBy": [
+              "4H bias supports direction",
+              "Sweep/liquidity event present",
+              "BOS present",
+              "Displacement present"
+            ],
+            "weakenedBy": [
+              "4H Premium/Discount does not ideally support short.",
+              "Context Story: Neutral (HTF=bearish/bearish | PD=eq/premium/premium | POI tests=1)",
+              "Liquidity Story: Strong (Range High sweep evidence present)",
+              "Reaction Story: Neutral (displacement grade points=1, POI tests=1)",
+              "Continuation Story: Neutral (BOS with HTF support=true)",
+              "Overall Narrative: Medium",
+              "MEDIUM_DISPLACEMENT: Displacement is present but not strong."
+            ],
+            "summary": "V2 shadow grade B: Narrative has 1 weak point(s). Narrative=Medium (70/100).",
+            "evidenceScore": 42
+          }
+        },
+        "validationCloseTimestamp": 1789621200000,
+        "marketDataTimestamp": 1789581600000,
+        "poiFormedTimestamp": 1789581600000,
+        "provenance": {
+          "structure": "EXACT_PERSISTED",
+          "displacement": "EXACT_PERSISTED",
+          "poi": "EXACT_PERSISTED",
+          "context": "EXACT_PERSISTED",
+          "narrative": "EXACT_PERSISTED",
+          "quality": "EXACT_PERSISTED",
+          "grade": "EXACT_PERSISTED",
+          "caps": "EXACT_PERSISTED",
+          "penalties": "EXACT_PERSISTED"
+        }
+      },
+      {
+        "signalId": "USDCHF_15m_OB_1789373700000_1789377300000",
+        "instrument": "USDCHF",
+        "cohort": "CORE_UNIVERSE",
+        "direction": "short",
+        "poiType": "OB",
+        "timestamp": 1789431300000,
+        "dateStr": "2026-09-15T00:15:00.000Z",
+        "entry": 0.81925,
+        "stop": 0.81963,
+        "target": 0.8184900000000002,
+        "riskDistance": 0.00037999999999993594,
+        "outcomeStatus": "EXPIRED",
+        "outcomeReasonCode": "ENTRY_WINDOW_EXPIRED",
+        "rrAchieved": null,
+        "maximumFavorableExcursion": null,
+        "maximumAdverseExcursion": null,
+        "evaluatedCandles": 16,
+        "v1": {
+          "grade": "A",
+          "score": 8
+        },
+        "v2": {
+          "overallQuality": "Low",
+          "grade": "B",
+          "qualityBand": "Low",
+          "structureQuality": "Medium",
+          "displacementQuality": "High",
+          "poiQuality": "Medium",
+          "contextQuality": "Low",
+          "narrativeQuality": "Medium",
+          "caps": [],
+          "penalties": [
+            "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+          ],
+          "stories": {
+            "context": "Neutral",
+            "liquidity": "Neutral",
+            "reaction": "Strong",
+            "continuation": "Neutral"
+          },
+          "contextDetails": {
+            "htfAlignment": "Aligned",
+            "htfSupportsDirection": true,
+            "pd4H": "acceptable"
+          },
+          "explainability": {
+            "supportedBy": [
+              "4H bias supports direction",
+              "Sweep/liquidity event present",
+              "CHoCH present",
+              "Displacement present"
+            ],
+            "weakenedBy": [
+              "4H Premium/Discount does not ideally support short.",
+              "Context Story: Neutral (HTF=bearish/bearish | PD=eq/premium/premium | POI tests=1)",
+              "Liquidity Story: Neutral (Unknown sweep evidence present)",
+              "Reaction Story: Strong (displacement grade points=2, POI tests=1)",
+              "Continuation Story: Neutral (CHoCH with HTF support=true)",
+              "Overall Narrative: Medium",
+              "CHoCH_REQUIRES_NARRATIVE_CONFIRMATION: CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ],
+            "summary": "V2 shadow grade B: Narrative has 1 weak point(s). Narrative=Medium (70/100).",
+            "evidenceScore": 42
+          }
+        },
+        "validationCloseTimestamp": 1789431300000,
+        "marketDataTimestamp": 1789377300000,
+        "poiFormedTimestamp": 1789373700000,
+        "provenance": {
+          "structure": "EXACT_PERSISTED",
+          "displacement": "EXACT_PERSISTED",
+          "poi": "EXACT_PERSISTED",
+          "context": "EXACT_PERSISTED",
+          "narrative": "EXACT_PERSISTED",
+          "quality": "EXACT_PERSISTED",
+          "grade": "EXACT_PERSISTED",
+          "caps": "EXACT_PERSISTED",
+          "penalties": "EXACT_PERSISTED"
+        }
+      },
+      {
+        "signalId": "EURJPY_15m_FVG_1789409700000_1789410600000",
+        "instrument": "EURJPY",
+        "cohort": "NEW_CROSS_UNIVERSE",
+        "direction": "short",
+        "poiType": "FVG",
+        "timestamp": 1789414200000,
+        "dateStr": "2026-09-14T19:30:00.000Z",
+        "entry": 178.368595,
+        "stop": 178.41852,
+        "target": 178.268745,
+        "riskDistance": 0.049925000000001774,
+        "outcomeStatus": "STOP_LOSS",
+        "outcomeReasonCode": "STOP_LOSS_REACHED",
+        "rrAchieved": -1,
+        "maximumFavorableExcursion": 0,
+        "maximumAdverseExcursion": 0.11601500000000442,
+        "evaluatedCandles": 13,
+        "v1": {
+          "grade": "A",
+          "score": 9
+        },
+        "v2": {
+          "overallQuality": "High",
+          "grade": "B+",
+          "qualityBand": "Medium",
+          "structureQuality": "Elite",
+          "displacementQuality": "High",
+          "poiQuality": "High",
+          "contextQuality": "Medium",
+          "narrativeQuality": "High",
+          "caps": [
+            "POI quality is neutral or weak."
+          ],
+          "penalties": [
+            "1H Premium/Discount context is not ideal."
+          ],
+          "stories": {
+            "context": "Strong",
+            "liquidity": "Neutral",
+            "reaction": "Strong",
+            "continuation": "Strong"
+          },
+          "contextDetails": {
+            "htfAlignment": "Aligned",
+            "htfSupportsDirection": true,
+            "pd4H": "acceptable"
+          },
+          "explainability": {
+            "supportedBy": [
+              "4H bias supports direction",
+              "Sweep/liquidity event present",
+              "BOS present",
+              "Displacement present"
+            ],
+            "weakenedBy": [
+              "1H Discount is weak context for short continuation.",
+              "Context Story: Strong (HTF=bearish/bearish | PD=premium/discount/eq | POI tests=0)",
+              "Liquidity Story: Neutral (Unknown sweep evidence present)",
+              "Reaction Story: Strong (displacement grade points=2, POI tests=0)",
+              "Continuation Story: Strong (BOS with HTF support=true)",
+              "Overall Narrative: High",
+              "POI_NEUTRAL_OR_WEAK: POI quality is neutral or weak.",
+              "NON_IDEAL_1H_PD: 1H Premium/Discount context is not ideal."
+            ],
+            "summary": "V2 shadow grade B+: Context, structure, liquidity and POI story are coherent. Narrative=High (90/100).",
+            "evidenceScore": 74
+          }
+        },
+        "validationCloseTimestamp": 1789414200000,
+        "marketDataTimestamp": 1789410600000,
+        "poiFormedTimestamp": 1789409700000,
+        "provenance": {
+          "structure": "EXACT_PERSISTED",
+          "displacement": "EXACT_PERSISTED",
+          "poi": "EXACT_PERSISTED",
+          "context": "EXACT_PERSISTED",
+          "narrative": "EXACT_PERSISTED",
+          "quality": "EXACT_PERSISTED",
+          "grade": "EXACT_PERSISTED",
+          "caps": "EXACT_PERSISTED",
+          "penalties": "EXACT_PERSISTED"
+        }
+      },
+      {
+        "signalId": "GBPCHF_15m_OB_1789458300000_1789459200000",
+        "instrument": "GBPCHF",
+        "cohort": "NEW_CROSS_UNIVERSE",
+        "direction": "short",
+        "poiType": "OB",
+        "timestamp": 1789462800000,
+        "dateStr": "2026-09-15T09:00:00.000Z",
+        "entry": 1.1019,
+        "stop": 1.10233,
+        "target": 1.1010400000000002,
+        "riskDistance": 0.00042999999999993044,
+        "outcomeStatus": "STOP_LOSS",
+        "outcomeReasonCode": "STOP_LOSS_REACHED",
+        "rrAchieved": -1,
+        "maximumFavorableExcursion": 0.00024000000000001798,
+        "maximumAdverseExcursion": 0.00046999999999997044,
+        "evaluatedCandles": 2,
+        "v1": {
+          "grade": "A",
+          "score": 7
+        },
+        "v2": {
+          "overallQuality": "Medium",
+          "grade": "A-",
+          "qualityBand": "High",
+          "structureQuality": "High",
+          "displacementQuality": "Medium",
+          "poiQuality": "Medium",
+          "contextQuality": "Medium",
+          "narrativeQuality": "High",
+          "caps": [],
+          "penalties": [
+            "Displacement is present but not strong.",
+            "1H Premium/Discount context is not ideal."
+          ],
+          "stories": {
+            "context": "Strong",
+            "liquidity": "Neutral",
+            "reaction": "Neutral",
+            "continuation": "Strong"
+          },
+          "contextDetails": {
+            "htfAlignment": "Aligned",
+            "htfSupportsDirection": true,
+            "pd4H": "acceptable"
+          },
+          "explainability": {
+            "supportedBy": [
+              "4H bias supports direction",
+              "Sweep/liquidity event present",
+              "BOS present",
+              "Displacement present"
+            ],
+            "weakenedBy": [
+              "1H Discount is weak context for short continuation.",
+              "Context Story: Strong (HTF=bearish/bearish | PD=premium/discount/premium | POI tests=1)",
+              "Liquidity Story: Neutral (Unknown sweep evidence present)",
+              "Reaction Story: Neutral (displacement grade points=1, POI tests=1)",
+              "Continuation Story: Strong (BOS with HTF support=true)",
+              "Overall Narrative: High",
+              "MEDIUM_DISPLACEMENT: Displacement is present but not strong.",
+              "NON_IDEAL_1H_PD: 1H Premium/Discount context is not ideal."
+            ],
+            "summary": "V2 shadow grade A-: Context, structure, liquidity and POI story are coherent. Narrative=High (80/100).",
+            "evidenceScore": 64
+          }
+        },
+        "validationCloseTimestamp": 1789462800000,
+        "marketDataTimestamp": 1789459200000,
+        "poiFormedTimestamp": 1789458300000,
+        "provenance": {
+          "structure": "EXACT_PERSISTED",
+          "displacement": "EXACT_PERSISTED",
+          "poi": "EXACT_PERSISTED",
+          "context": "EXACT_PERSISTED",
+          "narrative": "EXACT_PERSISTED",
+          "quality": "EXACT_PERSISTED",
+          "grade": "EXACT_PERSISTED",
+          "caps": "EXACT_PERSISTED",
+          "penalties": "EXACT_PERSISTED"
+        }
+      },
+      {
+        "signalId": "GBPCHF_15m_OB_1789709400000_1789712100000",
+        "instrument": "GBPCHF",
+        "cohort": "NEW_CROSS_UNIVERSE",
+        "direction": "long",
+        "poiType": "OB",
+        "timestamp": 1789731000000,
+        "dateStr": "2026-09-18T11:30:00.000Z",
+        "entry": 1.1012849999999998,
+        "stop": 1.1009,
+        "target": 1.1020549999999996,
+        "riskDistance": 0.0003849999999998577,
+        "outcomeStatus": "STOP_LOSS",
+        "outcomeReasonCode": "STOP_LOSS_REACHED",
+        "rrAchieved": -1,
+        "maximumFavorableExcursion": 0.00026500000000018176,
+        "maximumAdverseExcursion": 0.0008349999999999191,
+        "evaluatedCandles": 6,
+        "v1": {
+          "grade": "A",
+          "score": 7
+        },
+        "v2": {
+          "overallQuality": "Medium",
+          "grade": "A-",
+          "qualityBand": "High",
+          "structureQuality": "Medium",
+          "displacementQuality": "Medium",
+          "poiQuality": "Medium",
+          "contextQuality": "Medium",
+          "narrativeQuality": "High",
+          "caps": [],
+          "penalties": [
+            "Displacement is present but not strong.",
+            "1H Premium/Discount context is not ideal.",
+            "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+          ],
+          "stories": {
+            "context": "Strong",
+            "liquidity": "Neutral",
+            "reaction": "Neutral",
+            "continuation": "Strong"
+          },
+          "contextDetails": {
+            "htfAlignment": "Aligned",
+            "htfSupportsDirection": true,
+            "pd4H": "acceptable"
+          },
+          "explainability": {
+            "supportedBy": [
+              "4H bias supports direction",
+              "Sweep/liquidity event present",
+              "CHoCH present",
+              "Displacement present"
+            ],
+            "weakenedBy": [
+              "1H Premium is weak context for long continuation.",
+              "Context Story: Strong (HTF=bullish/bullish | PD=discount/premium/discount | POI tests=1)",
+              "Liquidity Story: Neutral (Unknown sweep evidence present)",
+              "Reaction Story: Neutral (displacement grade points=1, POI tests=1)",
+              "Continuation Story: Strong (CHoCH with HTF support=true)",
+              "Overall Narrative: High",
+              "MEDIUM_DISPLACEMENT: Displacement is present but not strong.",
+              "NON_IDEAL_1H_PD: 1H Premium/Discount context is not ideal.",
+              "CHoCH_REQUIRES_NARRATIVE_CONFIRMATION: CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ],
+            "summary": "V2 shadow grade A-: Context, structure, liquidity and POI story are coherent. Narrative=High (80/100).",
+            "evidenceScore": 61
+          }
+        },
+        "validationCloseTimestamp": 1789731000000,
+        "marketDataTimestamp": 1789712100000,
+        "poiFormedTimestamp": 1789709400000,
+        "provenance": {
+          "structure": "EXACT_PERSISTED",
+          "displacement": "EXACT_PERSISTED",
+          "poi": "EXACT_PERSISTED",
+          "context": "EXACT_PERSISTED",
+          "narrative": "EXACT_PERSISTED",
+          "quality": "EXACT_PERSISTED",
+          "grade": "EXACT_PERSISTED",
+          "caps": "EXACT_PERSISTED",
+          "penalties": "EXACT_PERSISTED"
+        }
+      },
+      {
+        "signalId": "CHFJPY_15m_OB_1789511400000_1789515000000",
+        "instrument": "CHFJPY",
+        "cohort": "NEW_CROSS_UNIVERSE",
+        "direction": "long",
+        "poiType": "OB",
+        "timestamp": 1789536600000,
+        "dateStr": "2026-09-16T05:30:00.000Z",
+        "entry": 189.39574499999998,
+        "stop": 189.34634,
+        "target": 189.49455499999993,
+        "riskDistance": 0.04940499999997883,
+        "outcomeStatus": "STOP_LOSS",
+        "outcomeReasonCode": "STOP_LOSS_REACHED",
+        "rrAchieved": -1,
+        "maximumFavorableExcursion": 0.05407500000001164,
+        "maximumAdverseExcursion": 0.16230499999997505,
+        "evaluatedCandles": 6,
+        "v1": {
+          "grade": "A",
+          "score": 7
+        },
+        "v2": {
+          "overallQuality": "Medium",
+          "grade": "B+",
+          "qualityBand": "Medium",
+          "structureQuality": "Medium",
+          "displacementQuality": "Medium",
+          "poiQuality": "High",
+          "contextQuality": "Medium",
+          "narrativeQuality": "High",
+          "caps": [
+            "POI quality is neutral or weak."
+          ],
+          "penalties": [
+            "Displacement is present but not strong.",
+            "1H Premium/Discount context is not ideal.",
+            "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+          ],
+          "stories": {
+            "context": "Strong",
+            "liquidity": "Neutral",
+            "reaction": "Neutral",
+            "continuation": "Strong"
+          },
+          "contextDetails": {
+            "htfAlignment": "Aligned",
+            "htfSupportsDirection": true,
+            "pd4H": "acceptable"
+          },
+          "explainability": {
+            "supportedBy": [
+              "4H bias supports direction",
+              "Sweep/liquidity event present",
+              "CHoCH present",
+              "Displacement present"
+            ],
+            "weakenedBy": [
+              "1H Premium is weak context for long continuation.",
+              "Context Story: Strong (HTF=bullish/bullish | PD=discount/premium/eq | POI tests=0)",
+              "Liquidity Story: Neutral (Unknown sweep evidence present)",
+              "Reaction Story: Neutral (displacement grade points=1, POI tests=0)",
+              "Continuation Story: Strong (CHoCH with HTF support=true)",
+              "Overall Narrative: High",
+              "POI_NEUTRAL_OR_WEAK: POI quality is neutral or weak.",
+              "MEDIUM_DISPLACEMENT: Displacement is present but not strong.",
+              "NON_IDEAL_1H_PD: 1H Premium/Discount context is not ideal.",
+              "CHoCH_REQUIRES_NARRATIVE_CONFIRMATION: CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ],
+            "summary": "V2 shadow grade B+: Context, structure, liquidity and POI story are coherent. Narrative=High (80/100).",
+            "evidenceScore": 53
+          }
+        },
+        "validationCloseTimestamp": 1789536600000,
+        "marketDataTimestamp": 1789515000000,
+        "poiFormedTimestamp": 1789511400000,
+        "provenance": {
+          "structure": "EXACT_PERSISTED",
+          "displacement": "EXACT_PERSISTED",
+          "poi": "EXACT_PERSISTED",
+          "context": "EXACT_PERSISTED",
+          "narrative": "EXACT_PERSISTED",
+          "quality": "EXACT_PERSISTED",
+          "grade": "EXACT_PERSISTED",
+          "caps": "EXACT_PERSISTED",
+          "penalties": "EXACT_PERSISTED"
+        }
+      },
+      {
+        "signalId": "BTCUSD_15m_OB_1789389900000_1789392600000",
+        "instrument": "BTCUSD",
+        "cohort": "CRYPTO_UNIVERSE",
+        "direction": "long",
+        "poiType": "OB",
+        "timestamp": 1789444800000,
+        "dateStr": "2026-09-15T04:00:00.000Z",
+        "entry": 77772.535,
+        "stop": 77614.06,
+        "target": 78089.48500000002,
+        "riskDistance": 158.47500000000582,
+        "outcomeStatus": "EXPIRED",
+        "outcomeReasonCode": "ENTRY_WINDOW_EXPIRED",
+        "rrAchieved": null,
+        "maximumFavorableExcursion": null,
+        "maximumAdverseExcursion": null,
+        "evaluatedCandles": 16,
+        "v1": {
+          "grade": "A",
+          "score": 7
+        },
+        "v2": {
+          "overallQuality": "High",
+          "grade": "A",
+          "qualityBand": "High",
+          "structureQuality": "High",
+          "displacementQuality": "Medium",
+          "poiQuality": "Medium",
+          "contextQuality": "High",
+          "narrativeQuality": "High",
+          "caps": [],
+          "penalties": [
+            "Displacement is present but not strong."
+          ],
+          "stories": {
+            "context": "Strong",
+            "liquidity": "Neutral",
+            "reaction": "Neutral",
+            "continuation": "Strong"
+          },
+          "contextDetails": {
+            "htfAlignment": "Aligned",
+            "htfSupportsDirection": true,
+            "pd4H": "acceptable"
+          },
+          "explainability": {
+            "supportedBy": [
+              "4H bias supports direction",
+              "Sweep/liquidity event present",
+              "BOS present",
+              "Displacement present"
+            ],
+            "weakenedBy": [
+              "Context Story: Strong (HTF=bullish/bullish | PD=discount/discount/discount | POI tests=1)",
+              "Liquidity Story: Neutral (Unknown sweep evidence present)",
+              "Reaction Story: Neutral (displacement grade points=1, POI tests=1)",
+              "Continuation Story: Strong (BOS with HTF support=true)",
+              "Overall Narrative: High",
+              "MEDIUM_DISPLACEMENT: Displacement is present but not strong."
+            ],
+            "summary": "V2 shadow grade A: Context, structure, liquidity and POI story are coherent. Narrative=High (80/100).",
+            "evidenceScore": 82
+          }
+        },
+        "validationCloseTimestamp": 1789444800000,
+        "marketDataTimestamp": 1789392600000,
+        "poiFormedTimestamp": 1789389900000,
+        "provenance": {
+          "structure": "EXACT_PERSISTED",
+          "displacement": "EXACT_PERSISTED",
+          "poi": "EXACT_PERSISTED",
+          "context": "EXACT_PERSISTED",
+          "narrative": "EXACT_PERSISTED",
+          "quality": "EXACT_PERSISTED",
+          "grade": "EXACT_PERSISTED",
+          "caps": "EXACT_PERSISTED",
+          "penalties": "EXACT_PERSISTED"
+        }
+      },
+      {
+        "signalId": "BTCUSD_15m_OB_1789349400000_1789350300000",
+        "instrument": "BTCUSD",
+        "cohort": "CRYPTO_UNIVERSE",
+        "direction": "long",
+        "poiType": "OB",
+        "timestamp": 1789445700000,
+        "dateStr": "2026-09-15T04:15:00.000Z",
+        "entry": 76799.82500000001,
+        "stop": 76635.41,
+        "target": 77128.65500000003,
+        "riskDistance": 164.41500000000815,
+        "outcomeStatus": "TAKE_PROFIT",
+        "outcomeReasonCode": "TAKE_PROFIT_REACHED",
+        "rrAchieved": 2,
+        "maximumFavorableExcursion": 376.24499999999534,
+        "maximumAdverseExcursion": 92.2050000000163,
+        "evaluatedCandles": 26,
+        "v1": {
+          "grade": "A",
+          "score": 8
+        },
+        "v2": {
+          "overallQuality": "High",
+          "grade": "B+",
+          "qualityBand": "Medium",
+          "structureQuality": "Medium",
+          "displacementQuality": "Medium",
+          "poiQuality": "High",
+          "contextQuality": "High",
+          "narrativeQuality": "High",
+          "caps": [
+            "POI quality is neutral or weak."
+          ],
+          "penalties": [
+            "Displacement is present but not strong.",
+            "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+          ],
+          "stories": {
+            "context": "Strong",
+            "liquidity": "Neutral",
+            "reaction": "Neutral",
+            "continuation": "Strong"
+          },
+          "contextDetails": {
+            "htfAlignment": "Aligned",
+            "htfSupportsDirection": true,
+            "pd4H": "acceptable"
+          },
+          "explainability": {
+            "supportedBy": [
+              "4H bias supports direction",
+              "Sweep/liquidity event present",
+              "CHoCH present",
+              "Displacement present"
+            ],
+            "weakenedBy": [
+              "Context Story: Strong (HTF=bullish/bullish | PD=discount/discount/discount | POI tests=0)",
+              "Liquidity Story: Neutral (Unknown sweep evidence present)",
+              "Reaction Story: Neutral (displacement grade points=1, POI tests=0)",
+              "Continuation Story: Strong (CHoCH with HTF support=true)",
+              "Overall Narrative: High",
+              "POI_NEUTRAL_OR_WEAK: POI quality is neutral or weak.",
+              "MEDIUM_DISPLACEMENT: Displacement is present but not strong.",
+              "CHoCH_REQUIRES_NARRATIVE_CONFIRMATION: CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ],
+            "summary": "V2 shadow grade B+: Context, structure, liquidity and POI story are coherent. Narrative=High (80/100).",
+            "evidenceScore": 71
+          }
+        },
+        "validationCloseTimestamp": 1789445700000,
+        "marketDataTimestamp": 1789350300000,
+        "poiFormedTimestamp": 1789349400000,
+        "provenance": {
+          "structure": "EXACT_PERSISTED",
+          "displacement": "EXACT_PERSISTED",
+          "poi": "EXACT_PERSISTED",
+          "context": "EXACT_PERSISTED",
+          "narrative": "EXACT_PERSISTED",
+          "quality": "EXACT_PERSISTED",
+          "grade": "EXACT_PERSISTED",
+          "caps": "EXACT_PERSISTED",
+          "penalties": "EXACT_PERSISTED"
+        }
+      }
+    ]
+  },
+  "causalityAndLeakageVerification": {
+    "futureCandleUsage": 0,
+    "futureTimestampUsage": 0,
+    "outcomePriorToGrading": 0,
+    "telemetryPollution": 0,
+    "storesMutated": 0,
+    "verdict": "PASS"
+  },
+  "monotonicityAndValidationVerdict": {
+    "verdict": "GRADE_NOT_YET_VALIDATED",
+    "reasoning": "Even with the expanded EURUSD historical data (2,995 15M candles) and all 27 instruments, total candidates reached 12 and terminal trades reached 5 (1 TP, 4 STOP). A+ produced 0 candidates. Grade A had 0 terminal trades. Grade A- produced 0% win rate (-2.00R), and Grade B+ produced 33.3% win rate (0.00R). Out-of-sample sample size remains too small for statistical monotonicity validation."
+  }
+}

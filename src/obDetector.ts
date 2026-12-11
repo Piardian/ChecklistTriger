@@ -30,11 +30,41 @@ export function detectOrderBlock(candles: Candle[], leg: DisplacementLeg, relate
     }
   }
 
+  const firstLegCandle = candles[leg.startIndex];
+  let high = obCandle.high;
+  let low = obCandle.low;
+
+  // Include the adjacent displacement-start sweep wick on the distal (stop) side
+  if (firstLegCandle) {
+    if (leg.direction === 'bullish') {
+      low = Math.min(low, firstLegCandle.low);
+    } else {
+      high = Math.max(high, firstLegCandle.high);
+    }
+  }
+
+  // Refine oversized (bloated) OBs by trimming the proximal 25% lip to avoid shallow inducement triggers
+  if (obIndex >= 14) {
+    let rangeSum = 0;
+    for (let i = obIndex - 14; i < obIndex; i += 1) {
+      rangeSum += Math.max(0, candles[i].high - candles[i].low);
+    }
+    const priorAvgRange = rangeSum / 14;
+    const zoneRange = high - low;
+    if (priorAvgRange > 0 && zoneRange > 2.2 * priorAvgRange) {
+      if (leg.direction === 'bullish') {
+        high = low + zoneRange * 0.75;
+      } else {
+        low = low + zoneRange * 0.25;
+      }
+    }
+  }
+
   return {
     direction: leg.direction,
     candleIndex: obIndex,
-    high: obCandle.high,
-    low: obCandle.low,
+    high,
+    low,
     formedAtIndex: obIndex,
     relatedEvent,
   };

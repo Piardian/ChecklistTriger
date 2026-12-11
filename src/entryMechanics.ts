@@ -25,6 +25,7 @@ export interface CeEntryCalculationOptions {
   readonly targetRMultiple?: number;
   readonly dynamicBuffer?: boolean;
   readonly invalidationBufferPips?: number;
+  readonly atr15mPips?: number | null;
 }
 
 /**
@@ -428,7 +429,8 @@ export function evaluate1mUnicornSniperEntry(
       if (mc.low <= fib05) {
         filledBarIndex = m;
         entryPrice = fib05;
-        stopLoss = anchorExtreme - 1.5 * pip;
+        const stopBuffer = calculateDynamicStopBuffer(symbol, zoneLow, zoneHigh);
+        stopLoss = anchorExtreme - stopBuffer;
         riskDistance = Math.abs(entryPrice - stopLoss);
         break;
       }
@@ -440,7 +442,8 @@ export function evaluate1mUnicornSniperEntry(
       if (mc.high >= fib05) {
         filledBarIndex = m;
         entryPrice = fib05;
-        stopLoss = anchorExtreme + 1.5 * pip;
+        const stopBuffer = calculateDynamicStopBuffer(symbol, zoneLow, zoneHigh);
+        stopLoss = anchorExtreme + stopBuffer;
         riskDistance = Math.abs(entryPrice - stopLoss);
         break;
       }

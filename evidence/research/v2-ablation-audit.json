@@ -1,0 +1,4087 @@
+{
+  "metadata": {
+    "title": "V2 Ablation Audit — Causal / Read-Only Research",
+    "timestamp": "2026-09-18T14:15:33.812Z",
+    "evaluatorVersion": "SetupAssessment.v2",
+    "rulebookVersion": "SetupQualityRulebook.v1",
+    "branch": "audit-fixes-2026-09"
+  },
+  "featureProvenance": [
+    {
+      "feature": "structure",
+      "datasetA": "RECONSTRUCTED",
+      "datasetB": "EXACT_PERSISTED",
+      "notes": "Dataset A: journal text CHoCH/BOS check. Dataset B: structureDetector.ts on real 15M candles."
+    },
+    {
+      "feature": "displacement",
+      "datasetA": "RECONSTRUCTED",
+      "datasetB": "EXACT_PERSISTED",
+      "notes": "Dataset A: V1 score >=8 -> gp 2, <=5 -> gp 0. Dataset B: displacementQualityScorer.ts."
+    },
+    {
+      "feature": "POI",
+      "datasetA": "RECONSTRUCTED",
+      "datasetB": "EXACT_PERSISTED",
+      "notes": "Dataset A: one_m_confirmation === Untested -> testCount 0, else 1. Dataset B: poiTestCounter.ts."
+    },
+    {
+      "feature": "context",
+      "datasetA": "RECONSTRUCTED",
+      "datasetB": "EXACT_PERSISTED",
+      "notes": "Dataset A: regex parse from journal P/D and HTF notes. Dataset B: htfBiasCalculator + premiumDiscountCalculator."
+    },
+    {
+      "feature": "narrative",
+      "datasetA": "RECONSTRUCTED",
+      "datasetB": "EXACT_PERSISTED",
+      "notes": "Dataset A: assessNarrativeV1 on reconstructed detector. Dataset B: assessNarrativeV1 on full detector."
+    },
+    {
+      "feature": "quality (5 dimensions)",
+      "datasetA": "EXACT_PERSISTED",
+      "datasetB": "EXACT_PERSISTED",
+      "notes": "Both persisted in respective research audit JSON files."
+    },
+    {
+      "feature": "grade",
+      "datasetA": "EXACT_PERSISTED",
+      "datasetB": "EXACT_PERSISTED",
+      "notes": "Both persisted in respective research audit JSON files."
+    },
+    {
+      "feature": "gradePoints",
+      "datasetA": "RECONSTRUCTED",
+      "datasetB": "EXACT_PERSISTED",
+      "notes": "Dataset A used heuristic shortcut from V1 score; Dataset B used exact displacement details."
+    },
+    {
+      "feature": "testCount",
+      "datasetA": "RECONSTRUCTED",
+      "datasetB": "EXACT_PERSISTED",
+      "notes": "Dataset A used heuristic shortcut from journal entry state; Dataset B used exact bar scan."
+    },
+    {
+      "feature": "caps",
+      "datasetA": "EXACT_PERSISTED",
+      "datasetB": "EXACT_PERSISTED",
+      "notes": "Both evaluated by evaluateSetupQualityRules()."
+    },
+    {
+      "feature": "penalties",
+      "datasetA": "EXACT_PERSISTED",
+      "datasetB": "EXACT_PERSISTED",
+      "notes": "Both evaluated by evaluateSetupQualityRules()."
+    }
+  ],
+  "datasets": {
+    "datasetA_live56": {
+      "description": "56 Real Live Journal Trades from SMC_JOURNAL.md",
+      "sampleSize": 56,
+      "baselineGradeDistribution": {
+        "A+": 0,
+        "A": 6,
+        "A-": 20,
+        "B+": 7,
+        "B": 23
+      },
+      "ablationSummary": {
+        "totalSignals": 56,
+        "scenarios": {
+          "NO_NARRATIVE": {
+            "unchangedCount": 50,
+            "unchangedPct": 89.3,
+            "upgradedCount": 4,
+            "upgradedPct": 7.1,
+            "downgradedCount": 2,
+            "downgradedPct": 3.6,
+            "totalGradeChanges": 6,
+            "totalGradeChangePct": 10.7,
+            "qualityChangedCount": 10,
+            "qualityChangedPct": 17.9,
+            "transitions": {
+              "A- -> A": 4,
+              "A -> A-": 2
+            }
+          },
+          "NO_STRUCTURE": {
+            "unchangedCount": 53,
+            "unchangedPct": 94.6,
+            "upgradedCount": 3,
+            "upgradedPct": 5.4,
+            "downgradedCount": 0,
+            "downgradedPct": 0,
+            "totalGradeChanges": 3,
+            "totalGradeChangePct": 5.4,
+            "qualityChangedCount": 4,
+            "qualityChangedPct": 7.1,
+            "transitions": {
+              "A- -> A": 3
+            }
+          },
+          "NO_DISPLACEMENT": {
+            "unchangedCount": 51,
+            "unchangedPct": 91.1,
+            "upgradedCount": 5,
+            "upgradedPct": 8.9,
+            "downgradedCount": 0,
+            "downgradedPct": 0,
+            "totalGradeChanges": 5,
+            "totalGradeChangePct": 8.9,
+            "qualityChangedCount": 9,
+            "qualityChangedPct": 16.1,
+            "transitions": {
+              "A- -> A": 5
+            }
+          },
+          "NO_POI": {
+            "unchangedCount": 50,
+            "unchangedPct": 89.3,
+            "upgradedCount": 6,
+            "upgradedPct": 10.7,
+            "downgradedCount": 0,
+            "downgradedPct": 0,
+            "totalGradeChanges": 6,
+            "totalGradeChangePct": 10.7,
+            "qualityChangedCount": 6,
+            "qualityChangedPct": 10.7,
+            "transitions": {
+              "A- -> A": 6
+            }
+          },
+          "NO_CONTEXT": {
+            "unchangedCount": 33,
+            "unchangedPct": 58.9,
+            "upgradedCount": 23,
+            "upgradedPct": 41.1,
+            "downgradedCount": 0,
+            "downgradedPct": 0,
+            "totalGradeChanges": 23,
+            "totalGradeChangePct": 41.1,
+            "qualityChangedCount": 26,
+            "qualityChangedPct": 46.4,
+            "transitions": {
+              "B -> B+": 8,
+              "B -> A-": 14,
+              "B -> A": 1
+            }
+          }
+        }
+      },
+      "signalDetails": [
+        {
+          "signalId": "SIG-001",
+          "symbol": "XAUUSD",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "High",
+            "poi": "Medium",
+            "context": "Medium",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-002",
+          "symbol": "AUDCAD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "High",
+            "context": "Medium",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "B+",
+            "caps": [
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 1,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 1,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 1,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-003",
+          "symbol": "NZDCHF",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "High",
+            "context": "Medium",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "B+",
+            "caps": [
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 1,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 1,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 1,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-004",
+          "symbol": "BTCUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-005",
+          "symbol": "BTCUSD",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "High",
+            "context": "High",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "B+",
+            "caps": [
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 1,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 1,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 1,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-006",
+          "symbol": "BTCUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "High",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [
+              "BUY setup is located in 4H Premium.",
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 1,
+              "qualityDelta": 2,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-007",
+          "symbol": "BTCUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "High",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [
+              "BUY setup is located in 4H Premium.",
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 1,
+              "qualityDelta": 2,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-008",
+          "symbol": "ETHUSD",
+          "baseline": {
+            "structure": "Elite",
+            "displacement": "High",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "Medium",
+            "overallQuality": "High",
+            "grade": "A",
+            "caps": [],
+            "penalties": [
+              "Sweep/liquidity evidence is weak or missing."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-009",
+          "symbol": "ETHUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 2,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-010",
+          "symbol": "EURUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-011",
+          "symbol": "EURJPY",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-012",
+          "symbol": "LTCUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 2,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-013",
+          "symbol": "LTCUSD",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "High",
+            "poi": "Medium",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [],
+            "penalties": [
+              "Sweep/liquidity evidence is weak or missing.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 2,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-014",
+          "symbol": "EURJPY",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-015",
+          "symbol": "BTCUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 2,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-016",
+          "symbol": "LTCUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "High",
+            "overallQuality": "High",
+            "grade": "A",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-017",
+          "symbol": "BTCUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 2,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-018",
+          "symbol": "GBPCHF",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "High",
+            "poi": "Medium",
+            "context": "Medium",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-019",
+          "symbol": "XAUUSD",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-020",
+          "symbol": "XAUUSD",
+          "baseline": {
+            "structure": "Elite",
+            "displacement": "High",
+            "poi": "High",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [
+              "SELL setup is located in 4H Discount.",
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 1,
+              "qualityDelta": 2,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-021",
+          "symbol": "ETHUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 2,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-022",
+          "symbol": "BTCUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-023",
+          "symbol": "USDCHF",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "High",
+            "poi": "Medium",
+            "context": "Medium",
+            "narrative": "Elite",
+            "overallQuality": "High",
+            "grade": "A",
+            "caps": [],
+            "penalties": [
+              "1H Premium/Discount context is not ideal.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": -1,
+              "qualityDelta": -1,
+              "status": "DOWNGRADED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-024",
+          "symbol": "CHFJPY",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Medium",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-025",
+          "symbol": "XAUUSD",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "High",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Sweep/liquidity evidence is weak or missing.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-026",
+          "symbol": "NZDUSD",
+          "baseline": {
+            "structure": "Elite",
+            "displacement": "High",
+            "poi": "High",
+            "context": "Medium",
+            "narrative": "Medium",
+            "overallQuality": "High",
+            "grade": "B+",
+            "caps": [
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-027",
+          "symbol": "NZDUSD",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "High",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [
+              "SELL setup is located in 4H Discount.",
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "B+",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-028",
+          "symbol": "USDJPY",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [
+              "BUY setup is located in 4H Premium."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 2,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-029",
+          "symbol": "ETHUSD",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Medium",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-030",
+          "symbol": "SOLUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [
+              "SELL setup is located in 4H Discount."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 2,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-031",
+          "symbol": "ETHUSD",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [
+              "SELL setup is located in 4H Discount."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 2,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-032",
+          "symbol": "GBPJPY",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-033",
+          "symbol": "NZDCHF",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "High",
+            "context": "Medium",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "B+",
+            "caps": [
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 1,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 1,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 1,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-034",
+          "symbol": "EURUSD",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-035",
+          "symbol": "NZDUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 2,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-036",
+          "symbol": "EURCHF",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-037",
+          "symbol": "BTCUSD",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "High",
+            "poi": "Medium",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [
+              "SELL setup is located in 4H Discount."
+            ],
+            "penalties": [
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 2,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-038",
+          "symbol": "AUDUSD",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Medium",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-039",
+          "symbol": "NAS100",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Medium",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-040",
+          "symbol": "NAS100",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [
+              "BUY setup is located in 4H Premium."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 2,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-041",
+          "symbol": "CADCHF",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "High",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [
+              "BUY setup is located in 4H Premium.",
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "B+",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-042",
+          "symbol": "GBPUSD",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "Medium",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-043",
+          "symbol": "CHFJPY",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "High",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [
+              "SELL setup is located in 4H Discount.",
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "B+",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-044",
+          "symbol": "CHFJPY",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "High",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [
+              "SELL setup is located in 4H Discount.",
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 1,
+              "qualityDelta": 2,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-045",
+          "symbol": "CHFJPY",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "High",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 1,
+              "qualityDelta": 2,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-046",
+          "symbol": "USDJPY",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "High",
+            "context": "High",
+            "narrative": "Medium",
+            "overallQuality": "High",
+            "grade": "B+",
+            "caps": [
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "Sweep/liquidity evidence is weak or missing."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-047",
+          "symbol": "LTCUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [
+              "BUY setup is located in 4H Premium."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 2,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-048",
+          "symbol": "USDJPY",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Medium",
+            "narrative": "High",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "1H Premium/Discount context is not ideal.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-049",
+          "symbol": "GBPCHF",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "High",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "Elite",
+            "overallQuality": "High",
+            "grade": "A",
+            "caps": [],
+            "penalties": [
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-050",
+          "symbol": "XAUUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "High",
+            "context": "Medium",
+            "narrative": "High",
+            "overallQuality": "High",
+            "grade": "B+",
+            "caps": [
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-051",
+          "symbol": "ETHUSD",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "High",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-052",
+          "symbol": "NZDUSD",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 2,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-053",
+          "symbol": "EURJPY",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "High",
+            "poi": "Medium",
+            "context": "Medium",
+            "narrative": "Elite",
+            "overallQuality": "High",
+            "grade": "A",
+            "caps": [],
+            "penalties": [
+              "1H Premium/Discount context is not ideal.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": -1,
+              "qualityDelta": -1,
+              "status": "DOWNGRADED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-054",
+          "symbol": "USDCHF",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "High",
+            "poi": "Medium",
+            "context": "Low",
+            "narrative": "High",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [],
+            "penalties": [
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 3,
+              "qualityDelta": 2,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-055",
+          "symbol": "BTCUSD",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "High",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "SIG-056",
+          "symbol": "SOLUSD",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "High",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "Elite",
+            "overallQuality": "High",
+            "grade": "A",
+            "caps": [],
+            "penalties": [
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        }
+      ]
+    },
+    "datasetB_historical27": {
+      "description": "27-Instrument Historical Market Replay (11 candidate signals)",
+      "sampleSize": 11,
+      "baselineGradeDistribution": {
+        "A+": 0,
+        "A": 1,
+        "A-": 3,
+        "B+": 4,
+        "B": 3
+      },
+      "ablationSummary": {
+        "totalSignals": 11,
+        "scenarios": {
+          "NO_NARRATIVE": {
+            "unchangedCount": 11,
+            "unchangedPct": 100,
+            "upgradedCount": 0,
+            "upgradedPct": 0,
+            "downgradedCount": 0,
+            "downgradedPct": 0,
+            "totalGradeChanges": 0,
+            "totalGradeChangePct": 0,
+            "qualityChangedCount": 0,
+            "qualityChangedPct": 0,
+            "transitions": {}
+          },
+          "NO_STRUCTURE": {
+            "unchangedCount": 11,
+            "unchangedPct": 100,
+            "upgradedCount": 0,
+            "upgradedPct": 0,
+            "downgradedCount": 0,
+            "downgradedPct": 0,
+            "totalGradeChanges": 0,
+            "totalGradeChangePct": 0,
+            "qualityChangedCount": 1,
+            "qualityChangedPct": 9.1,
+            "transitions": {}
+          },
+          "NO_DISPLACEMENT": {
+            "unchangedCount": 9,
+            "unchangedPct": 81.8,
+            "upgradedCount": 2,
+            "upgradedPct": 18.2,
+            "downgradedCount": 0,
+            "downgradedPct": 0,
+            "totalGradeChanges": 2,
+            "totalGradeChangePct": 18.2,
+            "qualityChangedCount": 3,
+            "qualityChangedPct": 27.3,
+            "transitions": {
+              "A- -> A": 2
+            }
+          },
+          "NO_POI": {
+            "unchangedCount": 9,
+            "unchangedPct": 81.8,
+            "upgradedCount": 2,
+            "upgradedPct": 18.2,
+            "downgradedCount": 0,
+            "downgradedPct": 0,
+            "totalGradeChanges": 2,
+            "totalGradeChangePct": 18.2,
+            "qualityChangedCount": 2,
+            "qualityChangedPct": 18.2,
+            "transitions": {
+              "A- -> A": 2
+            }
+          },
+          "NO_CONTEXT": {
+            "unchangedCount": 6,
+            "unchangedPct": 54.5,
+            "upgradedCount": 5,
+            "upgradedPct": 45.5,
+            "downgradedCount": 0,
+            "downgradedPct": 0,
+            "totalGradeChanges": 5,
+            "totalGradeChangePct": 45.5,
+            "qualityChangedCount": 6,
+            "qualityChangedPct": 54.5,
+            "transitions": {
+              "B -> B+": 1,
+              "A- -> A": 2,
+              "B -> A-": 2
+            }
+          }
+        }
+      },
+      "signalDetails": [
+        {
+          "signalId": "EURUSD_15m_OB_1789364700000_1789365600000",
+          "symbol": "EURUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "High",
+            "context": "High",
+            "narrative": "High",
+            "overallQuality": "High",
+            "grade": "B+",
+            "caps": [
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Displacement is present but not strong."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "AUDUSD_15m_OB_1789340400000_1789342200000",
+          "symbol": "AUDUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "High",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Displacement is present but not strong."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 1,
+              "qualityDelta": 2,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "USDCAD_15m_FVG_1789581600000_1789581600000",
+          "symbol": "USDCAD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Medium",
+            "narrative": "High",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "NZDUSD_15m_FVG_1789581600000_1789581600000",
+          "symbol": "NZDUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 2,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "USDCHF_15m_OB_1789373700000_1789377300000",
+          "symbol": "USDCHF",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "High",
+            "poi": "Medium",
+            "context": "Low",
+            "narrative": "Medium",
+            "overallQuality": "Low",
+            "grade": "B",
+            "caps": [],
+            "penalties": [
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Low",
+              "grade": "B",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 2,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "EURJPY_15m_FVG_1789409700000_1789410600000",
+          "symbol": "EURJPY",
+          "baseline": {
+            "structure": "Elite",
+            "displacement": "High",
+            "poi": "High",
+            "context": "Medium",
+            "narrative": "High",
+            "overallQuality": "High",
+            "grade": "B+",
+            "caps": [
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "GBPCHF_15m_OB_1789458300000_1789459200000",
+          "symbol": "GBPCHF",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Medium",
+            "narrative": "High",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "1H Premium/Discount context is not ideal."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 1,
+              "qualityDelta": 1,
+              "status": "UPGRADED"
+            }
+          }
+        },
+        {
+          "signalId": "GBPCHF_15m_OB_1789709400000_1789712100000",
+          "symbol": "GBPCHF",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "Medium",
+            "narrative": "High",
+            "overallQuality": "Medium",
+            "grade": "A-",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "1H Premium/Discount context is not ideal.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "Medium",
+              "grade": "A-",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "CHFJPY_15m_OB_1789511400000_1789515000000",
+          "symbol": "CHFJPY",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "High",
+            "context": "Medium",
+            "narrative": "High",
+            "overallQuality": "Medium",
+            "grade": "B+",
+            "caps": [
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "1H Premium/Discount context is not ideal.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "Medium",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 1,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 1,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "Medium",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 1,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "BTCUSD_15m_OB_1789389900000_1789392600000",
+          "symbol": "BTCUSD",
+          "baseline": {
+            "structure": "High",
+            "displacement": "Medium",
+            "poi": "Medium",
+            "context": "High",
+            "narrative": "High",
+            "overallQuality": "High",
+            "grade": "A",
+            "caps": [],
+            "penalties": [
+              "Displacement is present but not strong."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "A",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        },
+        {
+          "signalId": "BTCUSD_15m_OB_1789349400000_1789350300000",
+          "symbol": "BTCUSD",
+          "baseline": {
+            "structure": "Medium",
+            "displacement": "Medium",
+            "poi": "High",
+            "context": "High",
+            "narrative": "High",
+            "overallQuality": "High",
+            "grade": "B+",
+            "caps": [
+              "POI quality is neutral or weak."
+            ],
+            "penalties": [
+              "Displacement is present but not strong.",
+              "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+            ]
+          },
+          "ablations": {
+            "NO_NARRATIVE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_STRUCTURE": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_DISPLACEMENT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_POI": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            },
+            "NO_CONTEXT": {
+              "overallQuality": "High",
+              "grade": "B+",
+              "gradeDelta": 0,
+              "qualityDelta": 0,
+              "status": "UNCHANGED"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "dimensionImportanceRanking": [
+    {
+      "rank": 1,
+      "dimension": "Context",
+      "liveChangePct": 41.1,
+      "histChangePct": 45.5,
+      "verdict": "MOST_LOAD_BEARING",
+      "role": "Primary constraint preventing lower quality setups from being upgraded. When removed, 41-45% of setups jump to higher grades."
+    },
+    {
+      "rank": 2,
+      "dimension": "Displacement",
+      "liveChangePct": 8.9,
+      "histChangePct": 18.2,
+      "verdict": "HIGH_LOAD_BEARING",
+      "role": "Provides upward propulsion for strong impulse setups."
+    },
+    {
+      "rank": 3,
+      "dimension": "POI",
+      "liveChangePct": 10.7,
+      "histChangePct": 18.2,
+      "verdict": "HIGH_LOAD_BEARING",
+      "role": "Controls the B+ cap and fresh vs retested zone admission."
+    },
+    {
+      "rank": 4,
+      "dimension": "Structure",
+      "liveChangePct": 5.4,
+      "histChangePct": 0,
+      "verdict": "MODERATE_LOAD_BEARING",
+      "role": "Differentiates BOS continuation from CHoCH reversal."
+    },
+    {
+      "rank": 5,
+      "dimension": "Narrative",
+      "liveChangePct": 10.7,
+      "histChangePct": 0,
+      "verdict": "LARGELY_REDUNDANT",
+      "role": "Has ZERO impact (0.0% grade delta) in out-of-sample historical replay. In live data, changes are limited to borderline A/A- shifts. Acts as an echo chamber of the other 4 dimensions."
+    }
+  ],
+  "synthesis": {
+    "coreQuestionAnswer": "V2 does NOT behave as 5 independent evidence dimensions. It is fundamentally anchored by 3 primary drivers: Context (governing quality floor and caps), POI (governing test count cap), and Structure/Displacement (governing quality ceiling). Narrative is largely redundant (~80-90% overlapping inputs with Context, Displacement, and POI) and produces 0% grade change in out-of-sample historical data.",
+    "productionSafetyVerification": "Strictly zero changes made to production code, thresholds, caps, or aggregateQuality. All ablation logic ran counterfactually in research memory."
+  }
+}

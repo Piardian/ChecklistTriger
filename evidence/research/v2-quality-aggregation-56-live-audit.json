@@ -1,0 +1,1934 @@
+[
+  {
+    "tradeId": "SIG-001",
+    "symbol": "XAUUSD",
+    "timestamp": 1787784300000,
+    "dateStr": "2026-08-26 01:45 TSİ / 22:45 UTC",
+    "direction": "long",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A+",
+      "score": 8,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-002",
+    "symbol": "AUDCAD",
+    "timestamp": 1787709240000,
+    "dateStr": "2026-08-26 04:54 TSİ / 01:54 UTC",
+    "direction": "long",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B+",
+      "decision": "ACCEPT",
+      "qualityBand": "Medium",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "High",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-003",
+    "symbol": "NZDCHF",
+    "timestamp": 1787709240000,
+    "dateStr": "2026-08-26 06:09 TSİ / 01:54 UTC",
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B+",
+      "decision": "ACCEPT",
+      "qualityBand": "Medium",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "High",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-004",
+    "symbol": "BTCUSD",
+    "timestamp": 1787734860000,
+    "dateStr": "2026-08-26 12:01 TSİ / 09:01 UTC",
+    "direction": "long",
+    "actualOutcome": "TP",
+    "realizedR": 2,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-005",
+    "symbol": "BTCUSD",
+    "timestamp": 1787734860000,
+    "dateStr": "2026-08-26 12:01 TSİ / 09:01 UTC",
+    "direction": "long",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B+",
+      "decision": "ACCEPT",
+      "qualityBand": "Medium",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-006",
+    "symbol": "BTCUSD",
+    "timestamp": 1787734860000,
+    "dateStr": "2026-08-26 12:01 TSİ / 09:01 UTC",
+    "direction": "long",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "BUY setup is located in 4H Premium.",
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "High",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-007",
+    "symbol": "BTCUSD",
+    "timestamp": 1787734860000,
+    "dateStr": "2026-08-26 12:01 TSİ / 09:01 UTC",
+    "direction": "long",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "BUY setup is located in 4H Premium.",
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "High",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-008",
+    "symbol": "ETHUSD",
+    "timestamp": 1787817780000,
+    "dateStr": "2026-08-27 11:03 TSİ / 08:03 UTC",
+    "direction": "long",
+    "actualOutcome": "STOP",
+    "realizedR": -1,
+    "v1": {
+      "grade": "A+",
+      "score": 9,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "High",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Elite",
+      "displacementQuality": "High",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-009",
+    "symbol": "ETHUSD",
+    "timestamp": 1787560200000,
+    "dateStr": "2026-08-24 11:30 TSİ",
+    "direction": "long",
+    "actualOutcome": "TP",
+    "realizedR": 2,
+    "v1": {
+      "grade": "A",
+      "score": 7,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-010",
+    "symbol": "EURUSD",
+    "timestamp": 1788159600000,
+    "dateStr": "2026-08-31 10:00 TSİ / 07:00 UTC",
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 2,
+    "v1": {
+      "grade": "A",
+      "score": 7,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-011",
+    "symbol": "EURJPY",
+    "timestamp": 1788159660000,
+    "dateStr": "2026-08-31 10:01 TSİ / 07:01 UTC",
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-012",
+    "symbol": "LTCUSD",
+    "timestamp": 1788159660000,
+    "dateStr": "2026-08-31 10:01 TSİ / 07:01 UTC",
+    "direction": "short",
+    "actualOutcome": "STOP",
+    "realizedR": 0.16,
+    "v1": {
+      "grade": "A",
+      "score": 7,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-013",
+    "symbol": "LTCUSD",
+    "timestamp": 1788160500000,
+    "dateStr": "2026-08-31 10:15 TSİ / 07:15 UTC",
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "score": 8,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-014",
+    "symbol": "EURJPY",
+    "timestamp": 1788161400000,
+    "dateStr": "2026-08-31 10:30 TSİ / 07:30 UTC",
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "score": 7,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-015",
+    "symbol": "BTCUSD",
+    "timestamp": 1788164100000,
+    "dateStr": "2026-08-31 11:15 TSİ / 08:15 UTC",
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 2.3,
+    "v1": {
+      "grade": "A",
+      "score": 7,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-016",
+    "symbol": "LTCUSD",
+    "timestamp": 1788164100000,
+    "dateStr": "2026-08-31 11:15 TSİ / 08:15 UTC",
+    "direction": "short",
+    "actualOutcome": "STOP",
+    "realizedR": -1,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "High",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "High"
+    }
+  },
+  {
+    "tradeId": "SIG-017",
+    "symbol": "BTCUSD",
+    "timestamp": 1788171300000,
+    "dateStr": "2026-08-31 13:15 TSİ / 10:15 UTC",
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 2,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-018",
+    "symbol": "GBPCHF",
+    "timestamp": 1788174900000,
+    "dateStr": "2026-08-31 14:15 TSİ / 11:15 UTC",
+    "direction": "short",
+    "actualOutcome": "STOP",
+    "realizedR": -1,
+    "v1": {
+      "grade": "A+",
+      "score": 8,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-019",
+    "symbol": "XAUUSD",
+    "timestamp": 1788178500000,
+    "dateStr": "2026-08-31 15:15 TSİ / 12:15 UTC",
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 2,
+    "v1": {
+      "grade": "A",
+      "score": 7,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-020",
+    "symbol": "XAUUSD",
+    "timestamp": 1788181200000,
+    "dateStr": "2026-08-31 16:00 TSİ / 13:00 UTC",
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "score": 8,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "SELL setup is located in 4H Discount.",
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "High",
+      "structureQuality": "Elite",
+      "displacementQuality": "High",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-021",
+    "symbol": "ETHUSD",
+    "timestamp": 1788192900000,
+    "dateStr": "2026-08-31 19:15 TSİ / 16:15 UTC",
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "score": 7,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-022",
+    "symbol": "BTCUSD",
+    "timestamp": 1788198300000,
+    "dateStr": "2026-08-31 20:45 TSİ / 17:45 UTC",
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 2.3,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-023",
+    "symbol": "USDCHF",
+    "timestamp": 1788225300000,
+    "dateStr": "2026-09-01 04:15 TSİ / 01:15 UTC",
+    "direction": "long",
+    "actualOutcome": "TP",
+    "realizedR": 2,
+    "v1": {
+      "grade": "A+",
+      "score": 8,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "High",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Elite"
+    }
+  },
+  {
+    "tradeId": "SIG-024",
+    "symbol": "CHFJPY",
+    "timestamp": 1788228900000,
+    "dateStr": "2026-09-01 05:15 TSİ / 02:15 UTC",
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 2,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-025",
+    "symbol": "XAUUSD",
+    "timestamp": 1788230700000,
+    "dateStr": "2026-09-01 05:45 TSİ / 02:45 UTC",
+    "direction": "short",
+    "actualOutcome": "STOP",
+    "realizedR": -1,
+    "v1": {
+      "grade": "A+",
+      "score": 8,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-026",
+    "symbol": "NZDUSD",
+    "timestamp": 1788232500000,
+    "dateStr": "2026-09-01 06:15 TSİ / 03:15 UTC",
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A+",
+      "score": 8,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B+",
+      "decision": "ACCEPT",
+      "qualityBand": "Medium",
+      "overallQuality": "High",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "High",
+      "structureQuality": "Elite",
+      "displacementQuality": "High",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-027",
+    "symbol": "NZDUSD",
+    "timestamp": 1788235980000,
+    "dateStr": "2026-09-01 07:13 TSİ / 04:13 UTC",
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "SELL setup is located in 4H Discount.",
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-028",
+    "symbol": "USDJPY",
+    "timestamp": 1788246060000,
+    "dateStr": "2026-09-01 10:01 TSİ / 07:01 UTC",
+    "direction": "long",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "BUY setup is located in 4H Premium."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-029",
+    "symbol": "ETHUSD",
+    "timestamp": 1788266700000,
+    "dateStr": "2026-09-01 15:45 TSİ / 12:45 UTC",
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-030",
+    "symbol": "SOLUSD",
+    "timestamp": 1788266700000,
+    "dateStr": "2026-09-01 15:45 TSİ / 12:45 UTC",
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 4,
+    "v1": {
+      "grade": "A",
+      "score": 7,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "SELL setup is located in 4H Discount."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-031",
+    "symbol": "ETHUSD",
+    "timestamp": 1788285600000,
+    "dateStr": "2026-09-01 21:00 TSİ / 18:00 UTC",
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "SELL setup is located in 4H Discount."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-032",
+    "symbol": "GBPJPY",
+    "timestamp": 1788308100000,
+    "dateStr": "2026-09-02 03:15 TSİ / 00:15 UTC",
+    "direction": "long",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-033",
+    "symbol": "NZDCHF",
+    "timestamp": 1788320700000,
+    "dateStr": "2026-09-02 06:45 TSİ / 03:45 UTC",
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B+",
+      "decision": "ACCEPT",
+      "qualityBand": "Medium",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "High",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-034",
+    "symbol": "EURUSD",
+    "timestamp": 1788380100000,
+    "dateStr": "2026-09-02 23:15 TSİ / 20:15 UTC",
+    "direction": "long",
+    "actualOutcome": "STOP",
+    "realizedR": 0.75,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-035",
+    "symbol": "NZDUSD",
+    "timestamp": 1788395400000,
+    "dateStr": "2026-09-03 03:30 TSİ / 00:30 UTC",
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 2,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-036",
+    "symbol": "EURCHF",
+    "timestamp": 1788462240000,
+    "dateStr": "2026-09-03 22:04 TSİ / 19:04 UTC",
+    "direction": "long",
+    "actualOutcome": "STOP",
+    "realizedR": -1,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-037",
+    "symbol": "BTCUSD",
+    "timestamp": 1788402600000,
+    "dateStr": "2026-09-03 05:30 TSİ / 02:30 UTC",
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A+",
+      "score": 9,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "SELL setup is located in 4H Discount."
+      ],
+      "penalties": [
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-038",
+    "symbol": "AUDUSD",
+    "timestamp": 1788405300000,
+    "dateStr": "2026-09-03 06:15 TSİ / 03:15 UTC",
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-039",
+    "symbol": "NAS100",
+    "timestamp": 1788444900000,
+    "dateStr": "2026-09-03 17:15 TSİ / 14:15 UTC",
+    "direction": "long",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-040",
+    "symbol": "NAS100",
+    "timestamp": 1788448500000,
+    "dateStr": "2026-09-03 18:15 TSİ / 15:15 UTC",
+    "direction": "long",
+    "actualOutcome": "STOP",
+    "realizedR": -1,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "BUY setup is located in 4H Premium."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-041",
+    "symbol": "CADCHF",
+    "timestamp": 1788488100000,
+    "dateStr": "2026-09-04 05:15 TSİ / 02:15 UTC",
+    "direction": "long",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "BUY setup is located in 4H Premium.",
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-042",
+    "symbol": "GBPUSD",
+    "timestamp": 1788526860000,
+    "dateStr": "2026-09-04 16:01 TSİ / 13:01 UTC",
+    "direction": "short",
+    "actualOutcome": "STOP",
+    "realizedR": -0.5,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-043",
+    "symbol": "CHFJPY",
+    "timestamp": 1788538560000,
+    "dateStr": "2026-09-04 19:16 TSİ / 16:16 UTC",
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "SELL setup is located in 4H Discount.",
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-044",
+    "symbol": "CHFJPY",
+    "timestamp": 1788541260000,
+    "dateStr": "2026-09-04 20:01 TSİ / 17:01 UTC",
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "SELL setup is located in 4H Discount.",
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "High",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-045",
+    "symbol": "CHFJPY",
+    "timestamp": 1788542100000,
+    "dateStr": "2026-09-04 20:15 TSİ / 17:15 UTC",
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "score": 7,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "High",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-046",
+    "symbol": "USDJPY",
+    "timestamp": 1788554700000,
+    "dateStr": "2026-09-04 23:45 TSİ / 20:45 UTC",
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "score": 7,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B+",
+      "decision": "ACCEPT",
+      "qualityBand": "Medium",
+      "overallQuality": "High",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "High",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-047",
+    "symbol": "LTCUSD",
+    "timestamp": 1788998400000,
+    "dateStr": "2026-09-10 TSİ",
+    "direction": "long",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "BUY setup is located in 4H Premium."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-048",
+    "symbol": "USDJPY",
+    "timestamp": 1788998400000,
+    "dateStr": "2026-09-10 TSİ",
+    "direction": "short",
+    "actualOutcome": "ACTIVE",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "score": 7,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "High"
+    }
+  },
+  {
+    "tradeId": "SIG-049",
+    "symbol": "GBPCHF",
+    "timestamp": 1789029900000,
+    "dateStr": "2026-09-10 11:45 TSİ",
+    "direction": "short",
+    "actualOutcome": "STOP",
+    "realizedR": -1,
+    "v1": {
+      "grade": "A",
+      "score": 8,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "High",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Elite"
+    }
+  },
+  {
+    "tradeId": "SIG-050",
+    "symbol": "XAUUSD",
+    "timestamp": 1789040700000,
+    "dateStr": "2026-09-10 14:45 TSİ",
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "score": 7,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B+",
+      "decision": "ACCEPT",
+      "qualityBand": "Medium",
+      "overallQuality": "High",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "High",
+      "structureQuality": "High",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "High"
+    }
+  },
+  {
+    "tradeId": "SIG-051",
+    "symbol": "ETHUSD",
+    "timestamp": 1789060500000,
+    "dateStr": "2026-09-10 20:15 TSİ",
+    "direction": "short",
+    "actualOutcome": "STOP",
+    "realizedR": -1,
+    "v1": {
+      "grade": "A",
+      "score": 7,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "High"
+    }
+  },
+  {
+    "tradeId": "SIG-052",
+    "symbol": "NZDUSD",
+    "timestamp": 1789084800000,
+    "dateStr": "2026-09-11 TSİ",
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 1.4,
+    "v1": {
+      "grade": "A",
+      "score": 6,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium"
+    }
+  },
+  {
+    "tradeId": "SIG-053",
+    "symbol": "EURJPY",
+    "timestamp": 1789416360000,
+    "dateStr": "2026-09-14 23:06 TSİ",
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "score": 9,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "High",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Elite"
+    }
+  },
+  {
+    "tradeId": "SIG-054",
+    "symbol": "USDCHF",
+    "timestamp": 1789432200000,
+    "dateStr": "2026-09-15 03:30 TSİ",
+    "direction": "short",
+    "actualOutcome": "ACTIVE",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "score": 8,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "qualityBand": "Low",
+      "overallQuality": "Low",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "High"
+    }
+  },
+  {
+    "tradeId": "SIG-055",
+    "symbol": "BTCUSD",
+    "timestamp": 1789445700000,
+    "dateStr": "2026-09-15 07:15 TSİ",
+    "direction": "long",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "score": 7,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "Medium",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "High"
+    }
+  },
+  {
+    "tradeId": "SIG-056",
+    "symbol": "SOLUSD",
+    "timestamp": 1789459080000,
+    "dateStr": "2026-09-15 10:58 TSİ",
+    "direction": "long",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "score": 8,
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A",
+      "decision": "ACCEPT",
+      "qualityBand": "High",
+      "overallQuality": "High",
+      "hardReject": false,
+      "rejectReasons": [],
+      "gradeCaps": [],
+      "penalties": [
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Elite"
+    }
+  }
+]

@@ -1,0 +1,2102 @@
+[
+  {
+    "tradeId": "SIG-001",
+    "symbol": "XAUUSD",
+    "timestamp": 1787784300000,
+    "direction": "long",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A+",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter (AVERTED_LOSS)."
+  },
+  {
+    "tradeId": "SIG-002",
+    "symbol": "AUDCAD",
+    "timestamp": 1787709240000,
+    "direction": "long",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B+",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B+; REJECTED by A+ ONLY filter (EXPIRED)."
+  },
+  {
+    "tradeId": "SIG-003",
+    "symbol": "NZDCHF",
+    "timestamp": 1787709240000,
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B+",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B+; REJECTED by A+ ONLY filter (EXPIRED)."
+  },
+  {
+    "tradeId": "SIG-004",
+    "symbol": "BTCUSD",
+    "timestamp": 1787734860000,
+    "direction": "long",
+    "actualOutcome": "TP",
+    "realizedR": 2,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "FALSE_REJECT_MISSED_TP"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter. Missed +2R winning trade."
+  },
+  {
+    "tradeId": "SIG-005",
+    "symbol": "BTCUSD",
+    "timestamp": 1787734860000,
+    "direction": "long",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B+",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B+; REJECTED by A+ ONLY filter (EXPIRED)."
+  },
+  {
+    "tradeId": "SIG-006",
+    "symbol": "BTCUSD",
+    "timestamp": 1787734860000,
+    "direction": "long",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [
+        "BUY setup is located in 4H Premium.",
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter (EXPIRED)."
+  },
+  {
+    "tradeId": "SIG-007",
+    "symbol": "BTCUSD",
+    "timestamp": 1787734860000,
+    "direction": "long",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [
+        "BUY setup is located in 4H Premium.",
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter (EXPIRED)."
+  },
+  {
+    "tradeId": "SIG-008",
+    "symbol": "ETHUSD",
+    "timestamp": 1787817780000,
+    "direction": "long",
+    "actualOutcome": "STOP",
+    "realizedR": -1,
+    "v1": {
+      "grade": "A+",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "CORRECT_REJECT_PREVENTED_STOP"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter. Successfully prevented -1R stop loss."
+  },
+  {
+    "tradeId": "SIG-009",
+    "symbol": "ETHUSD",
+    "timestamp": 1787560200000,
+    "direction": "long",
+    "actualOutcome": "TP",
+    "realizedR": 2,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "FALSE_REJECT_MISSED_TP"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter. Missed +2R winning trade."
+  },
+  {
+    "tradeId": "SIG-010",
+    "symbol": "EURUSD",
+    "timestamp": 1788159600000,
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 2,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "FALSE_REJECT_MISSED_TP"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter. Missed +2R winning trade."
+  },
+  {
+    "tradeId": "SIG-011",
+    "symbol": "EURJPY",
+    "timestamp": 1788159660000,
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter (AVERTED_LOSS)."
+  },
+  {
+    "tradeId": "SIG-012",
+    "symbol": "LTCUSD",
+    "timestamp": 1788159660000,
+    "direction": "short",
+    "actualOutcome": "STOP",
+    "realizedR": 0.16,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "CORRECT_REJECT_PREVENTED_STOP"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter. Successfully prevented 0.16R stop loss."
+  },
+  {
+    "tradeId": "SIG-013",
+    "symbol": "LTCUSD",
+    "timestamp": 1788160500000,
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter (AVERTED_LOSS)."
+  },
+  {
+    "tradeId": "SIG-014",
+    "symbol": "EURJPY",
+    "timestamp": 1788161400000,
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter (AVERTED_LOSS)."
+  },
+  {
+    "tradeId": "SIG-015",
+    "symbol": "BTCUSD",
+    "timestamp": 1788164100000,
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 2.3,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "FALSE_REJECT_MISSED_TP"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter. Missed +2.3R winning trade."
+  },
+  {
+    "tradeId": "SIG-016",
+    "symbol": "LTCUSD",
+    "timestamp": 1788164100000,
+    "direction": "short",
+    "actualOutcome": "STOP",
+    "realizedR": -1,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "High",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "CORRECT_REJECT_PREVENTED_STOP"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter. Successfully prevented -1R stop loss."
+  },
+  {
+    "tradeId": "SIG-017",
+    "symbol": "BTCUSD",
+    "timestamp": 1788171300000,
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 2,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "FALSE_REJECT_MISSED_TP"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter. Missed +2R winning trade."
+  },
+  {
+    "tradeId": "SIG-018",
+    "symbol": "GBPCHF",
+    "timestamp": 1788174900000,
+    "direction": "short",
+    "actualOutcome": "STOP",
+    "realizedR": -1,
+    "v1": {
+      "grade": "A+",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "CORRECT_REJECT_PREVENTED_STOP"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter. Successfully prevented -1R stop loss."
+  },
+  {
+    "tradeId": "SIG-019",
+    "symbol": "XAUUSD",
+    "timestamp": 1788178500000,
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 2,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "FALSE_REJECT_MISSED_TP"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter. Missed +2R winning trade."
+  },
+  {
+    "tradeId": "SIG-020",
+    "symbol": "XAUUSD",
+    "timestamp": 1788181200000,
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [
+        "SELL setup is located in 4H Discount.",
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter (EXPIRED)."
+  },
+  {
+    "tradeId": "SIG-021",
+    "symbol": "ETHUSD",
+    "timestamp": 1788192900000,
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter (AVERTED_LOSS)."
+  },
+  {
+    "tradeId": "SIG-022",
+    "symbol": "BTCUSD",
+    "timestamp": 1788198300000,
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 2.3,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "FALSE_REJECT_MISSED_TP"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter. Missed +2.3R winning trade."
+  },
+  {
+    "tradeId": "SIG-023",
+    "symbol": "USDCHF",
+    "timestamp": 1788225300000,
+    "direction": "long",
+    "actualOutcome": "TP",
+    "realizedR": 2,
+    "v1": {
+      "grade": "A+",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Elite",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "FALSE_REJECT_MISSED_TP"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter. Missed +2R winning trade."
+  },
+  {
+    "tradeId": "SIG-024",
+    "symbol": "CHFJPY",
+    "timestamp": 1788228900000,
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 2,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "FALSE_REJECT_MISSED_TP"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter. Missed +2R winning trade."
+  },
+  {
+    "tradeId": "SIG-025",
+    "symbol": "XAUUSD",
+    "timestamp": 1788230700000,
+    "direction": "short",
+    "actualOutcome": "STOP",
+    "realizedR": -1,
+    "v1": {
+      "grade": "A+",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "CORRECT_REJECT_PREVENTED_STOP"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter. Successfully prevented -1R stop loss."
+  },
+  {
+    "tradeId": "SIG-026",
+    "symbol": "NZDUSD",
+    "timestamp": 1788232500000,
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A+",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B+",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B+; REJECTED by A+ ONLY filter (EXPIRED)."
+  },
+  {
+    "tradeId": "SIG-027",
+    "symbol": "NZDUSD",
+    "timestamp": 1788235980000,
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [
+        "SELL setup is located in 4H Discount.",
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter (EXPIRED)."
+  },
+  {
+    "tradeId": "SIG-028",
+    "symbol": "USDJPY",
+    "timestamp": 1788246060000,
+    "direction": "long",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [
+        "BUY setup is located in 4H Premium."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter (AVERTED_LOSS)."
+  },
+  {
+    "tradeId": "SIG-029",
+    "symbol": "ETHUSD",
+    "timestamp": 1788266700000,
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter (AVERTED_LOSS)."
+  },
+  {
+    "tradeId": "SIG-030",
+    "symbol": "SOLUSD",
+    "timestamp": 1788266700000,
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 4,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [
+        "SELL setup is located in 4H Discount."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "FALSE_REJECT_MISSED_TP"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter. Missed +4R winning trade."
+  },
+  {
+    "tradeId": "SIG-031",
+    "symbol": "ETHUSD",
+    "timestamp": 1788285600000,
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [
+        "SELL setup is located in 4H Discount."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter (AVERTED_LOSS)."
+  },
+  {
+    "tradeId": "SIG-032",
+    "symbol": "GBPJPY",
+    "timestamp": 1788308100000,
+    "direction": "long",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter (AVERTED_LOSS)."
+  },
+  {
+    "tradeId": "SIG-033",
+    "symbol": "NZDCHF",
+    "timestamp": 1788320700000,
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B+",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B+; REJECTED by A+ ONLY filter (EXPIRED)."
+  },
+  {
+    "tradeId": "SIG-034",
+    "symbol": "EURUSD",
+    "timestamp": 1788380100000,
+    "direction": "long",
+    "actualOutcome": "STOP",
+    "realizedR": 0.75,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "CORRECT_REJECT_PREVENTED_STOP"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter. Successfully prevented 0.75R stop loss."
+  },
+  {
+    "tradeId": "SIG-035",
+    "symbol": "NZDUSD",
+    "timestamp": 1788395400000,
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 2,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "FALSE_REJECT_MISSED_TP"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter. Missed +2R winning trade."
+  },
+  {
+    "tradeId": "SIG-036",
+    "symbol": "EURCHF",
+    "timestamp": 1788462240000,
+    "direction": "long",
+    "actualOutcome": "STOP",
+    "realizedR": -1,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "CORRECT_REJECT_PREVENTED_STOP"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter. Successfully prevented -1R stop loss."
+  },
+  {
+    "tradeId": "SIG-037",
+    "symbol": "BTCUSD",
+    "timestamp": 1788402600000,
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A+",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [
+        "SELL setup is located in 4H Discount."
+      ],
+      "penalties": [
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter (AVERTED_LOSS)."
+  },
+  {
+    "tradeId": "SIG-038",
+    "symbol": "AUDUSD",
+    "timestamp": 1788405300000,
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter (AVERTED_LOSS)."
+  },
+  {
+    "tradeId": "SIG-039",
+    "symbol": "NAS100",
+    "timestamp": 1788444900000,
+    "direction": "long",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter (AVERTED_LOSS)."
+  },
+  {
+    "tradeId": "SIG-040",
+    "symbol": "NAS100",
+    "timestamp": 1788448500000,
+    "direction": "long",
+    "actualOutcome": "STOP",
+    "realizedR": -1,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [
+        "BUY setup is located in 4H Premium."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "CORRECT_REJECT_PREVENTED_STOP"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter. Successfully prevented -1R stop loss."
+  },
+  {
+    "tradeId": "SIG-041",
+    "symbol": "CADCHF",
+    "timestamp": 1788488100000,
+    "direction": "long",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [
+        "BUY setup is located in 4H Premium.",
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter (EXPIRED)."
+  },
+  {
+    "tradeId": "SIG-042",
+    "symbol": "GBPUSD",
+    "timestamp": 1788526860000,
+    "direction": "short",
+    "actualOutcome": "STOP",
+    "realizedR": -0.5,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "CORRECT_REJECT_PREVENTED_STOP"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter. Successfully prevented -0.5R stop loss."
+  },
+  {
+    "tradeId": "SIG-043",
+    "symbol": "CHFJPY",
+    "timestamp": 1788538560000,
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [
+        "SELL setup is located in 4H Discount.",
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter (EXPIRED)."
+  },
+  {
+    "tradeId": "SIG-044",
+    "symbol": "CHFJPY",
+    "timestamp": 1788541260000,
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [
+        "SELL setup is located in 4H Discount.",
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter (EXPIRED)."
+  },
+  {
+    "tradeId": "SIG-045",
+    "symbol": "CHFJPY",
+    "timestamp": 1788542100000,
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter (EXPIRED)."
+  },
+  {
+    "tradeId": "SIG-046",
+    "symbol": "USDJPY",
+    "timestamp": 1788554700000,
+    "direction": "short",
+    "actualOutcome": "EXPIRED",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B+",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "Sweep/liquidity evidence is weak or missing."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B+; REJECTED by A+ ONLY filter (EXPIRED)."
+  },
+  {
+    "tradeId": "SIG-047",
+    "symbol": "LTCUSD",
+    "timestamp": 1788998400000,
+    "direction": "long",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [
+        "BUY setup is located in 4H Premium."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter (AVERTED_LOSS)."
+  },
+  {
+    "tradeId": "SIG-048",
+    "symbol": "USDJPY",
+    "timestamp": 1788998400000,
+    "direction": "short",
+    "actualOutcome": "ACTIVE",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "High",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter (ACTIVE)."
+  },
+  {
+    "tradeId": "SIG-049",
+    "symbol": "GBPCHF",
+    "timestamp": 1789029900000,
+    "direction": "short",
+    "actualOutcome": "STOP",
+    "realizedR": -1,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Elite",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "CORRECT_REJECT_PREVENTED_STOP"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter. Successfully prevented -1R stop loss."
+  },
+  {
+    "tradeId": "SIG-050",
+    "symbol": "XAUUSD",
+    "timestamp": 1789040700000,
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B+",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [
+        "POI quality is neutral or weak."
+      ],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "1H Premium/Discount context is not ideal."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "High",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "High",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B+; REJECTED by A+ ONLY filter (AVERTED_LOSS)."
+  },
+  {
+    "tradeId": "SIG-051",
+    "symbol": "ETHUSD",
+    "timestamp": 1789060500000,
+    "direction": "short",
+    "actualOutcome": "STOP",
+    "realizedR": -1,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "High",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "CORRECT_REJECT_PREVENTED_STOP"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter. Successfully prevented -1R stop loss."
+  },
+  {
+    "tradeId": "SIG-052",
+    "symbol": "NZDUSD",
+    "timestamp": 1789084800000,
+    "direction": "short",
+    "actualOutcome": "TP",
+    "realizedR": 1.4,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "Medium",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "FALSE_REJECT_MISSED_TP"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter. Missed +1.4R winning trade."
+  },
+  {
+    "tradeId": "SIG-053",
+    "symbol": "EURJPY",
+    "timestamp": 1789416360000,
+    "direction": "short",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "1H Premium/Discount context is not ideal.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Acceptable",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Elite",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter (AVERTED_LOSS)."
+  },
+  {
+    "tradeId": "SIG-054",
+    "symbol": "USDCHF",
+    "timestamp": 1789432200000,
+    "direction": "short",
+    "actualOutcome": "ACTIVE",
+    "realizedR": null,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "B",
+      "decision": "ACCEPT",
+      "quality": "Low",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Weak",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "High",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is B; REJECTED by A+ ONLY filter (ACTIVE)."
+  },
+  {
+    "tradeId": "SIG-055",
+    "symbol": "BTCUSD",
+    "timestamp": 1789445700000,
+    "direction": "long",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "Displacement is present but not strong.",
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "Medium",
+      "narrativeQuality": "High",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter (AVERTED_LOSS)."
+  },
+  {
+    "tradeId": "SIG-056",
+    "symbol": "SOLUSD",
+    "timestamp": 1789459080000,
+    "direction": "long",
+    "actualOutcome": "AVERTED_LOSS",
+    "realizedR": 0,
+    "v1": {
+      "grade": "A",
+      "decision": "ACCEPT"
+    },
+    "v2": {
+      "grade": "A-",
+      "decision": "ACCEPT",
+      "quality": "Medium",
+      "hardReject": false,
+      "gradeCaps": [],
+      "penalties": [
+        "CHoCH setup requires stronger narrative confirmation than continuation BOS."
+      ],
+      "htfAlignment": "Aligned",
+      "premiumDiscount": "Ideal",
+      "poiQuality": "Medium",
+      "structureQuality": "Medium",
+      "displacementQuality": "High",
+      "narrativeQuality": "Elite",
+      "aPlusOnlyDecision": "REJECT",
+      "isAPlusOnlyAccepted": false
+    },
+    "filterOutcome": {
+      "accepted": false,
+      "verdict": "NON_TERMINAL_REJECT"
+    },
+    "auditComment": "V2 Grade is A-; REJECTED by A+ ONLY filter (AVERTED_LOSS)."
+  }
+]

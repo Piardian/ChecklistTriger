@@ -36,22 +36,23 @@ export async function launchChartBrowser(): Promise<puppeteer.Browser> {
 export async function closeBrowserSafely(browser: puppeteer.Browser): Promise<void> {
   const child = browser.process();
   const pid = child?.pid;
+  let closedGracefully = false;
   try {
-    const closePromise = browser.close().catch(() => {});
+    const closePromise = browser.close().then(() => { closedGracefully = true; }).catch(() => {});
     let timer: NodeJS.Timeout | null = null;
     const timeoutPromise = new Promise<void>((_, reject) => {
-      timer = setTimeout(() => reject(new Error('Browser close timeout')), 4000);
+      timer = setTimeout(() => reject(new Error('Browser close timeout')), 3000);
     });
     await Promise.race([closePromise, timeoutPromise]);
     if (timer) clearTimeout(timer);
   } catch (err) {
     console.warn('[tvChartCapture] browser.close() timed out or failed, forcing process tree kill:', err);
   } finally {
-    if (pid) {
+    if (!closedGracefully && pid) {
       try {
         if (process.platform === 'win32') {
           execSync(`taskkill /F /T /PID ${pid}`, { stdio: 'ignore' });
-        } else {
+        } else if (child) {
           child.kill('SIGKILL');
         }
       } catch {
@@ -59,6 +60,21 @@ export async function closeBrowserSafely(browser: puppeteer.Browser): Promise<vo
       }
     }
   }
+}
+
+let cachedTemplate: string | null = null;
+let cachedLightweightCharts: string | null = null;
+
+function getCachedAssets(): { template: string; lightweightCharts: string } {
+  if (!cachedTemplate) {
+    const templatePath = resolveAssetPath(path.join('server', 'tvChartTemplate.html'));
+    cachedTemplate = fs.readFileSync(templatePath, 'utf8');
+  }
+  if (!cachedLightweightCharts) {
+    const lightweightChartsPath = resolveAssetPath(path.join('node_modules', 'lightweight-charts', 'dist', 'lightweight-charts.standalone.production.js'));
+    cachedLightweightCharts = fs.readFileSync(lightweightChartsPath, 'utf8');
+  }
+  return { template: cachedTemplate, lightweightCharts: cachedLightweightCharts };
 }
 
 export type MultiTimeframeCandles = Partial<Record<Timeframe, StoredCandle[]>>;
@@ -154,10 +170,7 @@ export async function captureLightweightChartWithMetadata(
   deviceScaleFactor = 1,
   existingBrowser?: puppeteer.Browser
 ): Promise<CapturedChart> {
-  const templatePath = resolveAssetPath(path.join('server', 'tvChartTemplate.html'));
-  const lightweightChartsPath = resolveAssetPath(path.join('node_modules', 'lightweight-charts', 'dist', 'lightweight-charts.standalone.production.js'));
-  const template = fs.readFileSync(templatePath, 'utf8');
-  const lightweightCharts = fs.readFileSync(lightweightChartsPath, 'utf8');
+  const { template, lightweightCharts } = getCachedAssets();
   const initialPlan = createSmartScreenshotPlan(candles, candidate, timeframe, visibleBars);
   const overlayPreview = buildOverlayInput(candles, candidate, width, height, timeframe, { visibleRange: initialPlan.visibleRange });
   const presentationAssessment = assessPresentationV1(overlayPreview ? {

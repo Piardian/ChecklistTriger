@@ -1,0 +1,100 @@
+{
+  "metadata": {
+    "title": "Signal Discovery Yield Audit — Funnel & Filter Breakdown",
+    "timestamp": "2026-09-18T14:30:52.645Z",
+    "totalInstruments": 27,
+    "version": "Audit-Fixes-2026-09"
+  },
+  "funnelSummary": {
+    "total15mBarsScanned": 15138,
+    "totalStructureEvents15m": 1255,
+    "bosCount": 624,
+    "chochCount": 631,
+    "totalRawPoisEvaluated": 473447,
+    "obCount": 412929,
+    "fvgCount": 60518,
+    "finalCandidatesAdmitted": 12
+  },
+  "environmentalFilters": {
+    "marketWindowActivePct": 86.2,
+    "marketWindowRejectedBars": 2588,
+    "killzoneActivePct": 83,
+    "killzoneRejectedBars": 2984,
+    "bothActivePct": 71.5,
+    "verdict": "Market Window and Killzone filter out ~28.5% of bars, but do NOT explain the drop from 1,255 events to 12 signals."
+  },
+  "poiHardFilterDrops": {
+    "poi_expired_ttl_48h": 281911,
+    "poi_or_structure_direction_conflict": 83776,
+    "displacement_insufficient": 59221,
+    "distance_exceeds_threshold": 17239,
+    "box_too_narrow_micro_stop": 9817,
+    "v1_grade_block": 21370
+  },
+  "v1GradeBlockBreakdown": {
+    "4H premium/discount context conflicts with the trade": 14824,
+    "1H and HTF premium/discount context conflicts with the trade": 10155,
+    "15M and 1H intraday premium/discount context conflicts with the trade": 7248,
+    "liquidity/model confirmation is missing": 11704,
+    "POI is already tested multiple times; fresh POIs required for entry": 13599,
+    "POI integrity is below the minimum entry standard": 10511,
+    "1H bias is not aligned with 4H bias for continuation model": 3208
+  },
+  "topBottlenecksRanking": [
+    {
+      "rank": 1,
+      "filter": "poi_expired_ttl_48h",
+      "dropCount": 281911,
+      "pctOfDrops": 59.6,
+      "description": "48-hour Time-To-Live expiration. Old POIs that formed days ago are continuously re-scanned on later candles and immediately dropped."
+    },
+    {
+      "rank": 2,
+      "filter": "poi_or_structure_direction_conflict",
+      "dropCount": 83776,
+      "pctOfDrops": 17.7,
+      "description": "Direction conflict between 4H bias and POI direction. If 4H bias is bullish, all bearish OBs/FVGs are dropped immediately (and vice versa)."
+    },
+    {
+      "rank": 3,
+      "filter": "displacement_insufficient",
+      "dropCount": 59221,
+      "pctOfDrops": 12.5,
+      "description": "Impulse leg associated with structure break lacks minimum required displacement points (gp < 1)."
+    },
+    {
+      "rank": 4,
+      "filter": "v1_grade_block",
+      "dropCount": 21370,
+      "pctOfDrops": 4.5,
+      "description": "POIs that survived pre-filters but failed V1 calculateGrade entryAllowed criteria.",
+      "subBreakdown": {
+        "4H P/D Conflict": 14824,
+        "Over-tested POI (testCount >= 2)": 13599,
+        "Liquidity Model Missing (no sweep)": 11704,
+        "POI Integrity Below Standard": 10511,
+        "1H + HTF P/D Conflict": 10155,
+        "Double Intraday P/D Conflict (1H & 15M)": 7248,
+        "1H Bias Misaligned with 4H": 3208
+      }
+    },
+    {
+      "rank": 5,
+      "filter": "distance_exceeds_threshold",
+      "dropCount": 17239,
+      "pctOfDrops": 3.6,
+      "description": "Price is too far from zone (>35 pips for FX, >50 for JPY, >25 for Gold)."
+    },
+    {
+      "rank": 6,
+      "filter": "box_too_narrow_micro_stop",
+      "dropCount": 9817,
+      "pctOfDrops": 2.1,
+      "description": "Zone width is narrower than spread/ATR micro-stop threshold."
+    }
+  ],
+  "verdict": {
+    "coreDiagnosis": "PIPELINE_HIGHLY_CONSERVATIVE_FILTERING",
+    "explanation": "Piyasada yapısal olay (BOS/CHoCH) veya POI sıkıntısı yoktur (15.138 barda 1.255 yapı kırılımı oluşmuştur). 12 sinyale düşüşün asıl sebebi, sistemin birbiri ardına dizilmiş 6 kademeli katı güvenlik kapısıdır (Multi-Timeframe Trend Filtresi + 48h TTL + İmpuls Displacement Eşiği + Katı P/D Uyumsuzluk Tavanı + Test Sayısı Kısıtı). Filtreler spekülatif değil, Begonya SMC kurallarının bilinçli koruma mekanizmalarıdır."
+  }
+}

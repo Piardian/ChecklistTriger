@@ -2,9 +2,10 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { CandleStore } from '../server/candleStore';
 import { NotifiedStore } from '../server/notifiedStore';
-import { runPipeline } from '../server/pipeline';
+import { isStaleWithReversed15mTrend, runPipeline, STALE_REVERSED_15M_TREND_MS } from '../server/pipeline';
 import { Candle, SwingPoint } from '../src/types';
 import * as scorerModule from '../src/displacementQualityScorer';
+import * as structureModule from '../src/structureDetector';
 
 describe('Pipeline Orchestrator', () => {
   const testDir = path.join(__dirname, 'temp_pipeline_test');
@@ -261,6 +262,92 @@ describe('Pipeline Orchestrator', () => {
     expect(res.length).toBeGreaterThan(0);
 
     mockDq.mockRestore();
+  });
+
+  test('isStaleWithReversed15mTrend enforces 9-hour boundary and allows normal pullbacks under 9h', () => {
+    const breakTs = Date.UTC(2026, 5, 1, 0, 0, 0);
+    // <= 9h with opposite 15m trend -> allowed (normal pullback window)
+    expect(isStaleWithReversed15mTrend('long', 'bearish', breakTs, breakTs + STALE_REVERSED_15M_TREND_MS)).toBe(false);
+    expect(isStaleWithReversed15mTrend('short', 'bullish', breakTs, breakTs + 4 * 3600_000)).toBe(false);
+
+    // > 9h with opposite 15m trend -> rejected as stale + reversed
+    expect(isStaleWithReversed15mTrend('long', 'bearish', breakTs, breakTs + STALE_REVERSED_15M_TREND_MS + 1)).toBe(true);
+    expect(isStaleWithReversed15mTrend('short', 'bullish', breakTs, breakTs + 10.5 * 3600_000)).toBe(true);
+
+    // > 9h with aligned 15m trend -> still allowed
+    expect(isStaleWithReversed15mTrend('long', 'bullish', breakTs, breakTs + 24 * 3600_000)).toBe(false);
+    expect(isStaleWithReversed15mTrend('short', 'bearish', breakTs, breakTs + 24 * 3600_000)).toBe(false);
+  });
+
+  test('rejects zombie POIs that were historically invalidated by an earlier close even after recovering', () => {
+    const candles: Candle[] = Array.from({ length: 25 }, (_, i) => ({
+      timestamp: i * 1000,
+      open: 100,
+      high: 100,
+      low: 100,
+      close: 100,
+    }));
+    appendPipelineCandles(candleStore, 'EURUSD', candles);
+
+    // Simulate an earlier bearish close invalidating the long OB (low=82) followed by a rebound back inside
+    candleStore.appendCandle('EURUSD', '15m', { timestamp: 25_000, open: 89, high: 90, low: 78, close: 80 });
+    candleStore.appendCandle('EURUSD', '15m', { timestamp: 26_000, open: 80, high: 92, low: 80, close: 90 });
+
+    const analysisTimestamp = Date.UTC(2026, 5, 1, 0, 0, 0);
+    const res = runPipeline('EURUSD', candleStore, notifiedStore, analysisTimestamp);
+    expect(res).toEqual([]);
+  });
+
+  test('rejects > 9h POIs when 15M trend has reversed, while allowing identical setup at <= 9h', () => {
+    const T0 = Date.UTC(2026, 5, 1, 0, 0, 0);
+    const realDetectStructure = structureModule.detectStructure;
+
+    const runWithLastBarOffset = (offsetAfterBreakMs: number, symbol: 'EURUSD' | 'GBPUSD') => {
+      const store = new CandleStore(path.join(testDir, `${symbol}_${offsetAfterBreakMs}`));
+      const nStore = new NotifiedStore(path.join(testDir, `notified_${symbol}_${offsetAfterBreakMs}`));
+      const baseCandles: Candle[] = Array.from({ length: 25 }, (_, i) => ({
+        timestamp: T0 + i * 15 * 60_000,
+        open: 100,
+        high: 100,
+        low: 100,
+        close: 100,
+      }));
+      appendPipelineCandles(store, symbol, baseCandles);
+
+      const breakTs = T0 + 20 * 15 * 60_000;
+      const target15mTs = breakTs + offsetAfterBreakMs;
+      store.appendCandle(symbol, '15m', {
+        timestamp: target15mTs,
+        open: 89,
+        high: 91,
+        low: 89,
+        close: 90,
+      });
+
+      const spy = jest.spyOn(structureModule, 'detectStructure').mockImplementation((candlesArg, swingsArg) => {
+        const res = realDetectStructure(candlesArg, swingsArg);
+        if (candlesArg[candlesArg.length - 1]?.timestamp === target15mTs) {
+          return {
+            ...res,
+            currentTrend: 'bearish',
+          };
+        }
+        return res;
+      });
+
+      try {
+        const analysisTimestamp = target15mTs + 10 * 3600_000;
+        return runPipeline(symbol, store, nStore, analysisTimestamp);
+      } finally {
+        spy.mockRestore();
+      }
+    };
+
+    const allowedWithin9h = runWithLastBarOffset(8 * 3600_000, 'EURUSD');
+    expect(allowedWithin9h.length).toBeGreaterThan(0);
+
+    const rejectedAfter9h = runWithLastBarOffset(10 * 3600_000, 'GBPUSD');
+    expect(rejectedAfter9h).toEqual([]);
   });
 });
 
