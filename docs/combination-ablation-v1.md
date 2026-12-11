@@ -35,9 +35,10 @@ The analyzer tests singles, pairs, and triples from this frozen set:
 4. POI freshness (`poiTestCount == 0`).
 5. 4H external sweep aligned with direction.
 6. Killzone membership.
-7. Balanced market regime.
-8. Expansion/liquidation regime aligned with direction.
-9. Grade A-family.
+7. Hard market-window membership.
+8. Balanced market regime.
+9. Expansion/liquidation regime aligned with direction.
+10. Grade A-family.
 
 OB and FVG are evaluated as separate cohorts. The experiment does not yet test iFVG/1M confirmation because this replay dataset has no 1M candles. It does not test DXY, yields, VIX, or macro event-vintage filters.
 
