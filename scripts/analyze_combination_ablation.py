@@ -147,7 +147,8 @@ def bootstrap_stats(rows: list[dict[str, Any]], rng: random.Random) -> dict[str,
         samples.append(mean)
         null_flat = [x - observed for block in selected for x in block]
         null_mean = sum(null_flat) / len(null_flat)
-        if null_mean >= observed:
+        # Under the null, the centered bootstrap statistic is tested against zero.
+        if null_mean >= 0.0:
             null_exceed += 1
     samples.sort()
     if not samples:
