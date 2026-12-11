@@ -1,6 +1,7 @@
+import random
 import unittest
 
-from scripts.analyze_combination_ablation import bool_features, holm_adjust, metrics
+from scripts.analyze_combination_ablation import bool_features, bootstrap_stats, holm_adjust, metrics
 
 
 class CombinationAblationTests(unittest.TestCase):
@@ -42,6 +43,22 @@ class CombinationAblationTests(unittest.TestCase):
         self.assertEqual(result["net_r"], 1.0)
         self.assertEqual(result["expectancy_r"], 0.5)
         self.assertAlmostEqual(result["profit_factor"], 2.0)
+
+    def test_centered_bootstrap_p_value_uses_zero_null_threshold(self):
+        rows = []
+        start = 1_800_000_000_000
+        for day in range(20):
+            detected = start + day * 86_400_000
+            rows.append({
+                "_detected_ms": detected,
+                "outcomeStatus": "TAKE_PROFIT" if day % 2 else "STOP_LOSS",
+                "rrAchieved": 2.0 if day % 2 else 0.0,
+                "exitTimestamp": detected + 60_000,
+            })
+        result = bootstrap_stats(rows, random.Random(42))
+        self.assertIsNotNone(result["p_positive"])
+        self.assertGreater(result["p_positive"], 0.35)
+        self.assertLess(result["p_positive"], 0.65)
 
     def test_holm_adjustment_is_monotone(self):
         items = [
