@@ -19,7 +19,9 @@
     "data:validate": "ts-node server/validateHistoricalData.ts",
     "scorecard": "python scripts/get_scorecard.py",
     "scorecard:telegram": "python scripts/get_scorecard.py --telegram",
-    "scorecard:all": "python scripts/get_scorecard.py --all"
+    "scorecard:all": "python scripts/get_scorecard.py --all",
+    "research:combo:replay": "ts-node scripts/run_combination_replay.ts",
+    "research:combo:analyze": "python scripts/analyze_combination_ablation.py"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
