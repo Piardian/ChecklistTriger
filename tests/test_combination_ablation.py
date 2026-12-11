@@ -18,6 +18,7 @@ class CombinationAblationTests(unittest.TestCase):
                 "marketRegime": "BALANCED_SWING",
                 "marketRegimeDirection": "neutral",
                 "killzoneActive": True,
+                "marketWindowActive": True,
                 "grade": "A+",
             }
         }
@@ -26,6 +27,7 @@ class CombinationAblationTests(unittest.TestCase):
         self.assertTrue(flags["pd_4h_directional"])
         self.assertTrue(flags["sweep_4h_aligned"])
         self.assertTrue(flags["killzone"])
+        self.assertTrue(flags["market_window"])
         self.assertTrue(flags["grade_a"])
 
     def test_metrics_use_rr_achieved_not_win_rate_proxy(self):
