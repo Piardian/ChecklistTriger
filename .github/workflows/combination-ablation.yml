@@ -1,0 +1,36 @@
+name: Combination Ablation Research Checks
+
+on:
+  pull_request:
+    paths:
+      - "scripts/run_combination_replay.ts"
+      - "scripts/analyze_combination_ablation.py"
+      - "src/historicalMarketReplay.ts"
+      - "docs/combination-ablation-v1.md"
+      - "tests/test_combination_ablation.py"
+      - "package.json"
+      - ".github/workflows/combination-ablation.yml"
+  push:
+    branches:
+      - "research/combinatorial-ablation-v1"
+
+jobs:
+  research-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Install dependencies
+        run: npm ci
+      - name: TypeScript build
+        run: npm run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python syntax check
+        run: python -m py_compile scripts/analyze_combination_ablation.py
+      - name: Combination analyzer unit tests
+        run: python -m unittest tests.test_combination_ablation -v
