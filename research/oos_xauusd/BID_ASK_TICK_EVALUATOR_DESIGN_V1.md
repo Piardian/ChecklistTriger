@@ -28,6 +28,9 @@ It returns the existing `OutcomeTrackingResult` contract so downstream reporting
 ## 3. Frozen mechanics
 
 ### Signal and reaction parity
+- All supplied Dukascopy candle timestamps are UTC bar-open timestamps. A 15M signal becomes observable only at `bar.timestamp + 15 minutes`.
+- The XAUUSD replay opts into `requireClosedCandles`: the candidate pipeline may see only M15/H1/H4 bars whose open timestamp plus that timeframe's duration is at or before the M15 decision close. This prevents partially formed H1/H4 bars from leaking their final OHLC values into lower-timeframe decisions.
+- Tick evaluation starts strictly after the signal bar has closed; the first subsequent M15 candle is included in the evaluator's candle window.
 - Candidate and plan construction remain unchanged: use `buildResearchOutcomePlan` and the same midpoint entry/stop/target levels.
 - Entry-window counting and max-hold counting remain based on the same M15 market candles and weekend exclusion.
 - For each M15 bar, run the existing `isSliceThroughCandle(direction, midpointCandle, zoneLow, zoneHigh)` decision unchanged.
@@ -58,8 +61,9 @@ It returns the existing `OutcomeTrackingResult` contract so downstream reporting
 5. Long target triggers on BID; short target triggers on ASK.
 6. A stop gap fills at the first observed adverse executable quote.
 7. Target touch follows the explicitly selected limit-fill policy.
-8. Reaction-filter parity: accepted/rejected M15 candles match `isSliceThroughCandle` exactly for both directions.
-9. Reaction rejection prevents all fills within the rejected bar.
+8. Reaction-filter parity: accepted/rejected M15 candles match `isSliceThroughCandle` exactly for both directions, and cancellation occurs only when the legacy midpoint entry level is touched.
+9. Reaction rejection cancels the pending entry, matching the legacy evaluator's `break` semantics; it does not merely skip one bar.
+10. Closed-bar availability test: no partial H1/H4 candle is exposed before its close, while the just-closed M15 candle is available at the M15 decision time.
 10. Tick order, duplicate timestamps, quote validation and missing-data cases are deterministic.
 11. Entry window, expiry, weekend exclusion and max-hold semantics match the current OHLC evaluator.
 12. With zero spread and a synthetic quote path that maps exactly to candle extrema, compare outcomes against the OHLC evaluator; differences must be explained, not hidden.
