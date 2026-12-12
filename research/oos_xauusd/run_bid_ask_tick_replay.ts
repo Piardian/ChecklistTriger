@@ -241,10 +241,13 @@ async function main(): Promise<void> {
     const netR = returns.reduce((a, b) => a + b, 0);
     return [arm.id, {
       candidates: rows.length, completed: completed.length,
-      takeProfit: rows.filter(r => r.result.reason === 'TARGET_TOUCH_LIMIT_PROXY').length,
-      stopLoss: rows.filter(r => r.result.reason.includes('STOP')).length,
+      takeProfit: rows.filter(r => r.result.status === 'COMPLETED' && r.result.reason === 'TARGET_TOUCH_LIMIT_PROXY').length,
+      stopLoss: rows.filter(r => r.result.status === 'COMPLETED' && ['STOP_MARKET_FIRST_EXECUTABLE_QUOTE', 'IMMEDIATE_SPREAD_STOP_AT_ENTRY'].includes(r.result.reason)).length,
+      immediateSpreadStop: rows.filter(r => r.result.reason === 'IMMEDIATE_SPREAD_STOP_AT_ENTRY').length,
       open: rows.filter(r => r.result.status === 'OPEN').length,
-      waitingOrCancelled: rows.filter(r => ['WAITING_ENTRY', 'CANCELLED'].includes(r.result.status)).length,
+      expiredUnfilled: rows.filter(r => r.result.reason === 'ENTRY_WINDOW_EXPIRED').length,
+      cancelledBeforeEntry: rows.filter(r => r.result.status === 'CANCELLED').length,
+      waitingEntry: rows.filter(r => r.result.status === 'WAITING_ENTRY').length,
       netR, expectancyR: completed.length ? netR / completed.length : null,
       profitFactor: grossLoss > 0 ? grossProfit / grossLoss : grossProfit > 0 ? 'INF' : null,
     }];
