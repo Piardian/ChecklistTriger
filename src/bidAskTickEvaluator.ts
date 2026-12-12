@@ -50,13 +50,19 @@ export function evaluateBidAskTicks(input:BidAskTickEvaluationInput):BidAskTickE
    hasExpirySentinel?'ENTRY_WINDOW_EXPIRED':'NO_EXECUTABLE_ENTRY',
    null,null,null,null,null,evaluatedBars,processedQuotes,rejectedReactionBars);
  }
+ // R must be normalized by the risk implied by the actual executable entry fill,
+ // not by the midpoint reference used to construct the original plan. A worse
+ // ask/bid fill increases realized risk distance; retaining plan.riskDistance
+ // would systematically overstate R for adverse fills.
+ const actualRiskDistance=Math.abs(entryPrice-plan.stopPrice);
+ if(!Number.isFinite(actualRiskDistance)||actualRiskDistance<=0)throw new Error('Invalid actual risk distance after BID/ASK entry fill');
  const exitSide=(q:BidAskQuote)=>direction==='long'?q.bid:q.ask;
- const calcR=(price:number)=>(direction==='long'?price-entryPrice!:entryPrice!-price)/plan.riskDistance;
+ const calcR=(price:number)=>(direction==='long'?price-entryPrice!:entryPrice!-price)/actualRiskDistance;
  // The entry quote itself contains both sides of the market. Check the executable
  // exit side immediately so an unusually wide spread cannot create a free fill.
  const entryExitSide=direction==='long'?entry.bid:entry.ask;
  if(direction==='long'?entryExitSide<=plan.stopPrice:entryExitSide>=plan.stopPrice)
-  return makeResult('COMPLETED','IMMEDIATE_SPREAD_STOP_AT_ENTRY',entry,entryPrice,entry,entryExitSide,(direction==='long'?entryExitSide-entryPrice:entryPrice-entryExitSide)/plan.riskDistance,evaluatedBars,processedQuotes,rejectedReactionBars);
+  return makeResult('COMPLETED','IMMEDIATE_SPREAD_STOP_AT_ENTRY',entry,entryPrice,entry,entryExitSide,(direction==='long'?entryExitSide-entryPrice:entryPrice-entryExitSide)/actualRiskDistance,evaluatedBars,processedQuotes,rejectedReactionBars);
  if(direction==='long'?entryExitSide>=plan.targetPrice:entryExitSide<=plan.targetPrice)
   return makeResult('COMPLETED','TARGET_TOUCH_LIMIT_PROXY',entry,entryPrice,entry,plan.targetPrice,(direction==='long'?plan.targetPrice-entryPrice:entryPrice-plan.targetPrice)/plan.riskDistance,evaluatedBars,processedQuotes,rejectedReactionBars);
  // Process the remainder of the entry bar first, then subsequent M15 bars.
