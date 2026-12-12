@@ -5,6 +5,7 @@ on:
     branches:
       - research/xauusd-dukascopy-oos-prep
       - research/xauusd-joint-bypass-oos-v1
+      - research/xauusd-four-arm-filter-ablation-v1
     paths:
       - 'src/historicalMarketReplay.ts'
       - 'src/researchFilterBypass.ts'
