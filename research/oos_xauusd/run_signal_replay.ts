@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { createHash } from 'crypto';
 import * as dotenv from 'dotenv';
-import { runHistoricalMarketReplay } from '../../src/historicalMarketReplay';
+import { runHistoricalMarketReplay, HistoricalMarketReplaySession, HistoricalMarketReplayTrade } from '../../src/historicalMarketReplay';
 import { StoredCandle } from '../../server/candleStore';
 import { HistoricalMarketReplayDataset } from '../../src/historicalMarketReplay';
 import { Symbol } from '../../server/universe';
@@ -11,6 +11,9 @@ const SYMBOL: Symbol = 'XAUUSD';
 const HOLDOUT_START = Date.parse('2026-10-11T00:00:00.000Z');
 const HOLDOUT_END_EXCLUSIVE = Date.parse('2026-12-12T00:00:00.000Z');
 const INPUT_DIR_NAME = 'xauusd_oos';
+const BOOTSTRAP_REPLICATES = 1000;
+const BOOTSTRAP_SEED = 20261212;
+const CLOSED = new Set(['TAKE_PROFIT', 'STOP_LOSS', 'BREAK_EVEN']);
 
 function sha256(filePath: string): string {
   return createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
@@ -59,6 +62,123 @@ function envSnapshot(): Record<string, string> {
   return Object.fromEntries(keys.map(key => [key, process.env[key] ?? '<UNSET>']));
 }
 
+function utcDay(timestamp: number): string {
+  return new Date(timestamp).toISOString().slice(0, 10);
+}
+
+function quantile(sorted: number[], p: number): number {
+  if (sorted.length === 0) return NaN;
+  const index = (sorted.length - 1) * p;
+  const lo = Math.floor(index);
+  const hi = Math.ceil(index);
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (index - lo);
+}
+
+function blockBootstrap(trades: HistoricalMarketReplayTrade[]): {
+  replicates: number;
+  seed: number;
+  distinctDetectionDays: number;
+  ci95Low: number | null;
+  ci95High: number | null;
+} {
+  const byDay = new Map<string, number[]>();
+  for (const trade of trades) {
+    if (!CLOSED.has(trade.outcomeStatus) || trade.rrAchieved === null || !Number.isFinite(trade.rrAchieved)) continue;
+    const key = utcDay(trade.detectedTimestamp);
+    const block = byDay.get(key) ?? [];
+    block.push(trade.rrAchieved);
+    byDay.set(key, block);
+  }
+  const blocks = [...byDay.values()];
+  const count = blocks.reduce((sum, block) => sum + block.length, 0);
+  if (count < 10 || blocks.length < 5) {
+    return { replicates: BOOTSTRAP_REPLICATES, seed: BOOTSTRAP_SEED, distinctDetectionDays: blocks.length, ci95Low: null, ci95High: null };
+  }
+
+  let state = BOOTSTRAP_SEED >>> 0;
+  const random = (): number => {
+    state = (1664525 * state + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+  const means: number[] = [];
+  for (let rep = 0; rep < BOOTSTRAP_REPLICATES; rep += 1) {
+    const sample: number[] = [];
+    for (let i = 0; i < blocks.length; i += 1) {
+      const selected = blocks[Math.floor(random() * blocks.length)];
+      sample.push(...selected);
+    }
+    if (sample.length > 0) means.push(sample.reduce((sum, value) => sum + value, 0) / sample.length);
+  }
+  means.sort((a, b) => a - b);
+  return {
+    replicates: BOOTSTRAP_REPLICATES,
+    seed: BOOTSTRAP_SEED,
+    distinctDetectionDays: blocks.length,
+    ci95Low: quantile(means, 0.025),
+    ci95High: quantile(means, 0.975),
+  };
+}
+
+function summarize(replay: HistoricalMarketReplaySession): Record<string, unknown> {
+  const closed = replay.trades.filter(t =>
+    CLOSED.has(t.outcomeStatus) && t.rrAchieved !== null && Number.isFinite(t.rrAchieved)
+  );
+  const returns = closed.map(t => t.rrAchieved as number);
+  const grossProfit = returns.filter(value => value > 0).reduce((sum, value) => sum + value, 0);
+  const grossLoss = -returns.filter(value => value < 0).reduce((sum, value) => sum + value, 0);
+  const netR = returns.reduce((sum, value) => sum + value, 0);
+  const ordered = [...closed].sort((a, b) => (a.exitTimestamp ?? 0) - (b.exitTimestamp ?? 0));
+  let equity = 0;
+  let peak = 0;
+  let maxDrawdownR = 0;
+  for (const trade of ordered) {
+    equity += trade.rrAchieved as number;
+    peak = Math.max(peak, equity);
+    maxDrawdownR = Math.max(maxDrawdownR, peak - equity);
+  }
+
+  const events: Array<{ timestamp: number; delta: number }> = [];
+  for (const trade of replay.trades) {
+    if (trade.entryTriggeredAt === null) continue;
+    events.push({ timestamp: trade.entryTriggeredAt, delta: 1 });
+    events.push({ timestamp: trade.exitTimestamp ?? HOLDOUT_END_EXCLUSIVE, delta: -1 });
+  }
+  events.sort((a, b) => a.timestamp - b.timestamp || a.delta - b.delta);
+  let concurrent = 0;
+  let maxConcurrentPositions = 0;
+  for (const event of events) {
+    concurrent += event.delta;
+    maxConcurrentPositions = Math.max(maxConcurrentPositions, concurrent);
+  }
+
+  return {
+    candidates: replay.candidateCount,
+    entryTriggered: replay.trades.filter(t => t.entryTriggeredAt !== null).length,
+    closed: closed.length,
+    takeProfit: replay.trades.filter(t => t.outcomeStatus === 'TAKE_PROFIT').length,
+    stopLoss: replay.trades.filter(t => t.outcomeStatus === 'STOP_LOSS').length,
+    breakEven: replay.trades.filter(t => t.outcomeStatus === 'BREAK_EVEN').length,
+    expired: replay.trades.filter(t => t.outcomeStatus === 'EXPIRED').length,
+    unresolved: replay.trades.filter(t => t.outcomeStatus === 'UNRESOLVED').length,
+    grossNetR: netR,
+    expectancyRPerClosedTrade: closed.length ? netR / closed.length : null,
+    profitFactor: grossLoss > 0 ? grossProfit / grossLoss : (grossProfit > 0 ? 'INF' : null),
+    winRate: closed.length ? returns.filter(value => value > 0).length / closed.length : null,
+    tradeSequenceMaxDrawdownR: maxDrawdownR,
+    maxConcurrentPositions: maxConcurrentPositions,
+    costSensitivityR: Object.fromEntries([0.05, 0.10, 0.20, 0.30].map(cost => [
+      `${cost.toFixed(2)}R_per_closed_trade`,
+      netR - cost * closed.length,
+    ])),
+    detectionDayBlockBootstrap: blockBootstrap(replay.trades),
+    limitations: [
+      'Cost sensitivity is a flat R haircut, not measured broker spread, commission, slippage, or financing.',
+      'Trade-sequence drawdown is not portfolio drawdown and does not size overlapping positions.',
+      'OHLC outcomes do not establish intrabar Bid/Ask fill chronology.',
+    ],
+  };
+}
+
 function main(): void {
   const repoRoot = path.resolve(__dirname, '../..');
   const inputDir = path.join(repoRoot, INPUT_DIR_NAME);
@@ -70,15 +190,12 @@ function main(): void {
     if (!fs.existsSync(file)) throw new Error(`Required OOS input missing: ${file}`);
   }
 
-  // Load the project's local configuration before moving the working directory.
   dotenv.config({ path: path.join(repoRoot, '.env') });
   process.env.IS_REPLAY = 'true';
   process.env.ENABLE_TELEMETRY = 'false';
   process.env.ENABLE_RESEARCH_LEDGER = 'false';
   process.env.SYMBOL_QUARANTINE_PATH = path.join(repoRoot, 'config', 'symbol_quarantine.json');
-  if (process.env.SYMBOL_QUARANTINE_ENABLED === undefined) {
-    process.env.SYMBOL_QUARANTINE_ENABLED = 'true';
-  }
+  if (process.env.SYMBOL_QUARANTINE_ENABLED === undefined) process.env.SYMBOL_QUARANTINE_ENABLED = 'true';
 
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as {
     symbol?: string;
@@ -111,47 +228,56 @@ function main(): void {
 
   const outputDir = path.join(inputDir, 'replay_run');
   fs.mkdirSync(outputDir, { recursive: true });
-  // The pipeline contains ancillary local ledgers/watchlists. Change cwd so any
-  // incidental writes are confined to this research output directory.
   process.chdir(outputDir);
   process.env.DATA_DIR = path.join(outputDir, 'data');
 
-  const dataset: HistoricalMarketReplayDataset = {
-    symbol: SYMBOL,
-    candles15m,
-    candles1h,
-    candles4h,
+  const dataset: HistoricalMarketReplayDataset = { symbol: SYMBOL, candles15m, candles1h, candles4h };
+  const originalBypass = process.env.RESEARCH_BYPASS_FILTERS;
+  const outcomeOptions = {
+    entryMode: 'midpoint' as const,
+    entryWindowBars: 96,
+    maxHoldBars: 96,
+    invalidationBufferPips: 1,
+    targetRMultiple: 2,
+    dynamicBuffer: true,
+    requireReaction: true,
+    enableTieredTpTrailing: false,
+    enablePartialTp: false,
+    includePricePath: false,
   };
-
-  const replay = runHistoricalMarketReplay(dataset, {
+  const commonOptions = {
     startedTimestamp: HOLDOUT_START,
     finishedTimestamp: HOLDOUT_END_EXCLUSIVE - 1,
     respectMarketWindow: true,
     respectKillzone: true,
     recordEvidence: false,
     includePricePath: false,
-    outcomeOptions: {
-      entryMode: 'midpoint',
-      entryWindowBars: 288,
-      maxHoldBars: 288,
-      invalidationBufferPips: 1,
-      targetRMultiple: 2,
-      dynamicBuffer: false,
-      requireReaction: process.env.REQUIRE_ENTRY_REACTION === 'true',
-      includePricePath: false,
-    },
-  });
-
-  const counts = {
-    candidates: replay.candidateCount,
-    tp: replay.trades.filter(t => t.outcomeStatus === 'TAKE_PROFIT').length,
-    sl: replay.trades.filter(t => t.outcomeStatus === 'STOP_LOSS').length,
-    breakEven: replay.trades.filter(t => t.outcomeStatus === 'BREAK_EVEN').length,
-    expired: replay.trades.filter(t => t.outcomeStatus === 'EXPIRED').length,
-    unresolved: replay.trades.filter(t => t.outcomeStatus === 'UNRESOLVED').length,
-    entryTriggered: replay.trades.filter(t => t.entryTriggeredAt !== null).length,
+    outcomeOptions,
   };
-  const featureSnapshots = replay.trades.map(trade => ({
+
+  let baseline: HistoricalMarketReplaySession;
+  let jointBypass: HistoricalMarketReplaySession;
+  try {
+    delete process.env.RESEARCH_BYPASS_FILTERS;
+    baseline = runHistoricalMarketReplay(dataset, commonOptions);
+    process.env.RESEARCH_BYPASS_FILTERS = 'risk_below_noise_floor,inducement_liquidity_trap';
+    jointBypass = runHistoricalMarketReplay(dataset, commonOptions);
+  } finally {
+    if (originalBypass === undefined) delete process.env.RESEARCH_BYPASS_FILTERS;
+    else process.env.RESEARCH_BYPASS_FILTERS = originalBypass;
+  }
+
+  const arms = [
+    { id: 'baseline', bypassFilters: [], replay: baseline, summary: summarize(baseline) },
+    {
+      id: 'xauusd_joint_bypass',
+      bypassFilters: ['risk_below_noise_floor', 'inducement_liquidity_trap'],
+      replay: jointBypass,
+      summary: summarize(jointBypass),
+    },
+  ];
+  const featureSnapshots = arms.flatMap(arm => arm.replay.trades.map(trade => ({
+    arm: arm.id,
     signalId: trade.signalId,
     detectedTimestamp: trade.detectedTimestamp,
     direction: trade.direction,
@@ -163,7 +289,7 @@ function main(): void {
     exitTimestamp: trade.exitTimestamp,
     rrAchieved: trade.rrAchieved,
     features: trade.features,
-  }));
+  })));
   const featureSnapshotAudit = {
     schemaVersion: 1,
     snapshotCount: featureSnapshots.length,
@@ -176,9 +302,10 @@ function main(): void {
     },
     note: 'Null optional groups mean the source candidate did not carry that feature at signal-generation time; no retrospective values are inferred.',
   };
+
   const featureSnapshotPath = path.join(outputDir, 'xauusd_candidate_feature_snapshots.json');
   fs.writeFileSync(featureSnapshotPath, JSON.stringify({
-    schemaVersion: 1,
+    schemaVersion: 2,
     symbol: SYMBOL,
     holdoutStartUtc: new Date(HOLDOUT_START).toISOString(),
     holdoutEndExclusiveUtc: new Date(HOLDOUT_END_EXCLUSIVE).toISOString(),
@@ -188,8 +315,14 @@ function main(): void {
   }, null, 2), 'utf8');
 
   const report = {
-    schemaVersion: 2,
-    status: 'SIGNAL_REPLAY_COMPLETED_NOT_EXECUTION_GRADE',
+    schemaVersion: 3,
+    status: 'FROZEN_TWO_ARM_OOS_SIGNAL_REPLAY_COMPLETED_NOT_EXECUTION_GRADE',
+    experiment: {
+      hypothesis: 'XAUUSD joint bypass of risk_below_noise_floor and inducement_liquidity_trap',
+      control: 'Unmodified baseline pipeline',
+      candidate: 'Only the two predeclared filters are bypassed; all other pipeline gates remain active.',
+      selectionWarning: 'The joint bypass was selected from an earlier 180-day discovery sample. This later period is treated as a frozen validation interval; no thresholds are retuned here.',
+    },
     featureSnapshotFile: path.basename(featureSnapshotPath),
     featureSnapshotAudit,
     symbol: SYMBOL,
@@ -210,29 +343,47 @@ function main(): void {
       lastTickUtc: manifest.last_tick_utc ?? null,
     },
     warmup: { completedH1Bars: warmup1h.length, completedH4Bars: warmup4h.length },
-    replayConfiguration: {
+    frozenProtocol: {
+      outcomeContract: 'CHECKLISTTRIGGER_OUTCOME_CONTRACT_V1',
       respectMarketWindow: true,
       respectKillzone: true,
       recordEvidence: false,
       entryMode: 'midpoint',
-      entryWindowBars: 288,
-      maxHoldBars: 288,
+      entryWindowBars: 96,
+      maxHoldBars: 96,
       invalidationBufferPips: 1,
       targetRMultiple: 2,
-      dynamicBuffer: false,
-      requireEntryReaction: process.env.REQUIRE_ENTRY_REACTION === 'true',
-      symbolCooldownNote: 'HistoricalReplayNotifiedStore does not replay live notification cooldown events; do not assume cooldown parity.',
+      dynamicBuffer: true,
+      requireReaction: true,
+      enableTieredTpTrailing: false,
+      enablePartialTp: false,
+      breakEvenEnabled: false,
       environment: envSnapshot(),
       repositoryCommit: process.env.GIT_COMMIT ?? 'NOT_PROVIDED',
+      replayOnlyBypassGuard: 'RESEARCH_BYPASS_FILTERS is honored only when IS_REPLAY=true.',
     },
-    replaySession: replay,
-    counts,
+    arms: arms.map(arm => ({
+      id: arm.id,
+      bypassFilters: arm.bypassFilters,
+      summary: arm.summary,
+      replaySession: arm.replay,
+    })),
+    comparison: {
+      candidateDelta: jointBypass.candidateCount - baseline.candidateCount,
+      closedTradeDelta:
+        (jointBypass.trades.filter(t => CLOSED.has(t.outcomeStatus) && t.rrAchieved !== null).length) -
+        (baseline.trades.filter(t => CLOSED.has(t.outcomeStatus) && t.rrAchieved !== null).length),
+      grossNetRDelta:
+        (jointBypass.trades.filter(t => CLOSED.has(t.outcomeStatus) && t.rrAchieved !== null).reduce((s, t) => s + (t.rrAchieved as number), 0)) -
+        (baseline.trades.filter(t => CLOSED.has(t.outcomeStatus) && t.rrAchieved !== null).reduce((s, t) => s + (t.rrAchieved as number), 0)),
+    },
     limitations: [
       'This is a signal-generation and midpoint-OHLC outcome replay, not broker-executable performance.',
-      'Bid/Ask OHLC and spread fields are not consumed by the existing signal outcome engine.',
-      'Intrabar tick order is unavailable in this ZIP; stop/target chronology cannot be reconstructed from OHLC.',
+      'The raw Dukascopy tick file was used to construct M15/H1/H4 candles; the current outcome engine consumes OHLC candles, not Bid/Ask tick chronology.',
+      'Bid/Ask OHLC, spread, commission, financing, slippage, latency, queue priority, and partial-fill behavior are not modelled in this run.',
       'HistoricalReplayNotifiedStore does not reproduce actual live notification cooldown history.',
-      'No slippage or commission is applied.',
+      'The two-arm comparison is one frozen validation sample; small trade counts or confidence intervals spanning zero remain inconclusive.',
+      'Maximum concurrent positions is descriptive; no account-level portfolio position cap is enforced by this single-symbol replay.',
       'All incidental pipeline persistence is isolated under this replay_run directory; live project data and evidence are not modified.',
     ],
   };
@@ -242,11 +393,10 @@ function main(): void {
   console.log(JSON.stringify({
     status: report.status,
     reportPath,
-    replaySteps: replay.replayStepCount,
-    skippedMarketWindowSteps: replay.skippedMarketWindowSteps,
-    skippedKillzoneSteps: replay.skippedKillzoneSteps,
-    ...counts,
-    sessionId: replay.replaySessionId,
+    featureSnapshotPath,
+    baseline: arms[0].summary,
+    jointBypass: arms[1].summary,
+    comparison: report.comparison,
   }, null, 2));
 }
 
