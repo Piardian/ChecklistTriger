@@ -40,6 +40,7 @@ import { SMC_ADMISSION_RULEBOOK_VERSION, getPoiTtlMs, getMinimumDisplacementGrad
 import { appendResearchPoiEvaluation, researchPoiInputBase } from './researchLedger';
 import { ActivePoiWatchlist } from './activePoiWatchlist';
 import { ShadowCohortTracker } from './shadowCohortTracker';
+import { isResearchFilterBypassed } from '../src/researchFilterBypass';
 
 export interface NotificationCandidate {
   symbol: Symbol;
@@ -684,7 +685,10 @@ export function runPipeline(
       observePoiLifecycle('OB', ob, formedTimestamp, ['box_too_narrow_micro_stop']);
       continue;
     }
-    if (isRiskBelowAtrNoiseFloor(symbol, tradeDirection, ob.low, ob.high, atrPips)) {
+    if (
+      isRiskBelowAtrNoiseFloor(symbol, tradeDirection, ob.low, ob.high, atrPips) &&
+      !isResearchFilterBypassed('risk_below_noise_floor')
+    ) {
       reject('risk_below_noise_floor');
       observePoiLifecycle('OB', ob, formedTimestamp, ['risk_below_noise_floor']);
       continue;
@@ -789,7 +793,11 @@ export function runPipeline(
       lastIndex15m,
       { atr15mPips: atrPips }
     );
-    if (inducementMagnet && inducementMagnet.isActive) {
+    if (
+      inducementMagnet &&
+      inducementMagnet.isActive &&
+      !isResearchFilterBypassed('inducement_liquidity_trap')
+    ) {
       reject('inducement_liquidity_trap');
       observePoiLifecycle('OB', ob, formedTimestamp, ['inducement_liquidity_trap']);
       continue;
@@ -991,7 +999,10 @@ export function runPipeline(
       observePoiLifecycle('FVG', fvg, formedTimestamp, ['box_too_narrow_micro_stop']);
       continue;
     }
-    if (isRiskBelowAtrNoiseFloor(symbol, tradeDirection, fvg.gapLow, fvg.gapHigh, atrPips)) {
+    if (
+      isRiskBelowAtrNoiseFloor(symbol, tradeDirection, fvg.gapLow, fvg.gapHigh, atrPips) &&
+      !isResearchFilterBypassed('risk_below_noise_floor')
+    ) {
       reject('risk_below_noise_floor');
       observePoiLifecycle('FVG', fvg, formedTimestamp, ['risk_below_noise_floor']);
       continue;
@@ -1108,7 +1119,11 @@ export function runPipeline(
       lastIndex15m,
       { atr15mPips: atrPips }
     );
-    if (inducementMagnet && inducementMagnet.isActive) {
+    if (
+      inducementMagnet &&
+      inducementMagnet.isActive &&
+      !isResearchFilterBypassed('inducement_liquidity_trap')
+    ) {
       reject('inducement_liquidity_trap');
       observePoiLifecycle('FVG', fvg, formedTimestamp, ['inducement_liquidity_trap']);
       continue;
