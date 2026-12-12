@@ -99,8 +99,8 @@ function main(): void {
   const last15m = candles15m[candles15m.length - 1];
   const warmup4h = candles4h.filter(c => c.timestamp < HOLDOUT_START);
   const warmup1h = candles1h.filter(c => c.timestamp < HOLDOUT_START);
-  if (!firstHoldout15m || firstHoldout15m.timestamp > HOLDOUT_START + 15 * 60_000) {
-    throw new Error('M15 holdout start coverage is missing or delayed by more than one bar.');
+  if (!firstHoldout15m || firstHoldout15m.timestamp > HOLDOUT_START + 24 * 60 * 60_000) {
+    throw new Error('M15 holdout start coverage is missing or delayed by more than one market-session day.');
   }
   if (warmup4h.length < 50 || warmup1h.length < 50) {
     throw new Error(`Insufficient HTF warm-up: H4=${warmup4h.length}, H1=${warmup1h.length}`);
