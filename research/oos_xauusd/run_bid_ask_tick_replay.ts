@@ -93,7 +93,7 @@ function candidateEvaluationEnd(candles: readonly StoredCandle[], startTimestamp
   const maxRelevantBars = 96 + 96 + 1; // entry window + max hold + expiry sentinel
   let seen = 0;
   for (const candle of candles) {
-    if (candle.timestamp <= startTimestamp || [0, 6].includes(new Date(candle.timestamp).getUTCDay())) continue;
+    if (candle.timestamp < startTimestamp || [0, 6].includes(new Date(candle.timestamp).getUTCDay())) continue;
     seen += 1;
     if (seen >= maxRelevantBars) return Math.min(HOLDOUT_END, candle.timestamp + BAR_MS);
   }
@@ -213,9 +213,13 @@ async function main(): Promise<void> {
               candidate.poi.relatedEvent.breakTimestamp;
             // Candidate generation is the earliest executable point in this replay.
             // Never let an earlier POI/validation timestamp expose pre-detection ticks.
-            const startTimestamp = Math.max(input.replayTimestamp, candidateObservationTimestamp);
+            // Candle timestamps are bar-open timestamps. The signal is observable
+            // only after the replay candle closes, so no tick from that candle may
+            // be used for entry or exit evaluation.
+            const detectedTimestamp = input.replayTimestamp + BAR_MS;
+            const startTimestamp = Math.max(detectedTimestamp, candidateObservationTimestamp + BAR_MS);
             armCaptured.push({
-              arm: arm.id, detectedTimestamp: input.replayTimestamp, candidate,
+              arm: arm.id, detectedTimestamp, candidate,
               key: candidate.signalId ?? candidate.uniqueKey,
               startTimestamp,
               endTimestamp: candidateEvaluationEnd(candles15m, startTimestamp),
