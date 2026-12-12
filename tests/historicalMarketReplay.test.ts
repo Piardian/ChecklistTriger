@@ -104,6 +104,43 @@ describe('Historical Market Replay', () => {
       rrAchieved: 2,
       evaluatedCandles: 2,
     });
+    expect(replay.trades[0].features).toMatchObject({
+      snapshotVersion: 1,
+      detectedTimestamp: 2000,
+      direction: 'long',
+      poi: {
+        type: 'OB',
+        timeframe: '15m',
+        low: 99,
+        high: 101,
+        width: 2,
+        testCount: 0,
+      },
+      higherTimeframe: {
+        bias4H: 'bullish',
+        bias1H: 'bullish',
+        pd4H: 'discount',
+        pd1H: 'discount',
+      },
+      grade: {
+        label: 'A',
+        totalScore: 7,
+        breakdown: {
+          htfBiasPD: 2,
+          displacement: 2,
+          structure: 1,
+          sweep: 1,
+          poiQuality: 1,
+        },
+      },
+      structure: {
+        eventType: 'BOS',
+        eventDirection: 'bullish',
+      },
+      signalQuality: null,
+      marketRegime: null,
+      approachVelocity: null,
+    });
   });
 
   it('does not invent an outcome when the future dataset ends before the configured evaluation window', () => {
