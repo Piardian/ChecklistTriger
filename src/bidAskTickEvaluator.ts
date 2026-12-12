@@ -29,7 +29,7 @@ export function evaluateBidAskTicks(input:BidAskTickEvaluationInput):BidAskTickE
  if(direction==='short'&&!(plan.targetPrice<plan.entryPrice&&plan.stopPrice>plan.entryPrice))throw new RangeError('Invalid short stop/entry/target ordering');
  for(let i=0;i<input.quotes.length;i++){const q=input.quotes[i];if(!validQuote(q))throw new Error(`Invalid BID/ASK quote at index ${i}`);if(i&&q.timestampMs<input.quotes[i-1].timestampMs)throw new Error(`Out-of-order BID/ASK quote at index ${i}`);}
  for(let i=0;i<input.candles15m.length;i++){const c=input.candles15m[i];if(![c.timestamp,c.open,c.high,c.low,c.close].every(Number.isFinite)||c.high<c.low||c.timestamp%BAR_MS!==0)throw new Error(`Invalid M15 candle at index ${i}`);if(i&&c.timestamp<=input.candles15m[i-1].timestamp)throw new Error(`M15 candles are not strictly chronological at index ${i}`);}
- const bars=input.candles15m.filter(c=>c.timestamp>input.startTimestamp), quotes=input.quotes;
+ const bars=input.candles15m.filter(c=>c.timestamp>=input.startTimestamp), quotes=input.quotes;
  let qi=0,evaluatedBars=0,processedQuotes=0,rejectedReactionBars=0;
  let entry:BidAskQuote|null=null,entryPrice:number|null=null,entryBar=-1,entryQuoteIndex=-1;
  // Preserve existing midpoint pre-entry invalidation and reaction-filter semantics.
