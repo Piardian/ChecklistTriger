@@ -91,6 +91,7 @@ def new_bar(bucket: int, bid: float, ask: float) -> dict:
     return {
         "timestamp": bucket,
         "open": mid, "high": mid, "low": mid, "close": mid,
+        "bid": bid, "ask": ask, "spread": ask - bid,
         "bidOpen": bid, "bidHigh": bid, "bidLow": bid, "bidClose": bid,
         "askOpen": ask, "askHigh": ask, "askLow": ask, "askClose": ask,
         "spreadOpen": ask - bid, "spreadHigh": ask - bid,
@@ -107,10 +108,13 @@ def update_bar(bar: dict, bid: float, ask: float) -> None:
     bar["bidHigh"] = max(bar["bidHigh"], bid)
     bar["bidLow"] = min(bar["bidLow"], bid)
     bar["bidClose"] = bid
+    bar["bid"] = bid
     bar["askHigh"] = max(bar["askHigh"], ask)
     bar["askLow"] = min(bar["askLow"], ask)
     bar["askClose"] = ask
+    bar["ask"] = ask
     spread = ask - bid
+    bar["spread"] = spread
     bar["spreadHigh"] = max(bar["spreadHigh"], spread)
     bar["spreadLow"] = min(bar["spreadLow"], spread)
     bar["spreadClose"] = spread
