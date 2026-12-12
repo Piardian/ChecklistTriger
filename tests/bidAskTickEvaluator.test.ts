@@ -28,6 +28,12 @@ describe('evaluateBidAskTicks',()=>{
   const r=evaluateBidAskTicks(base('long',[{timestampMs:1_000_000,bid:99.9,ask:100},{timestampMs:1_001_000,bid:104,ask:104.1}]));
   expect(r.reason).toBe('TARGET_TOUCH_LIMIT_PROXY');expect(r.exitPrice).toBe(104);expect(r.rr).toBe(2);
  });
+ test('normalizes R to the actual executable entry-to-stop distance when the limit fills better than midpoint',()=>{
+  const r=evaluateBidAskTicks(base('long',[{timestampMs:1_000_000,bid:99.4,ask:99.5},{timestampMs:1_001_000,bid:104,ask:104.1}]));
+  expect(r.reason).toBe('TARGET_TOUCH_LIMIT_PROXY');
+  expect(r.entryPrice).toBe(99.5);
+  expect(r.rr).toBeCloseTo(3,10); // (104 - 99.5) / (99.5 - 98)
+ });
  test('short target is checked on ASK',()=>{
   const r=evaluateBidAskTicks(base('short',[{timestampMs:1_000_000,bid:100,ask:100.1},{timestampMs:1_001_000,bid:95.9,ask:96}]));
   expect(r.exitPrice).toBe(96);
