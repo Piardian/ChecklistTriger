@@ -280,7 +280,11 @@ export function evaluateOutcome(
   let trailingArmed = false;
   let trailingStopR = 0;
 
-  const isTieredTrailing = options.enableTieredTpTrailing || process.env.ENABLE_TIERED_TP_TRAILING === 'true';
+  // Explicit research options (including false) take precedence over ambient .env flags.
+  const isTieredTrailing =
+    options.enableTieredTpTrailing ?? (process.env.ENABLE_TIERED_TP_TRAILING === 'true');
+  const isPartialTpEnabled =
+    options.enablePartialTp ?? (process.env.ENABLE_PARTIAL_TP === 'true');
   const breakEvenTriggerR = options.breakEvenTriggerR ?? (isTieredTrailing ? 1.0 : undefined);
   const tp1Ratio = options.partialProfitRatio ?? 0.50;
   const tp2TriggerR = options.tp2TriggerR ?? 2.0;
@@ -348,7 +352,7 @@ export function evaluateOutcome(
         reasonMessage = `Trade reached +2.0R (TP1 50% at 1.0R, TP2 25% at 2.0R) and remaining 25% stopped out by trailing stop at +${trailingStopR.toFixed(2)}R.`;
       } else if (breakEvenArmed) {
         outcomeType = gapStop ? 'STOP_LOSS' : 'BREAK_EVEN';
-        const partialRatio = (isTieredTrailing || options.enablePartialTp || process.env.ENABLE_PARTIAL_TP === 'true')
+        const partialRatio = (isTieredTrailing || isPartialTpEnabled)
           ? tp1Ratio
           : 0;
         rrAchieved = partialRatio > 0
@@ -439,7 +443,7 @@ export function evaluateOutcome(
         plan.targetPrice,
         (() => {
           const rawTargetR = Math.abs(plan.targetPrice - plan.entryPrice) / plan.riskDistance;
-          const pRatio = (options.enablePartialTp || process.env.ENABLE_PARTIAL_TP === 'true') ? (options.partialProfitRatio ?? 0.5) : 0;
+          const pRatio = isPartialTpEnabled ? (options.partialProfitRatio ?? 0.5) : 0;
           return pRatio > 0 ? (pRatio * (options.partialTpTriggerR ?? breakEvenTriggerR ?? 1.0)) + ((1 - pRatio) * rawTargetR) : rawTargetR;
         })(),
         mfe,
@@ -485,7 +489,7 @@ export function evaluateOutcome(
         if (trailingArmed) {
           return (tp1Ratio * 1.0) + (tp2Ratio * 2.0) + (trailingRatio * Math.max(trailingStopR, rawExpiredR));
         }
-        const pRatio = (breakEvenArmed && (options.enablePartialTp || process.env.ENABLE_PARTIAL_TP === 'true' || isTieredTrailing)) ? tp1Ratio : 0;
+        const pRatio = (breakEvenArmed && (isPartialTpEnabled || isTieredTrailing)) ? tp1Ratio : 0;
         return pRatio > 0 ? (pRatio * (options.partialTpTriggerR ?? breakEvenTriggerR ?? 1.0)) + ((1 - pRatio) * rawExpiredR) : rawExpiredR;
       })(),
       mfe,
