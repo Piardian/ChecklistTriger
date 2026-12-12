@@ -43,20 +43,33 @@ export function evaluateBidAskTicks(input:BidAskTickEvaluationInput):BidAskTickE
  if(!entry||entryPrice===null){const expired=evaluatedBars>=plan.entryWindowBars;return makeResult(expired?'COMPLETED':'WAITING_ENTRY',expired?'ENTRY_WINDOW_EXPIRED':'NO_EXECUTABLE_ENTRY',null,null,null,null,null,evaluatedBars,processedQuotes,rejectedReactionBars);}
  const exitSide=(q:BidAskQuote)=>direction==='long'?q.bid:q.ask;
  const calcR=(price:number)=>(direction==='long'?price-entryPrice!:entryPrice!-price)/plan.riskDistance;
- // Count completed M15 bars AFTER the entry bar, excluding weekends like the legacy engine.
- let completedHoldBars=0,lastCountedBar=bars[entryBar].timestamp,lastQuote:BidAskQuote|null=null,lastExit:number|null=null;
- let activeHoldBar=-1;
- for(let i=entryQuoteIndex+1;i<quotes.length;i++){
-  const q=quotes[i];if(q.timestampMs<=entry.timestampMs)continue;
-  // Advance across actual supplied bars only; missing bars are not synthesized.
-  while(activeHoldBar+1<bars.length&&q.timestampMs>=bars[activeHoldBar+1].timestamp+BAR_MS)activeHoldBar++;
-  const current=bars.findIndex((b,index)=>index>entryBar&&q.timestampMs>=b.timestamp&&q.timestampMs<b.timestamp+BAR_MS);
-  if(current<0)continue;
-  if(current!==lastCountedBar){lastCountedBar=current;const c=bars[current];if(!isWeekend(c.timestamp))completedHoldBars++;}
-  const px=exitSide(q);lastQuote=q;lastExit=px;
-  if(direction==='long'?px<=plan.stopPrice:px>=plan.stopPrice)return makeResult('COMPLETED','STOP_MARKET_FIRST_EXECUTABLE_QUOTE',entry,entryPrice,q,px,calcR(px),evaluatedBars,processedQuotes+(i-entryQuoteIndex),rejectedReactionBars);
-  if(direction==='long'?px>=plan.targetPrice:px<=plan.targetPrice)return makeResult('COMPLETED','TARGET_TOUCH_LIMIT_PROXY',entry,entryPrice,q,plan.targetPrice,calcR(plan.targetPrice),evaluatedBars,processedQuotes+(i-entryQuoteIndex),rejectedReactionBars);
-  if(completedHoldBars>=plan.maxHoldBars)return makeResult('COMPLETED','MAX_HOLD_MARK_TO_LAST_EXECUTABLE_QUOTE',entry,entryPrice,q,px,calcR(px),evaluatedBars,processedQuotes+(i-entryQuoteIndex),rejectedReactionBars);
+ // Process the remainder of the entry bar first, then subsequent M15 bars.
+ // A single forward-only quote cursor keeps runtime O(number of bars + number of quotes).
+ let cursor=entryQuoteIndex+1,quoteCount=processedQuotes;
+ const evaluateBarQuotes=(bar:Candle,allowHoldExpiry:boolean):BidAskTickEvaluationResult|null=>{
+  const barEnd=bar.timestamp+BAR_MS;let lastInBar:BidAskQuote|null=null,lastPx:number|null=null;
+  while(cursor<quotes.length&&quotes[cursor].timestampMs<barEnd){
+   const q=quotes[cursor++];
+   if(q.timestampMs<bar.timestamp||q.timestampMs<=entry!.timestampMs)continue;
+   quoteCount++;const px=exitSide(q);lastInBar=q;lastPx=px;
+   if(direction==='long'?px<=plan.stopPrice:px>=plan.stopPrice)return makeResult('COMPLETED','STOP_MARKET_FIRST_EXECUTABLE_QUOTE',entry,entryPrice,q,px,calcR(px),evaluatedBars,quoteCount,rejectedReactionBars);
+   if(direction==='long'?px>=plan.targetPrice:px<=plan.targetPrice)return makeResult('COMPLETED','TARGET_TOUCH_LIMIT_PROXY',entry,entryPrice,q,plan.targetPrice,calcR(plan.targetPrice),evaluatedBars,quoteCount,rejectedReactionBars);
+  }
+  if(allowHoldExpiry&&lastInBar&&lastPx!==null)return makeResult('COMPLETED','MAX_HOLD_MARK_TO_LAST_EXECUTABLE_QUOTE',entry,entryPrice,lastInBar,lastPx,calcR(lastPx),evaluatedBars,quoteCount,rejectedReactionBars);
+  return null;
+ };
+ const entryBar=bars[entryBar];
+ const entryRemainder=evaluateBarQuotes(entryBar,false);
+ if(entryRemainder)return entryRemainder;
+ let heldMarketBars=0;
+ for(let bi=entryBar+1;bi<bars.length;bi++){
+  const bar=bars[bi];
+  if(isWeekend(bar.timestamp))continue;
+  heldMarketBars++;
+  const done=evaluateBarQuotes(bar,heldMarketBars>=plan.maxHoldBars);
+  if(done)return done;
+  if(heldMarketBars>=plan.maxHoldBars)break;
  }
+
  return makeResult('OPEN',lastQuote?'QUOTE_STREAM_ENDED_WITH_OPEN_POSITION':'ENTRY_FILLED_NO_SUBSEQUENT_QUOTES',entry,entryPrice,null,null,null,evaluatedBars,processedQuotes+Math.max(0,quotes.length-entryQuoteIndex-1),rejectedReactionBars);
 }
