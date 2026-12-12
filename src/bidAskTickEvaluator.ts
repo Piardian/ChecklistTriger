@@ -25,6 +25,8 @@ export function evaluateBidAskTicks(input:BidAskTickEvaluationInput):BidAskTickE
  if(![plan.entryPrice,plan.stopPrice,plan.targetPrice,plan.riskDistance,input.startTimestamp,input.zoneLow,input.zoneHigh].every(Number.isFinite)||
  plan.riskDistance<=0||!Number.isInteger(plan.entryWindowBars)||!Number.isInteger(plan.maxHoldBars)||plan.entryWindowBars<1||plan.maxHoldBars<1||input.zoneLow>input.zoneHigh) throw new RangeError('Invalid tick-evaluation plan or zone');
  if(input.targetFillPolicy!=='touch_at_limit') throw new Error('Unsupported target fill policy');
+ if(direction==='long'&&!(plan.stopPrice<plan.entryPrice&&plan.targetPrice>plan.entryPrice))throw new RangeError('Invalid long stop/entry/target ordering');
+ if(direction==='short'&&!(plan.targetPrice<plan.entryPrice&&plan.stopPrice>plan.entryPrice))throw new RangeError('Invalid short stop/entry/target ordering');
  for(let i=0;i<input.quotes.length;i++){const q=input.quotes[i];if(!validQuote(q))throw new Error(`Invalid BID/ASK quote at index ${i}`);if(i&&q.timestampMs<input.quotes[i-1].timestampMs)throw new Error(`Out-of-order BID/ASK quote at index ${i}`);}
  for(let i=0;i<input.candles15m.length;i++){const c=input.candles15m[i];if(![c.timestamp,c.open,c.high,c.low,c.close].every(Number.isFinite)||c.high<c.low||c.timestamp%BAR_MS!==0)throw new Error(`Invalid M15 candle at index ${i}`);if(i&&c.timestamp<=input.candles15m[i-1].timestamp)throw new Error(`M15 candles are not strictly chronological at index ${i}`);}
  const bars=input.candles15m.filter(c=>c.timestamp>input.startTimestamp), quotes=input.quotes;
