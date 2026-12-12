@@ -200,9 +200,16 @@ function main(): void {
   process.env.ENABLE_ASIAN_SESSION_SHIELD = 'false';
   process.env.ENABLE_BROAD_KILLZONE = 'false';
   process.env.ENABLE_EXPANSION_EXTERNAL_SWEEP_MODE = 'true';
+  process.env.ENABLE_PVP_SIGNAL_ACCELERATION = 'true';
+  process.env.ENABLE_SYMBOL_COOLDOWN = 'true';
+  process.env.SYMBOL_COOLDOWN_HOURS = '3';
+  process.env.SYMBOL_QUARANTINE_ENABLED = 'true';
   process.env.ENABLE_RESEARCH_LEDGER = 'false';
+  // Pin optional gates to the exact prior-run state instead of inheriting host/.env drift.
+  delete process.env.ENABLE_SIGNAL_QUALITY_ENGINE;
+  delete process.env.ENABLE_DISTANCE_FILTER;
+  delete process.env.REQUIRE_ENTRY_REACTION;
   process.env.SYMBOL_QUARANTINE_PATH = path.join(repoRoot, 'config', 'symbol_quarantine.json');
-  if (process.env.SYMBOL_QUARANTINE_ENABLED === undefined) process.env.SYMBOL_QUARANTINE_ENABLED = 'true';
 
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as {
     symbol?: string;
@@ -262,27 +269,40 @@ function main(): void {
     outcomeOptions,
   };
 
-  let baseline: HistoricalMarketReplaySession;
-  let jointBypass: HistoricalMarketReplaySession;
+  const armDefinitions = [
+    { id: 'baseline', bypassFilters: [] as string[] },
+    { id: 'risk_bypass_only', bypassFilters: ['risk_below_noise_floor'] },
+    { id: 'inducement_bypass_only', bypassFilters: ['inducement_liquidity_trap'] },
+    { id: 'joint_bypass', bypassFilters: ['risk_below_noise_floor', 'inducement_liquidity_trap'] },
+  ];
+  const arms: Array<{
+    id: string;
+    bypassFilters: string[];
+    replay: HistoricalMarketReplaySession;
+    summary: Record<string, unknown>;
+  }> = [];
   try {
-    delete process.env.RESEARCH_BYPASS_FILTERS;
-    baseline = runHistoricalMarketReplay(dataset, commonOptions);
-    process.env.RESEARCH_BYPASS_FILTERS = 'risk_below_noise_floor,inducement_liquidity_trap';
-    jointBypass = runHistoricalMarketReplay(dataset, commonOptions);
+    for (const definition of armDefinitions) {
+      if (definition.bypassFilters.length === 0) delete process.env.RESEARCH_BYPASS_FILTERS;
+      else process.env.RESEARCH_BYPASS_FILTERS = definition.bypassFilters.join(',');
+      // Each arm receives a fresh replay store; no arm inherits another arm's dedupe state.
+      const replay = runHistoricalMarketReplay(dataset, commonOptions);
+      arms.push({
+        ...definition,
+        replay,
+        summary: summarize(replay),
+      });
+    }
   } finally {
     if (originalBypass === undefined) delete process.env.RESEARCH_BYPASS_FILTERS;
     else process.env.RESEARCH_BYPASS_FILTERS = originalBypass;
   }
-
-  const arms = [
-    { id: 'baseline', bypassFilters: [], replay: baseline, summary: summarize(baseline) },
-    {
-      id: 'xauusd_joint_bypass',
-      bypassFilters: ['risk_below_noise_floor', 'inducement_liquidity_trap'],
-      replay: jointBypass,
-      summary: summarize(jointBypass),
-    },
-  ];
+  const netR = (arm: typeof arms[number]): number =>
+    Number(arm.summary.grossNetR ?? 0);
+  const baselineNetR = netR(arms[0]);
+  const riskOnlyNetR = netR(arms[1]);
+  const inducementOnlyNetR = netR(arms[2]);
+  const jointNetR = netR(arms[3]);
   const featureSnapshots = arms.flatMap(arm => arm.replay.trades.map(trade => ({
     arm: arm.id,
     signalId: trade.signalId,
@@ -322,13 +342,12 @@ function main(): void {
   }, null, 2), 'utf8');
 
   const report = {
-    schemaVersion: 3,
-    status: 'FROZEN_TWO_ARM_OOS_SIGNAL_REPLAY_COMPLETED_NOT_EXECUTION_GRADE',
+    schemaVersion: 4,
+    status: 'FROZEN_FOUR_ARM_FILTER_ABLATION_REPLAY_COMPLETED_NOT_EXECUTION_GRADE',
     experiment: {
-      hypothesis: 'XAUUSD joint bypass of risk_below_noise_floor and inducement_liquidity_trap',
-      control: 'Unmodified baseline pipeline',
-      candidate: 'Only the two predeclared filters are bypassed; all other pipeline gates remain active.',
-      selectionWarning: 'The joint bypass was selected from an earlier 180-day discovery sample. This later period is treated as a frozen validation interval; no thresholds are retuned here.',
+      hypothesis: 'Estimate the individual and combined effects of bypassing risk_below_noise_floor and inducement_liquidity_trap on XAUUSD candidate flow and OHLC outcomes.',
+      arms: ['baseline', 'risk_bypass_only', 'inducement_bypass_only', 'joint_bypass'],
+      selectionWarning: 'The two filters were selected from earlier discovery work. This four-arm replay is a post-selection ablation on the same holdout and is exploratory, not an independent confirmatory validation.',
     },
     featureSnapshotFile: path.basename(featureSnapshotPath),
     featureSnapshotAudit,
@@ -376,20 +395,28 @@ function main(): void {
       replaySession: arm.replay,
     })),
     comparison: {
-      candidateDelta: jointBypass.candidateCount - baseline.candidateCount,
-      closedTradeDelta:
-        (jointBypass.trades.filter(t => CLOSED.has(t.outcomeStatus) && t.rrAchieved !== null).length) -
-        (baseline.trades.filter(t => CLOSED.has(t.outcomeStatus) && t.rrAchieved !== null).length),
-      grossNetRDelta:
-        (jointBypass.trades.filter(t => CLOSED.has(t.outcomeStatus) && t.rrAchieved !== null).reduce((s, t) => s + (t.rrAchieved as number), 0)) -
-        (baseline.trades.filter(t => CLOSED.has(t.outcomeStatus) && t.rrAchieved !== null).reduce((s, t) => s + (t.rrAchieved as number), 0)),
+      arms: Object.fromEntries(arms.map(arm => [arm.id, {
+        candidates: arm.replay.candidateCount,
+        closed: arm.summary.closed,
+        netR: arm.summary.grossNetR,
+        expectancyRPerClosedTrade: arm.summary.expectancyRPerClosedTrade,
+        profitFactor: arm.summary.profitFactor,
+      }])),
+      totalNetRContrasts: {
+        riskBypassMainEffect: ((riskOnlyNetR + jointNetR) - (baselineNetR + inducementOnlyNetR)) / 2,
+        inducementBypassMainEffect: ((inducementOnlyNetR + jointNetR) - (baselineNetR + riskOnlyNetR)) / 2,
+        interaction: jointNetR - riskOnlyNetR - inducementOnlyNetR + baselineNetR,
+        jointVsBaseline: jointNetR - baselineNetR,
+      },
+      interpretationWarning: 'These are descriptive contrasts of independently replayed adaptive signal streams, not clean causal estimates: bypasses change candidate timing, deduplication, and subsequent opportunity availability. Compare candidate identities and timestamps before attributing alpha to a filter.',
     },
     limitations: [
       'This is a signal-generation and midpoint-OHLC outcome replay, not broker-executable performance.',
       'The raw Dukascopy tick file was used to construct M15/H1/H4 candles; the current outcome engine consumes OHLC candles, not Bid/Ask tick chronology.',
       'Bid/Ask OHLC, spread, commission, financing, slippage, latency, queue priority, and partial-fill behavior are not modelled in this run.',
       'HistoricalReplayNotifiedStore does not reproduce actual live notification cooldown history.',
-      'The two-arm comparison is one frozen validation sample; small trade counts or confidence intervals spanning zero remain inconclusive.',
+      'The four-arm ablation is post-selection exploratory analysis on one holdout; small trade counts or confidence intervals spanning zero remain inconclusive.',
+      'Each arm has independent deduplication state; bypasses can alter later signal availability and detection timestamps, so factorial R contrasts are descriptive rather than causal.',
       'Maximum concurrent positions is descriptive; no account-level portfolio position cap is enforced by this single-symbol replay.',
       'All incidental pipeline persistence is isolated under this replay_run directory; live project data and evidence are not modified.',
     ],
