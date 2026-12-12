@@ -54,10 +54,22 @@ describe('evaluateBidAskTicks',()=>{
   const r=evaluateBidAskTicks(base('long',[{timestampMs:1_000_000,bid:99.9,ask:100}],{candles15m:candles}));
   expect(r.status).toBe('OPEN');expect(r.exitPrice).toBeNull();
  });
- test('reaction filter rejection prevents every fill in that M15 bar',()=>{
+ test('legacy reaction slice cancels the pending entry when the midpoint entry level is touched',()=>{
   const sliced={timestamp:900_000,open:100.5,high:101,low:98,close:98.5};
-  const r=evaluateBidAskTicks(base('long',[{timestampMs:1_000_000,bid:99.8,ask:100}],{candles15m:[sliced],requireReaction:true}));
-  expect(r.status).toBe('WAITING_ENTRY');expect(r.rejectedReactionBars).toBe(1);
+  const r=evaluateBidAskTicks(base('long',[
+   {timestampMs:1_000_000,bid:99.8,ask:100},
+   {timestampMs:1_900_000,bid:96.8,ask:96.9},
+  ],{candles15m:[sliced,{...candle,timestamp:1_800_000}],requireReaction:true}));
+  expect(r.status).toBe('CANCELLED');expect(r.reason).toBe('ENTRY_REACTION_SLICE_THROUGH_ZONE');expect(r.rejectedReactionBars).toBe(1);expect(r.entryTimestamp).toBeNull();
+ });
+ test('reaction slice does not cancel when the legacy midpoint entry level was never touched',()=>{
+  const sliced={timestamp:900_000,open:100.5,high:100.8,low:98.5,close:98.5};
+  const next={timestamp:1_800_000,open:98,high:99,low:96,close:98};
+  const alternatePlan={entryPrice:97,stopPrice:95,targetPrice:101,riskDistance:2,entryWindowBars:4,maxHoldBars:2};
+  const r=evaluateBidAskTicks(base('long',[
+   {timestampMs:1_900_000,bid:96.8,ask:97},
+  ],{candles15m:[sliced,next],plan:alternatePlan,requireReaction:true}));
+  expect(r.status).toBe('OPEN');expect(r.entryPrice).toBe(97);expect(r.rejectedReactionBars).toBe(0);
  });
  test('counts subsequent supplied market candles, not wall-clock quarters',()=>{
   const candles=[candle,{timestamp:1_800_000,open:100,high:101,low:99,close:100},{timestamp:2_700_000,open:100,high:101,low:99,close:100}];
