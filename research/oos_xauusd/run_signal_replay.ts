@@ -76,7 +76,7 @@ function quantile(sorted: number[], p: number): number {
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (index - lo);
 }
 
-function blockBootstrap(trades: HistoricalMarketReplayTrade[]): {
+function blockBootstrap(trades: readonly HistoricalMarketReplayTrade[]): {
   replicates: number;
   seed: number;
   distinctDetectionDays: number;
