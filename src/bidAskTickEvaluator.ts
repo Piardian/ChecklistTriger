@@ -37,7 +37,11 @@ export function evaluateBidAskTicks(input:BidAskTickEvaluationInput):BidAskTickE
   const bar=bars[bi];if(isWeekend(bar.timestamp))continue;evaluatedBars++;
   const invalid=direction==='long'?(bar.open<=plan.stopPrice||(bar.low<=plan.stopPrice&&bar.open<plan.entryPrice)):(bar.open>=plan.stopPrice||(bar.high>=plan.stopPrice&&bar.open>plan.entryPrice));
   if(invalid)return makeResult('CANCELLED','PRE_ENTRY_STOP_INVALIDATION',null,null,null,null,null,evaluatedBars,processedQuotes,rejectedReactionBars);
-  if(input.requireReaction&&isSliceThroughCandle(direction,bar,input.zoneLow,input.zoneHigh)){rejectedReactionBars++;continue;}
+  const midpointEntryTouched=bar.low<=plan.entryPrice&&bar.high>=plan.entryPrice;
+  if(midpointEntryTouched&&input.requireReaction&&isSliceThroughCandle(direction,bar,input.zoneLow,input.zoneHigh)){
+   rejectedReactionBars++;
+   return makeResult('CANCELLED','ENTRY_REACTION_SLICE_THROUGH_ZONE',null,null,null,null,null,evaluatedBars,processedQuotes,rejectedReactionBars);
+  }
   const end=bar.timestamp+BAR_MS;while(qi<quotes.length&&quotes[qi].timestampMs<bar.timestamp)qi++;
   while(qi<quotes.length&&quotes[qi].timestampMs<end){const q=quotes[qi],idx=qi++;if(q.timestampMs<=input.startTimestamp)continue;processedQuotes++;const side=direction==='long'?q.ask:q.bid;if(direction==='long'?side<=plan.entryPrice:side>=plan.entryPrice){entry=q;entryPrice=side;entryBar=bi;entryQuoteIndex=idx;break;}}
   if(entry)break;
