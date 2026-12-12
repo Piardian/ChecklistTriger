@@ -40,7 +40,14 @@ export function evaluateBidAskTicks(input:BidAskTickEvaluationInput):BidAskTickE
   while(qi<quotes.length&&quotes[qi].timestampMs<end){const q=quotes[qi],idx=qi++;if(q.timestampMs<=input.startTimestamp)continue;processedQuotes++;const side=direction==='long'?q.ask:q.bid;if(direction==='long'?side<=plan.entryPrice:side>=plan.entryPrice){entry=q;entryPrice=side;entryBar=bi;entryQuoteIndex=idx;break;}}
   if(entry)break;
  }
- if(!entry||entryPrice===null){const expired=evaluatedBars>=plan.entryWindowBars;return makeResult(expired?'COMPLETED':'WAITING_ENTRY',expired?'ENTRY_WINDOW_EXPIRED':'NO_EXECUTABLE_ENTRY',null,null,null,null,null,evaluatedBars,processedQuotes,rejectedReactionBars);}
+ if(!entry||entryPrice===null){
+  // Legacy evaluateOutcome expires only when it observes the candle AFTER the
+  // final eligible entry-window candle. Exactly N candles is still WAITING_ENTRY.
+  const hasExpirySentinel=bars.reduce((count,bar)=>count+(isWeekend(bar.timestamp)?0:1),0)>plan.entryWindowBars;
+  return makeResult(hasExpirySentinel?'COMPLETED':'WAITING_ENTRY',
+   hasExpirySentinel?'ENTRY_WINDOW_EXPIRED':'NO_EXECUTABLE_ENTRY',
+   null,null,null,null,null,evaluatedBars,processedQuotes,rejectedReactionBars);
+ }
  const exitSide=(q:BidAskQuote)=>direction==='long'?q.bid:q.ask;
  const calcR=(price:number)=>(direction==='long'?price-entryPrice!:entryPrice!-price)/plan.riskDistance;
  // The entry quote itself contains both sides of the market. Check the executable
