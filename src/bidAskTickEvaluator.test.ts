@@ -61,6 +61,12 @@ describe('evaluateBidAskTicks',()=>{
   expect(()=>evaluateBidAskTicks(base('long',[{timestampMs:1_001_000,bid:100,ask:100.1},{timestampMs:1_000_000,bid:100,ask:100.1}]))).toThrow('Out-of-order');
   expect(()=>evaluateBidAskTicks(base('long',[{timestampMs:1_000_000,bid:101,ask:100.1}]))).toThrow('Invalid BID/ASK');
  });
+ test('matches legacy expiry boundary: N eligible bars wait; N+1 expires',()=>{
+  const bars=Array.from({length:4},(_,i)=>({...candle,timestamp:900_000+i*900_000}));
+  const four=evaluateBidAskTicks(base('long',[],{candles15m:bars}));
+  const five=evaluateBidAskTicks(base('long',[],{candles15m:[...bars,{...candle,timestamp:4_500_000}]}));
+  expect(four.status).toBe('WAITING_ENTRY');expect(five.status).toBe('COMPLETED');expect(five.reason).toBe('ENTRY_WINDOW_EXPIRED');
+ });
  test('rejects unordered M15 candles rather than sorting them silently',()=>{
   expect(()=>evaluateBidAskTicks(base('long',[],{candles15m:[{...candle,timestamp:1_800_000},candle]}))).toThrow('not strictly chronological');
  });
