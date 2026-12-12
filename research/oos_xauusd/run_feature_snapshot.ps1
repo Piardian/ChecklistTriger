@@ -6,7 +6,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
-$expectedBranch = "research/xauusd-joint-bypass-oos-v1"
+$expectedBranch = "research/xauusd-four-arm-filter-ablation-v1"
 
 Push-Location $repoRoot
 try {
@@ -42,7 +42,7 @@ try {
     }
 
     $env:GIT_COMMIT = (& git rev-parse HEAD).Trim()
-    Write-Host "Running frozen two-arm XAUUSD baseline vs joint-bypass OOS replay..."
+    Write-Host "Running frozen four-arm XAUUSD filter-ablation replay..."
     & npx --no-install ts-node research/oos_xauusd/run_signal_replay.ts
     if ($LASTEXITCODE -ne 0) { throw "XAUUSD replay failed with exit code $LASTEXITCODE." }
 
@@ -56,12 +56,17 @@ try {
     $report = Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json
     $snapshots = Get-Content -LiteralPath $snapshotPath -Raw | ConvertFrom-Json
     Write-Host ""
-    Write-Host "FROZEN TWO-ARM XAUUSD OOS REPLAY COMPLETED"
+    Write-Host "FROZEN FOUR-ARM XAUUSD FILTER ABLATION REPLAY COMPLETED"
     Write-Host ("Commit: " + $env:GIT_COMMIT)
     Write-Host ("Baseline candidates: " + $report.arms[0].summary.candidates)
-    Write-Host ("Joint-bypass candidates: " + $report.arms[1].summary.candidates)
+    Write-Host ("Risk-only bypass candidates: " + $report.arms[1].summary.candidates)
+    Write-Host ("Inducement-only bypass candidates: " + $report.arms[2].summary.candidates)
+    Write-Host ("Joint-bypass candidates: " + $report.arms[3].summary.candidates)
     Write-Host ("Baseline closed trades: " + $report.arms[0].summary.closed)
-    Write-Host ("Joint-bypass closed trades: " + $report.arms[1].summary.closed)
+    Write-Host ("Risk-only bypass closed trades: " + $report.arms[1].summary.closed)
+    Write-Host ("Inducement-only bypass closed trades: " + $report.arms[2].summary.closed)
+    Write-Host ("Joint-bypass closed trades: " + $report.arms[3].summary.closed)
+    Write-Host ("Total net-R contrasts: " + ($report.comparison.totalNetRContrasts | ConvertTo-Json -Compress))
     Write-Host ("Snapshots: " + $snapshots.featureSnapshotAudit.snapshotCount)
     Write-Host ("All snapshots versioned: " + $snapshots.featureSnapshotAudit.allSnapshotsVersioned)
     Write-Host ("Report: " + $reportPath)
