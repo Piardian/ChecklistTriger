@@ -64,10 +64,10 @@ It returns the existing `OutcomeTrackingResult` contract so downstream reporting
 8. Reaction-filter parity: accepted/rejected M15 candles match `isSliceThroughCandle` exactly for both directions, and cancellation occurs only when the legacy midpoint entry level is touched.
 9. Reaction rejection cancels the pending entry, matching the legacy evaluator's `break` semantics; it does not merely skip one bar.
 10. Closed-bar availability test: no partial H1/H4 candle is exposed before its close, while the just-closed M15 candle is available at the M15 decision time.
-10. Tick order, duplicate timestamps, quote validation and missing-data cases are deterministic.
-11. Entry window, expiry, weekend exclusion and max-hold semantics match the current OHLC evaluator.
-12. With zero spread and a synthetic quote path that maps exactly to candle extrema, compare outcomes against the OHLC evaluator; differences must be explained, not hidden.
-13. Existing test suite and typecheck pass; baseline OHLC replay output hash remains unchanged.
+11. Tick order, duplicate timestamps, quote validation and missing-data cases are deterministic.
+12. Entry window, expiry, weekend exclusion and max-hold semantics match the current OHLC evaluator.
+13. With zero spread and a synthetic quote path that maps exactly to candle extrema, compare outcomes against the OHLC evaluator; differences must be explained, not hidden.
+14. Existing test suite and typecheck pass; baseline OHLC replay output hash remains unchanged.
 
 ## 5. Costs and interpretation
 
