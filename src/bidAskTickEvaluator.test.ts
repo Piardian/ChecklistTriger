@@ -29,6 +29,15 @@ describe('evaluateBidAskTicks',()=>{
   const r=evaluateBidAskTicks(base('short',[{timestampMs:1_000_000,bid:100,ask:100.1},{timestampMs:1_001_000,bid:95.9,ask:96}]));
   expect(r.exitPrice).toBe(96);
  });
+ test('wide spread can trigger an immediate executable-side stop at entry',()=>{
+  const r=evaluateBidAskTicks(base('long',[{timestampMs:1_000_000,bid:97.9,ask:100}]));
+  expect(r.reason).toBe('IMMEDIATE_SPREAD_STOP_AT_ENTRY');expect(r.rr).toBeLessThan(0);
+ });
+ test('max-hold reached without any quote remains OPEN, not fabricated as a fill',()=>{
+  const candles=[candle,{timestamp:1_800_000,open:100,high:101,low:99,close:100},{timestamp:2_700_000,open:100,high:101,low:99,close:100}];
+  const r=evaluateBidAskTicks(base('long',[{timestampMs:1_000_000,bid:100,ask:100.1}],{candles15m:candles}));
+  expect(r.status).toBe('OPEN');expect(r.exitPrice).toBeNull();
+ });
  test('reaction filter rejection prevents every fill in that M15 bar',()=>{
   const sliced={timestamp:900_000,open:100.5,high:101,low:98,close:98.5};
   const r=evaluateBidAskTicks(base('long',[{timestampMs:1_000_000,bid:99.8,ask:100}],{candles15m:[sliced],requireReaction:true}));
