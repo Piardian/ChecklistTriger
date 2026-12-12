@@ -1,0 +1,35 @@
+name: XAUUSD Feature Snapshot Research Check
+
+on:
+  push:
+    branches:
+      - research/xauusd-dukascopy-oos-prep
+    paths:
+      - 'src/historicalMarketReplay.ts'
+      - 'tests/historicalMarketReplay.test.ts'
+      - 'research/oos_xauusd/run_signal_replay.ts'
+      - '.github/workflows/xauusd-feature-snapshot.yml'
+      - 'package.json'
+      - 'package-lock.json'
+
+permissions:
+  contents: read
+
+jobs:
+  feature-snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: Historical replay feature snapshot tests
+        run: npx jest tests/historicalMarketReplay.test.ts --runInBand
