@@ -1,7 +1,7 @@
 import { NotificationCandidate } from '../server/pipeline';
 import * as pipelineModule from '../server/pipeline';
 import { createSignalContext } from '../src/signalContext';
-import { runHistoricalMarketReplay } from '../src/historicalMarketReplay';
+import { HistoricalReplayCandleStore, runHistoricalMarketReplay } from '../src/historicalMarketReplay';
 import { OrderBlock, StructureEvent } from '../src/types';
 
 function createDataset() {
@@ -72,6 +72,29 @@ describe('Historical Market Replay', () => {
       { replayTimestamp: 3000, last15m: 3000, last1h: 2500, last4h: 2250 },
       { replayTimestamp: 4000, last15m: 4000, last1h: 2500, last4h: 2250 },
     ]);
+  });
+
+  it('exposes only fully closed M15, H1 and H4 candles in closed-bar mode', () => {
+    const minute15 = 15 * 60_000;
+    const hour = 60 * 60_000;
+    const fourHours = 4 * hour;
+    const dataset = {
+      symbol: 'EURUSD' as const,
+      candles15m: [0, 1, 2, 3, 4].map(i => candle(i * minute15, 1, 2, 0.5, 1)),
+      candles1h: [0, 1, 2].map(i => candle(i * hour, 1, 2, 0.5, 1)),
+      candles4h: [0, 1].map(i => candle(i * fourHours, 1, 2, 0.5, 1)),
+    };
+    const store = new HistoricalReplayCandleStore(dataset, true);
+
+    store.setCutoffTimestamp(2 * minute15);
+    expect(lastTimestamp(store.getCandles('EURUSD', '15m'))).toBe(minute15);
+    expect(lastTimestamp(store.getCandles('EURUSD', '1h'))).toBeNull();
+    expect(lastTimestamp(store.getCandles('EURUSD', '4h'))).toBeNull();
+
+    store.setCutoffTimestamp(hour);
+    expect(lastTimestamp(store.getCandles('EURUSD', '15m'))).toBe(3 * minute15);
+    expect(lastTimestamp(store.getCandles('EURUSD', '1h'))).toBe(0);
+    expect(lastTimestamp(store.getCandles('EURUSD', '4h'))).toBeNull();
   });
 
   it('evaluates a newly discovered candidate only against candles after the replay cursor and deduplicates it', () => {

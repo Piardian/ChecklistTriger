@@ -113,12 +113,17 @@ export interface HistoricalMarketReplayOptions {
   readonly recordEvidence?: boolean;
   readonly evidenceDir?: string;
   readonly includePricePath?: boolean;
+  /** Uses only fully closed bars at the replay decision timestamp. */
+  readonly requireClosedCandles?: boolean;
 }
 
 export class HistoricalReplayCandleStore extends CandleStore {
   private cutoffTimestamp = Number.POSITIVE_INFINITY;
 
-  constructor(private readonly dataset: HistoricalMarketReplayDataset) {
+  constructor(
+    private readonly dataset: HistoricalMarketReplayDataset,
+    private readonly requireClosedCandles = false
+  ) {
     super();
   }
 
@@ -140,13 +145,21 @@ export class HistoricalReplayCandleStore extends CandleStore {
 
     if (source.length === 0) return [];
 
-    // Binary search to find upper bound index where timestamp <= cutoffTimestamp
+    const intervalMs = timeframe === '15m' ? 15 * 60_000
+      : timeframe === '1h' ? 60 * 60_000
+      : timeframe === '4h' ? 4 * 60 * 60_000 : 60_000;
+    const isAvailableAtCutoff = (candle: StoredCandle) =>
+      this.requireClosedCandles
+        ? candle.timestamp + intervalMs <= this.cutoffTimestamp
+        : candle.timestamp <= this.cutoffTimestamp;
+
+    // Binary search for the last candle available at the replay decision time.
     let low = 0;
     let high = source.length - 1;
     let foundIdx = -1;
     while (low <= high) {
       const mid = (low + high) >> 1;
-      if (source[mid].timestamp <= this.cutoffTimestamp) {
+      if (isAvailableAtCutoff(source[mid])) {
         foundIdx = mid;
         low = mid + 1;
       } else {
@@ -283,7 +296,8 @@ export function runHistoricalMarketReplay(
   );
   const respectMarketWindow = options.respectMarketWindow ?? true;
   const respectKillzone = options.respectKillzone ?? true;
-  const candleStore = new HistoricalReplayCandleStore(normalizedDataset);
+  const requireClosedCandles = options.requireClosedCandles ?? false;
+  const candleStore = new HistoricalReplayCandleStore(normalizedDataset, requireClosedCandles);
   const notifiedStore = new HistoricalReplayNotifiedStore(options.seedSeenKeys);
   const candidateGenerator = options.candidateGenerator ?? defaultCandidateGenerator;
   const trades: HistoricalMarketReplayTrade[] = [];
