@@ -181,6 +181,28 @@ function summarize(replay: HistoricalMarketReplaySession): Record<string, unknow
   };
 }
 
+function compareSignalSets(
+  left: { id: string; replay: HistoricalMarketReplaySession },
+  right: { id: string; replay: HistoricalMarketReplaySession }
+): Record<string, unknown> {
+  const leftById = new Map(left.replay.trades.map(trade => [trade.signalId, trade]));
+  const rightById = new Map(right.replay.trades.map(trade => [trade.signalId, trade]));
+  const sharedIds = [...leftById.keys()].filter(id => rightById.has(id));
+  const detectionShifts = sharedIds
+    .map(id => Math.abs((leftById.get(id) as HistoricalMarketReplayTrade).detectedTimestamp -
+      (rightById.get(id) as HistoricalMarketReplayTrade).detectedTimestamp))
+    .filter(delta => delta > 0);
+  return {
+    leftArm: left.id,
+    rightArm: right.id,
+    sharedSignalIds: sharedIds.length,
+    leftOnlySignalIds: [...leftById.keys()].filter(id => !rightById.has(id)).length,
+    rightOnlySignalIds: [...rightById.keys()].filter(id => !leftById.has(id)).length,
+    sharedSignalsWithDetectionTimeShift: detectionShifts.length,
+    maxDetectionTimeShiftMs: detectionShifts.length ? Math.max(...detectionShifts) : 0,
+  };
+}
+
 function main(): void {
   const repoRoot = path.resolve(__dirname, '../..');
   const inputDir = path.join(repoRoot, INPUT_DIR_NAME);
@@ -408,6 +430,7 @@ function main(): void {
         interaction: jointNetR - riskOnlyNetR - inducementOnlyNetR + baselineNetR,
         jointVsBaseline: jointNetR - baselineNetR,
       },
+      pairwiseSignalOverlap: arms.flatMap((left, index) => arms.slice(index + 1).map(right => compareSignalSets(left, right))),
       interpretationWarning: 'These are descriptive contrasts of independently replayed adaptive signal streams, not clean causal estimates: bypasses change candidate timing, deduplication, and subsequent opportunity availability. Compare candidate identities and timestamps before attributing alpha to a filter.',
     },
     limitations: [
