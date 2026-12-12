@@ -429,7 +429,9 @@ function main(): void {
     reportPath,
     featureSnapshotPath,
     baseline: arms[0].summary,
-    jointBypass: arms[1].summary,
+    riskBypassOnly: arms[1].summary,
+    inducementBypassOnly: arms[2].summary,
+    jointBypass: arms[3].summary,
     comparison: report.comparison,
   }, null, 2));
 }
