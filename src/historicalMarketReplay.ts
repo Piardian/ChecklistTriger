@@ -311,7 +311,7 @@ export function runHistoricalMarketReplay(
     if (stepIdx % 1000 === 0 || stepIdx === replayCandles.length) {
       console.log(`[Replay:${normalizedDataset.symbol}] ${stepIdx}/${replayCandles.length} bars (${new Date(candle.timestamp).toISOString().split('T')[0]}) trades=${trades.length}`);
     }
-    candleStore.setCutoffTimestamp(candle.timestamp + (requireClosedCandles ? 15 * 60_000 : 0));
+    candleStore.setCutoffTimestamp(candle.timestamp);
 
     if (respectMarketWindow) {
       const marketWindow = evaluateHardMarketWindow(new Date(candle.timestamp), normalizedDataset.symbol);
