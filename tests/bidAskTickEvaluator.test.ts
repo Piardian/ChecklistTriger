@@ -8,6 +8,13 @@ const base=(direction:'long'|'short',quotes:BidAskTickEvaluationInput['quotes'],
  candles15m:[direction==='long'?candle:shortCandle],quotes,requireReaction:false,targetFillPolicy:'touch_at_limit',...overrides,
 });
 describe('evaluateBidAskTicks',()=>{
+ test('includes the first M15 candle opening exactly at the detection boundary',()=>{
+  const r=evaluateBidAskTicks(base('long',[
+   {timestampMs:1_000_000,bid:99.9,ask:100},
+  ],{startTimestamp:900_000,candles15m:[{...candle,timestamp:900_000}]}));
+  expect(r.entryTimestamp).toBe(1_000_000);
+  expect(r.entryPrice).toBe(100);
+ });
  test('long entry requires ASK touch, not BID-only touch',()=>{
   expect(evaluateBidAskTicks(base('long',[{timestampMs:1_000_000,bid:99.9,ask:100.1}])).status).toBe('WAITING_ENTRY');
   expect(evaluateBidAskTicks(base('long',[{timestampMs:1_000_000,bid:99.8,ask:100}])).entryPrice).toBe(100);
