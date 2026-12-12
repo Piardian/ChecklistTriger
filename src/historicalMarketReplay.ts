@@ -461,7 +461,7 @@ function createCandidateFeatureSnapshot(
   candidate: NotificationCandidate,
   detectedTimestamp: number
 ): Readonly<Record<string, unknown>> {
-  const zone = candidate.poiType === 'OB'
+  const zone = 'high' in candidate.poi
     ? { low: candidate.poi.low, high: candidate.poi.high }
     : { low: candidate.poi.gapLow, high: candidate.poi.gapHigh };
   const midpoint = (zone.low + zone.high) / 2;
@@ -603,9 +603,12 @@ function createCandidateFeatureSnapshot(
       atr15mPips: candidate.atr15mPips ?? null,
     },
     setupAssessmentV2: candidate.setupAssessmentV2 ? {
-      status: candidate.setupAssessmentV2.status,
-      score: candidate.setupAssessmentV2.score,
-      confidence: candidate.setupAssessmentV2.confidence,
+      grade: candidate.setupAssessmentV2.grade.value,
+      qualityBand: candidate.setupAssessmentV2.grade.qualityBand,
+      overallQuality: candidate.setupAssessmentV2.quality.overallQuality,
+      evidenceScore: candidate.setupAssessmentV2.explainability.evidenceScore,
+      hardReject: candidate.setupAssessmentV2.decision.hardReject,
+      rejectReasons: [...candidate.setupAssessmentV2.decision.rejectReasons],
     } : null,
   });
 }
