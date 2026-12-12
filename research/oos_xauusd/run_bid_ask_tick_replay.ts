@@ -207,9 +207,13 @@ async function main(): Promise<void> {
         candidateGenerator: input => {
           const generated = runPipeline(input.symbol, input.candleStore, input.notifiedStore, input.replayTimestamp);
           for (const candidate of generated) {
-            const startTimestamp = candidate.validationCloseTimestamp ?? candidate.marketDataTimestamp ?? candidate.poi.relatedEvent.breakTimestamp;
-            const zone = candidateZone(candidate);
-            const plan = buildResearchOutcomePlan(candidate, outcomeOptions);
+            const candidateObservationTimestamp =
+              candidate.validationCloseTimestamp ??
+              candidate.marketDataTimestamp ??
+              candidate.poi.relatedEvent.breakTimestamp;
+            // Candidate generation is the earliest executable point in this replay.
+            // Never let an earlier POI/validation timestamp expose pre-detection ticks.
+            const startTimestamp = Math.max(input.replayTimestamp, candidateObservationTimestamp);
             armCaptured.push({
               arm: arm.id, detectedTimestamp: input.replayTimestamp, candidate,
               key: candidate.signalId ?? candidate.uniqueKey,
