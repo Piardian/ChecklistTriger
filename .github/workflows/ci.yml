@@ -2,7 +2,7 @@
 
 on:
   push:
-    branches: [ "main", "research/historical-ingestion-2026-09" ]
+    branches: [ "main", "research/historical-ingestion-2026-09", "research/xauusd-bid-ask-evaluator-v1" ]
   pull_request:
     branches: [ "main", "audit-fixes-2026-09" ]
 
