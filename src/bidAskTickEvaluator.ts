@@ -65,8 +65,8 @@ export function evaluateBidAskTicks(input:BidAskTickEvaluationInput):BidAskTickE
   if(allowHoldExpiry){if(lastInBar&&lastPx!==null)return makeResult('COMPLETED','MAX_HOLD_MARK_TO_LAST_EXECUTABLE_QUOTE',entry,entryPrice,lastInBar,lastPx,calcR(lastPx),evaluatedBars,quoteCount,rejectedReactionBars);return makeResult('OPEN','MAX_HOLD_REACHED_WITHOUT_EXECUTABLE_QUOTE',entry,entryPrice,null,null,null,evaluatedBars,quoteCount,rejectedReactionBars);}
   return null;
  };
- const entryBar=bars[entryBar];
- const entryRemainder=evaluateBarQuotes(entryBar,false);
+ const entryCandle=bars[entryBar];
+ const entryRemainder=evaluateBarQuotes(entryCandle,false);
  if(entryRemainder)return entryRemainder;
  let heldMarketBars=0;
  for(let bi=entryBar+1;bi<bars.length;bi++){
@@ -78,5 +78,6 @@ export function evaluateBidAskTicks(input:BidAskTickEvaluationInput):BidAskTickE
   if(heldMarketBars>=plan.maxHoldBars)break;
  }
 
- return makeResult('OPEN',lastQuote?'QUOTE_STREAM_ENDED_WITH_OPEN_POSITION':'ENTRY_FILLED_NO_SUBSEQUENT_QUOTES',entry,entryPrice,null,null,null,evaluatedBars,processedQuotes+Math.max(0,quotes.length-entryQuoteIndex-1),rejectedReactionBars);
+ const remainingQuoteCount=Math.max(0,quotes.length-cursor);
+ return makeResult('OPEN',remainingQuoteCount>0?'NO_FUTURE_M15_CANDLE_FOR_REMAINING_QUOTES':'QUOTE_STREAM_ENDED_WITH_OPEN_POSITION',entry,entryPrice,null,null,null,evaluatedBars,quoteCount+remainingQuoteCount,rejectedReactionBars);
 }
