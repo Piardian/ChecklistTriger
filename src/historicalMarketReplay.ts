@@ -606,9 +606,25 @@ function createCandidateFeatureSnapshot(
       grade: candidate.setupAssessmentV2.grade.value,
       qualityBand: candidate.setupAssessmentV2.grade.qualityBand,
       overallQuality: candidate.setupAssessmentV2.quality.overallQuality,
+      quality: { ...candidate.setupAssessmentV2.quality },
       evidenceScore: candidate.setupAssessmentV2.explainability.evidenceScore,
       hardReject: candidate.setupAssessmentV2.decision.hardReject,
       rejectReasons: [...candidate.setupAssessmentV2.decision.rejectReasons],
+      marketPhase: candidate.setupAssessmentV2.context.marketPhase.value,
+      marketPhaseConfidence: candidate.setupAssessmentV2.context.marketPhase.confidence,
+      zoneFreshness: candidate.setupAssessmentV2.context.zoneFreshness.value,
+      sessionQuality: candidate.setupAssessmentV2.context.sessionQuality.quality,
+      narrativeOverall: candidate.setupAssessmentV2.narrativeAssessment.overallNarrative,
+      narrativeConsistency: candidate.setupAssessmentV2.narrativeAssessment.consistency,
+      detector: {
+        trend15m: candidate.setupAssessmentV2.detector.structure.trend15m,
+        sweepPresent: candidate.setupAssessmentV2.detector.sweep.present,
+        sweepType: candidate.setupAssessmentV2.detector.sweep.type,
+        displacement: candidate.setupAssessmentV2.detector.displacement
+          ? { ...candidate.setupAssessmentV2.detector.displacement }
+          : null,
+        session: { ...candidate.setupAssessmentV2.detector.session },
+      },
     } : null,
   });
 }
