@@ -211,12 +211,11 @@ async function main(): Promise<void> {
               candidate.validationCloseTimestamp ??
               candidate.marketDataTimestamp ??
               candidate.poi.relatedEvent.breakTimestamp;
-            // Candidate generation is the earliest executable point in this replay.
+            // The replay cursor is the next M15 bar open. runPipeline filters
+            // all timeframes to candles fully closed by this timestamp, so the
+            // candidate is observable at the cursor, not at the prior bar's open.
             // Never let an earlier POI/validation timestamp expose pre-detection ticks.
-            // Candle timestamps are bar-open timestamps. The signal is observable
-            // only after the replay candle closes, so no tick from that candle may
-            // be used for entry or exit evaluation.
-            const detectedTimestamp = input.replayTimestamp + BAR_MS;
+            const detectedTimestamp = input.replayTimestamp;
             const startTimestamp = Math.max(detectedTimestamp, candidateObservationTimestamp + BAR_MS);
             armCaptured.push({
               arm: arm.id, detectedTimestamp, candidate,
