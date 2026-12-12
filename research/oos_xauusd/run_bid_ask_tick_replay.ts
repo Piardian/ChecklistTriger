@@ -246,7 +246,7 @@ async function main(): Promise<void> {
     const result = evaluateBidAskTicks({
       direction: item.candidate.tradeDirection,
       zoneLow: zone.low, zoneHigh: zone.high, startTimestamp: item.startTimestamp,
-      plan, candles15m: candles15m.filter(c => c.timestamp > item.startTimestamp && c.timestamp < item.endTimestamp),
+      plan, candles15m: candles15m.filter(c => c.timestamp >= item.startTimestamp && c.timestamp < item.endTimestamp),
       quotes: item.quotes, requireReaction: true, targetFillPolicy: 'touch_at_limit',
     });
     return {
