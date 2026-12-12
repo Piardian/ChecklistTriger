@@ -123,6 +123,56 @@ describe('Market data outcome tracker', () => {
     expect(result.outcome?.reason.code).toBe('GAP_STOP_LOSS');
   });
 
+  test('explicit false disables tiered trailing even when the environment enables it', () => {
+    const oldValue = process.env.ENABLE_TIERED_TP_TRAILING;
+    process.env.ENABLE_TIERED_TP_TRAILING = 'true';
+    try {
+      const candidate = buildCandidate();
+      const p = buildResearchOutcomePlan(candidate);
+      const result = evaluateOutcome(candidate, [
+        candle(20000, p.entryPrice, p.entryPrice + .1 * p.riskDistance, p.entryPrice - .1 * p.riskDistance, p.entryPrice),
+        candle(920000, p.entryPrice, p.entryPrice + 1.1 * p.riskDistance, p.entryPrice - .2 * p.riskDistance, p.entryPrice + .8 * p.riskDistance),
+        candle(1820000, p.entryPrice, p.entryPrice + .1 * p.riskDistance, p.entryPrice - .1 * p.riskDistance, p.entryPrice),
+        candle(2720000, p.entryPrice, p.entryPrice + .1 * p.riskDistance, p.stopPrice - .1 * p.riskDistance, p.stopPrice),
+      ], {
+        enableTieredTpTrailing: false,
+        enablePartialTp: false,
+        requireReaction: false,
+      });
+      expect(result.outcome?.outcomeType).toBe('STOP_LOSS');
+      expect(result.rrAchieved).toBeCloseTo(-1);
+    } finally {
+      if (oldValue === undefined) delete process.env.ENABLE_TIERED_TP_TRAILING;
+      else process.env.ENABLE_TIERED_TP_TRAILING = oldValue;
+    }
+  });
+
+  test('explicit false disables partial TP even when the environment enables it', () => {
+    const oldPartial = process.env.ENABLE_PARTIAL_TP;
+    const oldTiered = process.env.ENABLE_TIERED_TP_TRAILING;
+    process.env.ENABLE_PARTIAL_TP = 'true';
+    process.env.ENABLE_TIERED_TP_TRAILING = 'false';
+    try {
+      const candidate = buildCandidate();
+      const p = buildResearchOutcomePlan(candidate);
+      const result = evaluateOutcome(candidate, [
+        candle(20000, p.entryPrice, p.entryPrice + .1 * p.riskDistance, p.entryPrice - .1 * p.riskDistance, p.entryPrice),
+        candle(920000, p.entryPrice, p.targetPrice + .1 * p.riskDistance, p.entryPrice - .1 * p.riskDistance, p.targetPrice),
+      ], {
+        enableTieredTpTrailing: false,
+        enablePartialTp: false,
+        requireReaction: false,
+      });
+      expect(result.outcome?.outcomeType).toBe('TAKE_PROFIT');
+      expect(result.rrAchieved).toBeCloseTo(2);
+    } finally {
+      if (oldPartial === undefined) delete process.env.ENABLE_PARTIAL_TP;
+      else process.env.ENABLE_PARTIAL_TP = oldPartial;
+      if (oldTiered === undefined) delete process.env.ENABLE_TIERED_TP_TRAILING;
+      else process.env.ENABLE_TIERED_TP_TRAILING = oldTiered;
+    }
+  });
+
   test('armed breakeven can lose on a gap and is labelled a loss', () => {
     const candidate = buildCandidate();
     const p = buildResearchOutcomePlan(candidate);
