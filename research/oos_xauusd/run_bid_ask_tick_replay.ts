@@ -192,7 +192,7 @@ async function main(): Promise<void> {
   const commonOptions = {
     startedTimestamp: HOLDOUT_START, finishedTimestamp: HOLDOUT_END - 1,
     respectMarketWindow: true, respectKillzone: true, recordEvidence: false,
-    includePricePath: false, outcomeOptions,
+    includePricePath: false, requireClosedCandles: true, outcomeOptions,
   };
 
   const captured: CapturedCandidate[] = [];
