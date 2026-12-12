@@ -1,0 +1,41 @@
+name: XAUUSD Feature Snapshot Research Check
+
+on:
+  push:
+    branches:
+      - research/xauusd-dukascopy-oos-prep
+      - research/xauusd-joint-bypass-oos-v1
+    paths:
+      - 'src/historicalMarketReplay.ts'
+      - 'src/researchFilterBypass.ts'
+      - 'src/signalOutcomeTracker.ts'
+      - 'server/pipeline.ts'
+      - 'tests/researchFilterBypass.test.ts'
+      - 'tests/signalOutcomeTracker.test.ts'
+      - 'tests/historicalMarketReplay.test.ts'
+      - 'research/oos_xauusd/run_signal_replay.ts'
+      - '.github/workflows/xauusd-feature-snapshot.yml'
+      - 'package.json'
+      - 'package-lock.json'
+
+permissions:
+  contents: read
+
+jobs:
+  feature-snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: Historical replay and research bypass regression tests
+        run: npx jest tests/historicalMarketReplay.test.ts tests/signalOutcomeTracker.test.ts tests/researchFilterBypass.test.ts --runInBand
