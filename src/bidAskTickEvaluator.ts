@@ -50,10 +50,11 @@ export function evaluateBidAskTicks(input:BidAskTickEvaluationInput):BidAskTickE
    hasExpirySentinel?'ENTRY_WINDOW_EXPIRED':'NO_EXECUTABLE_ENTRY',
    null,null,null,null,null,evaluatedBars,processedQuotes,rejectedReactionBars);
  }
- // R must be normalized by the risk implied by the actual executable entry fill,
- // not by the midpoint reference used to construct the original plan. A worse
- // ask/bid fill increases realized risk distance; retaining plan.riskDistance
- // would systematically overstate R for adverse fills.
+ // Normalize R by the risk implied by the actual executable entry fill,
+ // not by the midpoint reference used to construct the original plan. The
+ // executable-side limit rule only permits fills at or better than the planned
+ // entry; that changes the realized entry-to-stop distance, so the planned
+ // midpoint riskDistance would misstate the realized R multiple.
  const actualRiskDistance=Math.abs(entryPrice-plan.stopPrice);
  if(!Number.isFinite(actualRiskDistance)||actualRiskDistance<=0)throw new Error('Invalid actual risk distance after BID/ASK entry fill');
  const exitSide=(q:BidAskQuote)=>direction==='long'?q.bid:q.ask;
