@@ -89,6 +89,17 @@ function configureReplayEnvironment(repoRoot: string): void {
   process.env.SYMBOL_QUARANTINE_PATH = path.join(repoRoot, 'config', 'symbol_quarantine.json');
 }
 
+function candidateEvaluationEnd(candles: readonly StoredCandle[], startTimestamp: number): number {
+  const maxRelevantBars = 96 + 96 + 1; // entry window + max hold + expiry sentinel
+  let seen = 0;
+  for (const candle of candles) {
+    if (candle.timestamp <= startTimestamp || [0, 6].includes(new Date(candle.timestamp).getUTCDay())) continue;
+    seen += 1;
+    if (seen >= maxRelevantBars) return Math.min(HOLDOUT_END, candle.timestamp + BAR_MS);
+  }
+  return HOLDOUT_END;
+}
+
 function candidateZone(candidate: NotificationCandidate): { low: number; high: number } {
   return 'high' in candidate.poi
     ? { low: candidate.poi.low, high: candidate.poi.high }
@@ -139,10 +150,15 @@ async function collectQuotes(tickFile: string, candidates: CapturedCandidate[]):
       next += 1;
     }
     active = active.filter(c => c.endTimestamp > timestampMs);
-    for (const candidate of active) {
-      if (timestampMs > candidate.startTimestamp && timestampMs < candidate.endTimestamp) {
-        candidate.quotes.push({ timestampMs, bid, ask });
-        ticksInCandidateWindows += 1;
+    if (active.length > 0) {
+      // Share one immutable quote object across overlapping candidate windows;
+      // each candidate retains only a reference, avoiding repeated object allocation.
+      const quote = { timestampMs, bid, ask };
+      for (const candidate of active) {
+        if (timestampMs > candidate.startTimestamp && timestampMs < candidate.endTimestamp) {
+          candidate.quotes.push(quote);
+          ticksInCandidateWindows += 1;
+        }
       }
     }
   }
@@ -198,7 +214,7 @@ async function main(): Promise<void> {
               arm: arm.id, detectedTimestamp: input.replayTimestamp, candidate,
               key: candidate.signalId ?? candidate.uniqueKey,
               startTimestamp,
-              endTimestamp: Math.min(HOLDOUT_END, startTimestamp + 8 * 24 * 60 * 60_000),
+              endTimestamp: candidateEvaluationEnd(candles15m, startTimestamp),
               quotes: [],
             });
           }
