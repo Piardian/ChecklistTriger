@@ -1,0 +1,27 @@
+name: BID ASK Evaluator Research Validation
+
+on:
+  push:
+    branches: [ "research/xauusd-bid-ask-evaluator-v1" ]
+  pull_request:
+    branches: [ "research/xauusd-four-arm-filter-ablation-v1" ]
+
+jobs:
+  evaluator-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Run BID ASK evaluator tests only
+        run: npx jest src/bidAskTickEvaluator.test.ts --runInBand
+      - name: Build
+        run: npm run build
