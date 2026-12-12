@@ -141,6 +141,9 @@ describe('Historical Market Replay', () => {
       marketRegime: null,
       approachVelocity: null,
     });
+    expect(replay.trades[0].features).not.toHaveProperty('rrAchieved');
+    expect(replay.trades[0].features).not.toHaveProperty('outcomeStatus');
+    expect(replay.trades[0].features).not.toHaveProperty('exitTimestamp');
   });
 
   it('does not invent an outcome when the future dataset ends before the configured evaluation window', () => {
