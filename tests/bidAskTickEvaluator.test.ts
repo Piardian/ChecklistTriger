@@ -1,10 +1,11 @@
 import { evaluateBidAskTicks, BidAskTickEvaluationInput } from '../src/bidAskTickEvaluator';
 const plan={entryPrice:100,stopPrice:98,targetPrice:104,riskDistance:2,entryWindowBars:4,maxHoldBars:2};
 const candle={timestamp:900_000,open:101,high:103,low:99,close:101};
+const shortCandle={timestamp:900_000,open:99.5,high:101.5,low:98.5,close:100};
 const base=(direction:'long'|'short',quotes:BidAskTickEvaluationInput['quotes'],overrides:Partial<BidAskTickEvaluationInput>={}):BidAskTickEvaluationInput=>({
  direction,zoneLow:99,zoneHigh:101,startTimestamp:0,
  plan:direction==='long'?plan:{entryPrice:100,stopPrice:102,targetPrice:96,riskDistance:2,entryWindowBars:4,maxHoldBars:2},
- candles15m:[candle],quotes,requireReaction:false,targetFillPolicy:'touch_at_limit',...overrides,
+ candles15m:[direction==='long'?candle:shortCandle],quotes,requireReaction:false,targetFillPolicy:'touch_at_limit',...overrides,
 });
 describe('evaluateBidAskTicks',()=>{
  test('long entry requires ASK touch, not BID-only touch',()=>{
