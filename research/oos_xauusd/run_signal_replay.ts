@@ -151,9 +151,47 @@ function main(): void {
     unresolved: replay.trades.filter(t => t.outcomeStatus === 'UNRESOLVED').length,
     entryTriggered: replay.trades.filter(t => t.entryTriggeredAt !== null).length,
   };
-  const report = {
+  const featureSnapshots = replay.trades.map(trade => ({
+    signalId: trade.signalId,
+    detectedTimestamp: trade.detectedTimestamp,
+    direction: trade.direction,
+    poiType: trade.poiType,
+    grade: trade.grade,
+    score: trade.score,
+    outcomeStatus: trade.outcomeStatus,
+    entryTriggeredAt: trade.entryTriggeredAt,
+    exitTimestamp: trade.exitTimestamp,
+    rrAchieved: trade.rrAchieved,
+    features: trade.features,
+  }));
+  const featureSnapshotAudit = {
     schemaVersion: 1,
+    snapshotCount: featureSnapshots.length,
+    allSnapshotsVersioned: featureSnapshots.every(snapshot => snapshot.features.snapshotVersion === 1),
+    missingOptionalGroups: {
+      signalQuality: featureSnapshots.filter(snapshot => snapshot.features.signalQuality === null).length,
+      marketRegime: featureSnapshots.filter(snapshot => snapshot.features.marketRegime === null).length,
+      approachVelocity: featureSnapshots.filter(snapshot => snapshot.features.approachVelocity === null).length,
+      setupAssessmentV2: featureSnapshots.filter(snapshot => snapshot.features.setupAssessmentV2 === null).length,
+    },
+    note: 'Null optional groups mean the source candidate did not carry that feature at signal-generation time; no retrospective values are inferred.',
+  };
+  const featureSnapshotPath = path.join(outputDir, 'xauusd_candidate_feature_snapshots.json');
+  fs.writeFileSync(featureSnapshotPath, JSON.stringify({
+    schemaVersion: 1,
+    symbol: SYMBOL,
+    holdoutStartUtc: new Date(HOLDOUT_START).toISOString(),
+    holdoutEndExclusiveUtc: new Date(HOLDOUT_END_EXCLUSIVE).toISOString(),
+    inputManifestSha256: sha256(manifestPath),
+    featureSnapshotAudit,
+    snapshots: featureSnapshots,
+  }, null, 2), 'utf8');
+
+  const report = {
+    schemaVersion: 2,
     status: 'SIGNAL_REPLAY_COMPLETED_NOT_EXECUTION_GRADE',
+    featureSnapshotFile: path.basename(featureSnapshotPath),
+    featureSnapshotAudit,
     symbol: SYMBOL,
     holdout: {
       startInclusiveUtc: new Date(HOLDOUT_START).toISOString(),
