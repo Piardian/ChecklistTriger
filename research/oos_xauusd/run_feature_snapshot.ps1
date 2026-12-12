@@ -6,7 +6,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
-$expectedBranch = "research/xauusd-dukascopy-oos-prep"
+$expectedBranch = "research/xauusd-joint-bypass-oos-v1"
 
 Push-Location $repoRoot
 try {
@@ -42,7 +42,7 @@ try {
     }
 
     $env:GIT_COMMIT = (& git rev-parse HEAD).Trim()
-    Write-Host "Running isolated XAUUSD signal replay and feature snapshot collector..."
+    Write-Host "Running frozen two-arm XAUUSD baseline vs joint-bypass OOS replay..."
     & npx --no-install ts-node research/oos_xauusd/run_signal_replay.ts
     if ($LASTEXITCODE -ne 0) { throw "XAUUSD replay failed with exit code $LASTEXITCODE." }
 
@@ -56,9 +56,12 @@ try {
     $report = Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json
     $snapshots = Get-Content -LiteralPath $snapshotPath -Raw | ConvertFrom-Json
     Write-Host ""
-    Write-Host "FEATURE SNAPSHOT REPLAY COMPLETED"
+    Write-Host "FROZEN TWO-ARM XAUUSD OOS REPLAY COMPLETED"
     Write-Host ("Commit: " + $env:GIT_COMMIT)
-    Write-Host ("Candidates: " + $report.counts.candidates)
+    Write-Host ("Baseline candidates: " + $report.arms[0].summary.candidates)
+    Write-Host ("Joint-bypass candidates: " + $report.arms[1].summary.candidates)
+    Write-Host ("Baseline closed trades: " + $report.arms[0].summary.closed)
+    Write-Host ("Joint-bypass closed trades: " + $report.arms[1].summary.closed)
     Write-Host ("Snapshots: " + $snapshots.featureSnapshotAudit.snapshotCount)
     Write-Host ("All snapshots versioned: " + $snapshots.featureSnapshotAudit.allSnapshotsVersioned)
     Write-Host ("Report: " + $reportPath)
