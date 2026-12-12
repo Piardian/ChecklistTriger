@@ -59,6 +59,8 @@ export interface HistoricalMarketReplayTrade {
   readonly evaluatedCandles: number;
   readonly evaluationStartTimestamp: number | null;
   readonly evaluationEndTimestamp: number | null;
+  /** Research-only, point-in-time feature snapshot captured when the candidate is generated. */
+  readonly features: Readonly<Record<string, unknown>>;
 }
 
 export interface HistoricalMarketReplaySessionMetadata {
@@ -451,6 +453,160 @@ function createReplayTrade(
     evaluatedCandles: outcome.evaluation?.evaluatedCandles ?? 0,
     evaluationStartTimestamp: outcome.evaluation?.evaluationStartTimestamp ?? null,
     evaluationEndTimestamp: outcome.evaluation?.evaluationEndTimestamp ?? null,
+    features: createCandidateFeatureSnapshot(candidate, detectedTimestamp),
+  });
+}
+
+function createCandidateFeatureSnapshot(
+  candidate: NotificationCandidate,
+  detectedTimestamp: number
+): Readonly<Record<string, unknown>> {
+  const zone = candidate.poiType === 'OB'
+    ? { low: candidate.poi.low, high: candidate.poi.high }
+    : { low: candidate.poi.gapLow, high: candidate.poi.gapHigh };
+  const midpoint = (zone.low + zone.high) / 2;
+  const signalTimestamp = candidate.signalContext?.timestamp ?? detectedTimestamp;
+  const poiAgeMs = Math.max(0, signalTimestamp - candidate.poiFormedTimestamp);
+  const utcDate = new Date(detectedTimestamp);
+  const model = candidate.modelState ?? null;
+  const sweep = model?.triggeringSweep ?? null;
+  const bos = model?.triggeringBOS ?? null;
+  const signalQuality = candidate.signalQualityResult ?? null;
+  const regime = candidate.marketRegime ?? null;
+  const approach = candidate.approachVelocity ?? null;
+  const magnet = candidate.liquidityMagnet ?? null;
+  const obstacle = candidate.opposingObstacle ?? null;
+  const inducement = candidate.inducementMagnet ?? null;
+  const externalSweep = candidate.externalSweep4h ?? null;
+
+  return Object.freeze({
+    snapshotVersion: 1,
+    capturedAtUtc: utcDate.toISOString(),
+    detectedTimestamp,
+    sourceSignalTimestamp: signalTimestamp,
+    observationTimestamp: candidate.validationCloseTimestamp ??
+      candidate.marketDataTimestamp ?? signalTimestamp,
+    direction: candidate.tradeDirection,
+    poi: {
+      type: candidate.poiType,
+      timeframe: candidate.poiTimeframe ?? '15m',
+      low: zone.low,
+      high: zone.high,
+      width: zone.high - zone.low,
+      midpoint,
+      formedTimestamp: candidate.poiFormedTimestamp,
+      ageMs: poiAgeMs,
+      age15mBars: Math.floor(poiAgeMs / (15 * 60 * 1000)),
+      currentPrice: candidate.currentPrice,
+      distanceFromCurrentPrice: Math.abs(candidate.currentPrice - midpoint),
+      testCount: candidate.poiTestCount,
+    },
+    higherTimeframe: {
+      bias4H: candidate.bias4H,
+      bias1H: candidate.bias1H,
+      pd4H: candidate.pd4H,
+      pd1H: candidate.pd1H,
+      pd15M: candidate.pd15M ?? null,
+    },
+    grade: {
+      label: candidate.gradeResult.grade,
+      totalScore: candidate.gradeResult.totalScore,
+      entryAllowed: candidate.gradeResult.entryAllowed,
+      breakdown: { ...candidate.gradeResult.breakdown },
+      blockReasons: [...candidate.gradeResult.blockReasons],
+      poiIntegrity: candidate.gradeResult.poiIntegrity ?? null,
+      rulebookVersion: candidate.gradeResult.rulebookVersion ?? null,
+    },
+    structure: {
+      eventType: candidate.poi.relatedEvent.type,
+      eventDirection: candidate.poi.relatedEvent.direction,
+      breakTimestamp: candidate.poi.relatedEvent.breakTimestamp,
+      breakCandleIndex: candidate.poi.relatedEvent.breakCandleIndex,
+      model: model?.model ?? null,
+      modelRegime: model?.regime ?? null,
+      triggeringSweep: sweep ? {
+        type: sweep.type,
+        timestamp: sweep.timestamp,
+        candleIndex: sweep.candleIndex,
+      } : null,
+      triggeringBOS: bos ? {
+        type: bos.type,
+        direction: bos.direction,
+        breakTimestamp: bos.breakTimestamp,
+        breakCandleIndex: bos.breakCandleIndex,
+      } : null,
+    },
+    marketRegime: regime ? {
+      regime: regime.regime,
+      expansionDirection: regime.expansionDirection,
+      atrExpansionRatio: regime.atrExpansionRatio,
+      netImpulseAtrMultiple: regime.netImpulseAtrMultiple,
+      consecutiveImpulseBars: regime.consecutiveImpulseBars,
+      reasons: [...regime.reasons],
+    } : null,
+    approachVelocity: approach ? {
+      deltaPips: approach.deltaPips,
+      atrMultiple: approach.atrMultiple,
+      isHighKineticEnergy: approach.isHighKineticEnergy,
+    } : null,
+    signalQuality: signalQuality ? {
+      version: signalQuality.version,
+      score: signalQuality.score,
+      confidence: signalQuality.confidence,
+      status: signalQuality.status,
+      metrics: { ...signalQuality.metrics },
+      marketContext: { ...signalQuality.marketContext },
+      reasonCodes: signalQuality.reasons.map(reason => reason.code),
+      warningCodes: signalQuality.warnings.map(reason => reason.code),
+    } : null,
+    liquidity: {
+      magnet: magnet ? {
+        type: magnet.type,
+        priceLevel: magnet.priceLevel,
+        pointsCount: magnet.pointsCount,
+        distancePips: magnet.distancePips,
+        isActive: magnet.isActive,
+        status: magnet.status,
+        firstTakenAt: magnet.firstTakenAt,
+      } : null,
+      inducementMagnet: inducement ? {
+        type: inducement.type,
+        priceLevel: inducement.priceLevel,
+        pointsCount: inducement.pointsCount,
+        distancePips: inducement.distancePips,
+        isActive: inducement.isActive,
+        status: inducement.status,
+        firstTakenAt: inducement.firstTakenAt,
+      } : null,
+      opposingObstacle: obstacle ? {
+        hasObstacle: obstacle.hasObstacle,
+        obstacleType: obstacle.obstacleType,
+        timeframe: obstacle.timeframe,
+        level: obstacle.level,
+        distancePips: obstacle.distancePips,
+        lifecycle: obstacle.lifecycle ?? null,
+        firstMitigationAt: obstacle.firstMitigationAt ?? null,
+        invalidatedAt: obstacle.invalidatedAt ?? null,
+      } : null,
+    },
+    externalSweep4H: externalSweep ? {
+      type: externalSweep.type,
+      timestamp: externalSweep.timestamp,
+      candleIndex: externalSweep.candleIndex,
+    } : null,
+    timing: {
+      utcHour: utcDate.getUTCHours(),
+      utcDayOfWeek: utcDate.getUTCDay(),
+      admissionProfile: candidate.admissionProfile ?? null,
+      admissionRulebookVersion: candidate.admissionRulebookVersion ?? null,
+      allowTrendContinuationPD: candidate.allowTrendContinuationPD ?? null,
+      atr15mPips: candidate.atr15mPips ?? null,
+    },
+    setupAssessmentV2: candidate.setupAssessmentV2 ? {
+      status: candidate.setupAssessmentV2.status,
+      score: candidate.setupAssessmentV2.score,
+      confidence: candidate.setupAssessmentV2.confidence,
+    } : null,
   });
 }
 
