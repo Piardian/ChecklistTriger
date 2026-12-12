@@ -43,6 +43,13 @@ export function evaluateBidAskTicks(input:BidAskTickEvaluationInput):BidAskTickE
  if(!entry||entryPrice===null){const expired=evaluatedBars>=plan.entryWindowBars;return makeResult(expired?'COMPLETED':'WAITING_ENTRY',expired?'ENTRY_WINDOW_EXPIRED':'NO_EXECUTABLE_ENTRY',null,null,null,null,null,evaluatedBars,processedQuotes,rejectedReactionBars);}
  const exitSide=(q:BidAskQuote)=>direction==='long'?q.bid:q.ask;
  const calcR=(price:number)=>(direction==='long'?price-entryPrice!:entryPrice!-price)/plan.riskDistance;
+ // The entry quote itself contains both sides of the market. Check the executable
+ // exit side immediately so an unusually wide spread cannot create a free fill.
+ const entryExitSide=direction==='long'?entry.bid:entry.ask;
+ if(direction==='long'?entryExitSide<=plan.stopPrice:entryExitSide>=plan.stopPrice)
+  return makeResult('COMPLETED','IMMEDIATE_SPREAD_STOP_AT_ENTRY',entry,entryPrice,entry,entryExitSide,(direction==='long'?entryExitSide-entryPrice:entryPrice-entryExitSide)/plan.riskDistance,evaluatedBars,processedQuotes,rejectedReactionBars);
+ if(direction==='long'?entryExitSide>=plan.targetPrice:entryExitSide<=plan.targetPrice)
+  return makeResult('COMPLETED','TARGET_TOUCH_LIMIT_PROXY',entry,entryPrice,entry,plan.targetPrice,(direction==='long'?plan.targetPrice-entryPrice:entryPrice-plan.targetPrice)/plan.riskDistance,evaluatedBars,processedQuotes,rejectedReactionBars);
  // Process the remainder of the entry bar first, then subsequent M15 bars.
  // A single forward-only quote cursor keeps runtime O(number of bars + number of quotes).
  let cursor=entryQuoteIndex+1,quoteCount=processedQuotes;
@@ -55,7 +62,7 @@ export function evaluateBidAskTicks(input:BidAskTickEvaluationInput):BidAskTickE
    if(direction==='long'?px<=plan.stopPrice:px>=plan.stopPrice)return makeResult('COMPLETED','STOP_MARKET_FIRST_EXECUTABLE_QUOTE',entry,entryPrice,q,px,calcR(px),evaluatedBars,quoteCount,rejectedReactionBars);
    if(direction==='long'?px>=plan.targetPrice:px<=plan.targetPrice)return makeResult('COMPLETED','TARGET_TOUCH_LIMIT_PROXY',entry,entryPrice,q,plan.targetPrice,calcR(plan.targetPrice),evaluatedBars,quoteCount,rejectedReactionBars);
   }
-  if(allowHoldExpiry&&lastInBar&&lastPx!==null)return makeResult('COMPLETED','MAX_HOLD_MARK_TO_LAST_EXECUTABLE_QUOTE',entry,entryPrice,lastInBar,lastPx,calcR(lastPx),evaluatedBars,quoteCount,rejectedReactionBars);
+  if(allowHoldExpiry){if(lastInBar&&lastPx!==null)return makeResult('COMPLETED','MAX_HOLD_MARK_TO_LAST_EXECUTABLE_QUOTE',entry,entryPrice,lastInBar,lastPx,calcR(lastPx),evaluatedBars,quoteCount,rejectedReactionBars);return makeResult('OPEN','MAX_HOLD_REACHED_WITHOUT_EXECUTABLE_QUOTE',entry,entryPrice,null,null,null,evaluatedBars,quoteCount,rejectedReactionBars);}
   return null;
  };
  const entryBar=bars[entryBar];
