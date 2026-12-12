@@ -47,3 +47,21 @@ No missing bars are synthesized. Gaps must be reviewed against market closures a
 ## Current status
 
 Preparation utility only. No raw ticks have been downloaded by this repository action, no candles have been built, and no OOS replay or positive-edge claim has been made.
+
+## Isolated signal replay
+
+After copying the prepared JSON files into `xauusd_oos/`, run the replay from the repository root:
+
+```powershell
+npx ts-node research/oos_xauusd/run_signal_replay.ts
+```
+
+The runner loads the repository `.env` (without printing secrets), freezes the holdout to 2026-10-11 00:00 UTC through 2026-12-12 00:00 UTC, and uses the existing `runHistoricalMarketReplay` + `runPipeline` signal-generation path. It requires at least 50 pre-holdout H1 and H4 bars. The first M15 bar is allowed to occur up to 24 hours after the holdout boundary because the boundary is a Sunday market closure.
+
+Output:
+- `xauusd_oos/replay_run/xauusd_signal_replay_report.json`
+- Incidental pipeline files, if any, are confined to `xauusd_oos/replay_run/data/`.
+
+The runner sets `IS_REPLAY=true`, disables telemetry and the research ledger, and does not write signal/outcome evidence. It does not edit live data, production strategy code, Telegram, or broker connections. The report includes input hashes, replay configuration, environment-flag values (not secrets), candidate/entry/outcome counts, and limitations.
+
+**Interpretation warning:** this is the signal-generation and existing midpoint-OHLC outcome stage only. It is not an execution-grade result: the current outcome engine does not consume the bid/ask OHLC fields, cannot reconstruct tick chronology, and does not apply broker commission or slippage. The historical replay store also does not reconstruct actual live notification cooldown events. Do not use its win rate or R results as proof of positive expectancy.
