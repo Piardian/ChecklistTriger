@@ -17,7 +17,7 @@ The earlier 11 Oct–4 Dec summary is not sufficient for the frozen 60+ day gate
 Install/use the current `dukascopy-node` CLI in a dedicated data-preparation directory. Check its CLI help/version first, then download XAUUSD ticks for the warm-up plus holdout range as CSV with cache/resume enabled and conservative batch pacing. The documented CLI pattern is:
 
 ```powershell
-npx dukascopy-node -i xauusd -from 2026-09-20 -to 2026-12-12 -t tick -f csv --batch-size 5 --batch-pause 2000 --retries 3 --cache
+npx dukascopy-node -i xauusd -from 2026-09-20 -to 2026-12-12 -t tick -f csv -dir .\\raw_ticks --batch-size 5 --batch-pause 2000 --retries 3 --cache
 ```
 
 Confirm the actual output directory and CSV header from a one-day pilot before launching the full range. The CLI docs state ticks contain millisecond UTC timestamps, bid, ask, and side volumes; a long range is large and is split into hourly requests. Do not infer completeness from a summary count alone.
