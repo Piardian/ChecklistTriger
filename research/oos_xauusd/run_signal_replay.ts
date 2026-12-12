@@ -43,6 +43,8 @@ function readCandles(filePath: string, timeframe: string): StoredCandle[] {
 
 function envSnapshot(): Record<string, string> {
   const keys = [
+    'IS_REPLAY',
+    'ENABLE_RESEARCH_LEDGER',
     'ENABLE_KILLZONE',
     'ENABLE_BROAD_KILLZONE',
     'ENABLE_ASIAN_SESSION_SHIELD',
@@ -193,6 +195,11 @@ function main(): void {
   dotenv.config({ path: path.join(repoRoot, '.env') });
   process.env.IS_REPLAY = 'true';
   process.env.ENABLE_TELEMETRY = 'false';
+  process.env.ENABLE_KILLZONE = 'true';
+  process.env.ENABLE_PVP_KILLZONE_BYPASS = 'false';
+  process.env.ENABLE_ASIAN_SESSION_SHIELD = 'false';
+  process.env.ENABLE_BROAD_KILLZONE = 'false';
+  process.env.ENABLE_EXPANSION_EXTERNAL_SWEEP_MODE = 'true';
   process.env.ENABLE_RESEARCH_LEDGER = 'false';
   process.env.SYMBOL_QUARANTINE_PATH = path.join(repoRoot, 'config', 'symbol_quarantine.json');
   if (process.env.SYMBOL_QUARANTINE_ENABLED === undefined) process.env.SYMBOL_QUARANTINE_ENABLED = 'true';
