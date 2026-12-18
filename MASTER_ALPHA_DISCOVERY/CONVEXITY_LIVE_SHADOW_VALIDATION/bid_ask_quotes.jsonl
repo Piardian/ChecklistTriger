@@ -4048,3 +4048,129 @@
 {"ts_utc": "2026-12-18T17:10:42.646117+00:00", "symbol": "USDCAD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
 {"ts_utc": "2026-12-18T17:10:42.646117+00:00", "symbol": "USDJPY", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
 {"ts_utc": "2026-12-18T17:10:42.646117+00:00", "symbol": "XAUUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T17:25:43.037588+00:00", "symbol": "BTCUSD", "bid": 45347.77, "ask": 45347.78, "mid": 45347.775, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T17:25:43.037588+00:00", "symbol": "ETHUSD", "bid": 1487.63, "ask": 1487.72, "mid": 1487.675, "spread": 0.09, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T17:25:43.037588+00:00", "symbol": "EURUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T17:25:43.037588+00:00", "symbol": "GBPUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T17:25:43.037588+00:00", "symbol": "LTCUSD", "bid": 41.268, "ask": 41.29, "mid": 41.279, "spread": 0.022, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T17:25:43.037588+00:00", "symbol": "SOLUSD", "bid": 56.8, "ask": 56.81, "mid": 56.805, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T17:25:43.037588+00:00", "symbol": "USDCAD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T17:25:43.037588+00:00", "symbol": "USDJPY", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T17:25:43.037588+00:00", "symbol": "XAUUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T17:31:03.151134+00:00", "symbol": "BTCUSD", "bid": 45262.67, "ask": 45262.68, "mid": 45262.675, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T17:31:03.151134+00:00", "symbol": "ETHUSD", "bid": 1485.18, "ask": 1485.36, "mid": 1485.27, "spread": 0.18, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T17:31:03.151134+00:00", "symbol": "EURUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T17:31:03.151134+00:00", "symbol": "GBPUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T17:31:03.151134+00:00", "symbol": "LTCUSD", "bid": 41.212, "ask": 41.235, "mid": 41.2235, "spread": 0.023, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T17:31:03.151134+00:00", "symbol": "SOLUSD", "bid": 56.77, "ask": 56.78, "mid": 56.775, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T17:31:03.151134+00:00", "symbol": "USDCAD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T17:31:03.151134+00:00", "symbol": "USDJPY", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T17:31:03.151134+00:00", "symbol": "XAUUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T17:46:03.561543+00:00", "symbol": "BTCUSD", "bid": 45614.14, "ask": 45614.15, "mid": 45614.145, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T17:46:03.561543+00:00", "symbol": "ETHUSD", "bid": 1494.84, "ask": 1494.99, "mid": 1494.915, "spread": 0.15, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T17:46:03.561543+00:00", "symbol": "EURUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T17:46:03.561543+00:00", "symbol": "GBPUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T17:46:03.561543+00:00", "symbol": "LTCUSD", "bid": 41.041, "ask": 41.059, "mid": 41.05, "spread": 0.018, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T17:46:03.561543+00:00", "symbol": "SOLUSD", "bid": 57.31, "ask": 57.32, "mid": 57.315, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T17:46:03.561543+00:00", "symbol": "USDCAD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T17:46:03.561543+00:00", "symbol": "USDJPY", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T17:46:03.561543+00:00", "symbol": "XAUUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:01:04.030859+00:00", "symbol": "BTCUSD", "bid": 45619.07, "ask": 45619.08, "mid": 45619.075, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T18:01:04.030859+00:00", "symbol": "ETHUSD", "bid": 1496.41, "ask": 1496.42, "mid": 1496.415, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T18:01:04.030859+00:00", "symbol": "EURUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:01:04.030859+00:00", "symbol": "GBPUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:01:04.030859+00:00", "symbol": "LTCUSD", "bid": 40.96, "ask": 40.986, "mid": 40.973, "spread": 0.026, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T18:01:04.030859+00:00", "symbol": "SOLUSD", "bid": 57.38, "ask": 57.39, "mid": 57.385, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T18:01:04.030859+00:00", "symbol": "USDCAD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:01:04.030859+00:00", "symbol": "USDJPY", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:01:04.030859+00:00", "symbol": "XAUUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:16:04.448825+00:00", "symbol": "BTCUSD", "bid": 45788.33, "ask": 45788.34, "mid": 45788.335, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T18:16:04.448825+00:00", "symbol": "ETHUSD", "bid": 1501.41, "ask": 1501.6, "mid": 1501.505, "spread": 0.19, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T18:16:04.448825+00:00", "symbol": "EURUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:16:04.448825+00:00", "symbol": "GBPUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:16:04.448825+00:00", "symbol": "LTCUSD", "bid": 41.038, "ask": 41.059, "mid": 41.0485, "spread": 0.021, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T18:16:04.448825+00:00", "symbol": "SOLUSD", "bid": 57.47, "ask": 57.49, "mid": 57.48, "spread": 0.02, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T18:16:04.448825+00:00", "symbol": "USDCAD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:16:04.448825+00:00", "symbol": "USDJPY", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:16:04.448825+00:00", "symbol": "XAUUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:31:04.917747+00:00", "symbol": "BTCUSD", "bid": 45914.52, "ask": 45914.53, "mid": 45914.525, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T18:31:04.917747+00:00", "symbol": "ETHUSD", "bid": 1505.43, "ask": 1505.53, "mid": 1505.48, "spread": 0.1, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T18:31:04.917747+00:00", "symbol": "EURUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:31:04.917747+00:00", "symbol": "GBPUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:31:04.917747+00:00", "symbol": "LTCUSD", "bid": 41.388, "ask": 41.408, "mid": 41.398, "spread": 0.02, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T18:31:04.917747+00:00", "symbol": "SOLUSD", "bid": 57.75, "ask": 57.77, "mid": 57.76, "spread": 0.02, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T18:31:04.917747+00:00", "symbol": "USDCAD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:31:04.917747+00:00", "symbol": "USDJPY", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:31:04.917747+00:00", "symbol": "XAUUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:46:05.405622+00:00", "symbol": "BTCUSD", "bid": 45860.64, "ask": 45860.65, "mid": 45860.645, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T18:46:05.405622+00:00", "symbol": "ETHUSD", "bid": 1505.41, "ask": 1505.53, "mid": 1505.47, "spread": 0.12, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T18:46:05.405622+00:00", "symbol": "EURUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:46:05.405622+00:00", "symbol": "GBPUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:46:05.405622+00:00", "symbol": "LTCUSD", "bid": 41.537, "ask": 41.559, "mid": 41.548, "spread": 0.022, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T18:46:05.405622+00:00", "symbol": "SOLUSD", "bid": 57.88, "ask": 57.89, "mid": 57.885, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T18:46:05.405622+00:00", "symbol": "USDCAD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:46:05.405622+00:00", "symbol": "USDJPY", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T18:46:05.405622+00:00", "symbol": "XAUUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:14:04.998343+00:00", "symbol": "BTCUSD", "bid": 45747.57, "ask": 45747.58, "mid": 45747.575, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T19:14:04.998343+00:00", "symbol": "ETHUSD", "bid": 1499.93, "ask": 1500.09, "mid": 1500.01, "spread": 0.16, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T19:14:04.998343+00:00", "symbol": "EURUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:14:04.998343+00:00", "symbol": "GBPUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:14:04.998343+00:00", "symbol": "LTCUSD", "bid": 41.501, "ask": 41.526, "mid": 41.5135, "spread": 0.025, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T19:14:04.998343+00:00", "symbol": "SOLUSD", "bid": 57.94, "ask": 57.95, "mid": 57.945, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T19:14:04.998343+00:00", "symbol": "USDCAD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:14:04.998343+00:00", "symbol": "USDJPY", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:14:04.998343+00:00", "symbol": "XAUUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:22:49.876623+00:00", "symbol": "BTCUSD", "bid": 45690.65, "ask": 45690.66, "mid": 45690.655, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T19:22:49.876623+00:00", "symbol": "ETHUSD", "bid": 1496.16, "ask": 1496.17, "mid": 1496.165, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T19:22:49.876623+00:00", "symbol": "EURUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:22:49.876623+00:00", "symbol": "GBPUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:22:49.876623+00:00", "symbol": "LTCUSD", "bid": 41.363, "ask": 41.386, "mid": 41.3745, "spread": 0.023, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T19:22:49.876623+00:00", "symbol": "SOLUSD", "bid": 57.65, "ask": 57.66, "mid": 57.655, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T19:22:49.876623+00:00", "symbol": "USDCAD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:22:49.876623+00:00", "symbol": "USDJPY", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:22:49.876623+00:00", "symbol": "XAUUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:41:23.320350+00:00", "symbol": "BTCUSD", "bid": 45712.85, "ask": 45712.86, "mid": 45712.855, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T19:41:23.320350+00:00", "symbol": "ETHUSD", "bid": 1501.79, "ask": 1501.8, "mid": 1501.795, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T19:41:23.320350+00:00", "symbol": "EURUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:41:23.320350+00:00", "symbol": "GBPUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:41:23.320350+00:00", "symbol": "LTCUSD", "bid": 41.445, "ask": 41.466, "mid": 41.4555, "spread": 0.021, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T19:41:23.320350+00:00", "symbol": "SOLUSD", "bid": 57.91, "ask": 57.92, "mid": 57.915, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T19:41:23.320350+00:00", "symbol": "USDCAD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:41:23.320350+00:00", "symbol": "USDJPY", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:41:23.320350+00:00", "symbol": "XAUUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:56:23.922966+00:00", "symbol": "BTCUSD", "bid": 45523.8, "ask": 45523.81, "mid": 45523.805, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T19:56:23.922966+00:00", "symbol": "ETHUSD", "bid": 1494.79, "ask": 1494.91, "mid": 1494.85, "spread": 0.12, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T19:56:23.922966+00:00", "symbol": "EURUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:56:23.922966+00:00", "symbol": "GBPUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:56:23.922966+00:00", "symbol": "LTCUSD", "bid": 41.473, "ask": 41.508, "mid": 41.4905, "spread": 0.035, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T19:56:23.922966+00:00", "symbol": "SOLUSD", "bid": 57.49, "ask": 57.5, "mid": 57.495, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T19:56:23.922966+00:00", "symbol": "USDCAD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:56:23.922966+00:00", "symbol": "USDJPY", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T19:56:23.922966+00:00", "symbol": "XAUUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T20:11:24.759443+00:00", "symbol": "BTCUSD", "bid": 45614.85, "ask": 45614.86, "mid": 45614.855, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T20:11:24.759443+00:00", "symbol": "ETHUSD", "bid": 1496.68, "ask": 1496.72, "mid": 1496.7, "spread": 0.04, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T20:11:24.759443+00:00", "symbol": "EURUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T20:11:24.759443+00:00", "symbol": "GBPUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T20:11:24.759443+00:00", "symbol": "LTCUSD", "bid": 41.673, "ask": 41.694, "mid": 41.6835, "spread": 0.021, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T20:11:24.759443+00:00", "symbol": "SOLUSD", "bid": 57.47, "ask": 57.48, "mid": 57.475, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T20:11:24.759443+00:00", "symbol": "USDCAD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T20:11:24.759443+00:00", "symbol": "USDJPY", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T20:11:24.759443+00:00", "symbol": "XAUUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T20:26:25.058924+00:00", "symbol": "BTCUSD", "bid": 45607.21, "ask": 45607.22, "mid": 45607.215, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T20:26:25.058924+00:00", "symbol": "ETHUSD", "bid": 1497.79, "ask": 1497.92, "mid": 1497.855, "spread": 0.13, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T20:26:25.058924+00:00", "symbol": "EURUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T20:26:25.058924+00:00", "symbol": "GBPUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T20:26:25.058924+00:00", "symbol": "LTCUSD", "bid": 41.741, "ask": 41.776, "mid": 41.7585, "spread": 0.035, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T20:26:25.058924+00:00", "symbol": "SOLUSD", "bid": 57.41, "ask": 57.42, "mid": 57.415, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T20:26:25.058924+00:00", "symbol": "USDCAD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T20:26:25.058924+00:00", "symbol": "USDJPY", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T20:26:25.058924+00:00", "symbol": "XAUUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T20:41:25.514132+00:00", "symbol": "BTCUSD", "bid": 45549.67, "ask": 45549.68, "mid": 45549.675, "spread": 0.01, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T20:41:25.514132+00:00", "symbol": "ETHUSD", "bid": 1495.82, "ask": 1495.94, "mid": 1495.88, "spread": 0.12, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T20:41:25.514132+00:00", "symbol": "EURUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T20:41:25.514132+00:00", "symbol": "GBPUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T20:41:25.514132+00:00", "symbol": "LTCUSD", "bid": 41.621, "ask": 41.643, "mid": 41.632, "spread": 0.022, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T20:41:25.514132+00:00", "symbol": "SOLUSD", "bid": 57.31, "ask": 57.33, "mid": 57.32, "spread": 0.02, "provider": "coinbase_public"}
+{"ts_utc": "2026-12-18T20:41:25.514132+00:00", "symbol": "USDCAD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T20:41:25.514132+00:00", "symbol": "USDJPY", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
+{"ts_utc": "2026-12-18T20:41:25.514132+00:00", "symbol": "XAUUSD", "status": "BID_ASK_UNAVAILABLE", "reason": "NO_PUBLIC_FX_FEED"}
