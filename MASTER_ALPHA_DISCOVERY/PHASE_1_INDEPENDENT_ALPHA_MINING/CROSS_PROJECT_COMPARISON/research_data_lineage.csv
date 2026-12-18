@@ -1,0 +1,4 @@
+project,data_source
+ChecklistTrigger,replay_1year OHLCV (9 symbols)
+Begonya_SMC,"user_shadow_ledger.jsonl (37), m1_confirmation_outcomes.jsonl (8), outcome-evidence.jsonl (147)"
+Convexity,replay_1year 4H resampled to causal D1 (9 symbols)

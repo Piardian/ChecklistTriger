@@ -30,6 +30,8 @@ import type { SignalDeliveryQueue } from './signalDeliveryQueue';
 import { evaluateKillzoneFilter } from './killzone';
 import { SetupFamilyGuard } from './setupFamilyGuard';
 import { ActivePoiWatchlist } from './activePoiWatchlist';
+import { UserShadowPortfolioTracker } from './userShadowPortfolioTracker';
+import { NewsGuard } from './newsGuard';
 
 const signalIntelligenceSnapshotWriter = new FileSignalIntelligenceSnapshotWriter();
 const signalRepository = new InMemorySignalRepository();
@@ -128,6 +130,19 @@ export async function pollAndProcess(
             if (!familyCheck.allowed) {
               console.log(`[Signal: ${signalId}] Suppressed by SetupFamilyGuard: ${familyCheck.reason}`);
               continue;
+            }
+
+            const newsFreeze = NewsGuard.getInstance().checkNewsFreeze(symbol);
+            if (newsFreeze.isFrozen) {
+              console.log(`[Signal: ${signalId}] Suppressed by NewsGuard: ${newsFreeze.reason}`);
+              clearCandidatePending(notifiedStore, candidate);
+              continue;
+            }
+
+            try {
+              UserShadowPortfolioTracker.getInstance().registerCandidate(candidate);
+            } catch (shadowErr) {
+              console.warn(`[UserShadowPortfolioTracker] Registration failed for ${signalId}:`, shadowErr);
             }
 
             let pendingTransferredToQueue = false;

@@ -1,0 +1,3 @@
+variant,n,net_R,exp,pf,wr,max_dd,ci_low,ci_high,p_val,p_holm_5_variants
+CONV_D1_BASE_DC20_ATR2,105,29.9,0.2847,1.88,0.4476,6.97,0.0125,0.5558,0.022,0.11
+CONV_D1_EMA200_ON,80,31.06,0.3882,2.4545,0.5125,5.76,0.0639,0.7836,0.004,0.02

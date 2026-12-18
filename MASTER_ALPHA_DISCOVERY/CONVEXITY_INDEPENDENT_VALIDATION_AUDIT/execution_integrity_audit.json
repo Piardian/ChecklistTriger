@@ -1,0 +1,7 @@
+{
+  "donchian_shift_1": true,
+  "next_bar_open_entry": true,
+  "sl_first_conservative": true,
+  "bid_ask_available": false,
+  "cost_model": "OHLCV_FIXED_COST_PROXY"
+}

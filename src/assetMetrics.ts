@@ -13,7 +13,20 @@ export interface DistanceInfo {
 
 export function detectAssetClass(symbol: string): AssetClass {
   const upper = symbol.toUpperCase();
-  if (upper.startsWith('BTC') || upper.startsWith('ETH') || upper.startsWith('LTC') || upper.startsWith('SOL')) {
+  if (
+    upper.startsWith('BTC') ||
+    upper.startsWith('ETH') ||
+    upper.startsWith('LTC') ||
+    upper.startsWith('SOL') ||
+    upper.startsWith('AVAX') ||
+    upper.startsWith('LINK') ||
+    upper.startsWith('XRP') ||
+    upper.startsWith('ADA') ||
+    upper.startsWith('NEAR') ||
+    upper.startsWith('SUI') ||
+    upper.startsWith('DOGE') ||
+    upper.startsWith('DOT')
+  ) {
     return 'CRYPTO';
   }
   if (upper.startsWith('XAU') || upper.startsWith('XAG') || upper.startsWith('OIL') || upper.startsWith('WTI') || upper.startsWith('BRENT')) {
@@ -36,7 +49,22 @@ export function getPipSize(symbol: string): number {
     case 'FOREX_JPY':
       return 0.01;
     case 'CRYPTO':
-      if (symbol.toUpperCase().startsWith('LTC') || symbol.toUpperCase().startsWith('SOL')) {
+      if (
+        symbol.toUpperCase().startsWith('XRP') ||
+        symbol.toUpperCase().startsWith('ADA') ||
+        symbol.toUpperCase().startsWith('DOGE')
+      ) {
+        return 0.0001;
+      }
+      if (
+        symbol.toUpperCase().startsWith('LTC') ||
+        symbol.toUpperCase().startsWith('SOL') ||
+        symbol.toUpperCase().startsWith('AVAX') ||
+        symbol.toUpperCase().startsWith('LINK') ||
+        symbol.toUpperCase().startsWith('DOT') ||
+        symbol.toUpperCase().startsWith('NEAR') ||
+        symbol.toUpperCase().startsWith('SUI')
+      ) {
         return 0.01;
       }
       return 1.0;
@@ -284,5 +312,18 @@ export function getEstimatedSpreadPips(symbol: string): number {
   if (upper.startsWith('BTC')) return 1.0;
   if (upper.startsWith('ETH') || upper.startsWith('SOL') || upper.startsWith('LTC')) return 0.2;
   return 1.2;
+}
+
+/**
+ * Checks if the given timestamp falls into the midnight rollover spread spike window.
+ * Window: 20:50 UTC to 22:15 UTC (23:50 to 01:15 TSİ / Turkey Time).
+ */
+export function isRolloverSpreadWindow(timestampMs?: number): boolean {
+  if (timestampMs === undefined || !Number.isFinite(timestampMs)) {
+    return false;
+  }
+  const d = new Date(timestampMs);
+  const totalUtcMinutes = d.getUTCHours() * 60 + d.getUTCMinutes();
+  return totalUtcMinutes >= 1250 && totalUtcMinutes <= 1335;
 }
 

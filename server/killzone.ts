@@ -57,12 +57,20 @@ export function isWithinKillzone(now: Date = new Date()): { active: boolean; rea
   const slot2Start = 15 * 60 + 30;
   const slot2End = 18 * 60 + 30;
 
+  // Broad Active Institutional Session: 10:00 - 20:00 TRT (London Open to NY Late Session)
+  const broadStart = 10 * 60;
+  const broadEnd = 20 * 60;
+
   if (currentMinutes >= slot1Start && currentMinutes <= slot1End) {
     return { active: true, reason: 'slot1_10_13' };
   }
 
   if (currentMinutes >= slot2Start && currentMinutes <= slot2End) {
     return { active: true, reason: 'slot2_1530_1830' };
+  }
+
+  if (process.env.ENABLE_BROAD_KILLZONE === 'true' && currentMinutes >= broadStart && currentMinutes <= broadEnd) {
+    return { active: true, reason: 'extended_session_10_20' };
   }
 
   return { active: false, reason: 'outside_trading_hours' };
@@ -94,7 +102,7 @@ export function evaluateKillzoneFilter(
     symbol = nowOrSymbol;
   }
 
-  // Asya Seansı Kalkanı (00:00 - 09:00 TSİ Gece/Düşük Likidite Koruması)
+  // Asya Seansı Kalkanı (00:00 - 09:00 TSİ Gece/Düşük Likidite Koruması - Forex, Emtia & Kripto)
   if (process.env.ENABLE_ASIAN_SESSION_SHIELD === 'true') {
     if (isAsianSessionShieldActive(now)) {
       return {
@@ -143,7 +151,20 @@ export function evaluateKillzoneFilter(
 export function isCryptoSymbol(symbol?: string): boolean {
   if (!symbol) return false;
   const s = symbol.toUpperCase();
-  return s.includes('BTC') || s.includes('ETH') || s.includes('SOL') || s.includes('LTC');
+  return (
+    s.includes('BTC') ||
+    s.includes('ETH') ||
+    s.includes('SOL') ||
+    s.includes('LTC') ||
+    s.includes('AVAX') ||
+    s.includes('LINK') ||
+    s.includes('XRP') ||
+    s.includes('ADA') ||
+    s.includes('NEAR') ||
+    s.includes('SUI') ||
+    s.includes('DOGE') ||
+    s.includes('DOT')
+  );
 }
 
 /**

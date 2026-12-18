@@ -73,6 +73,19 @@ export const SETUP_QUALITY_RULES: readonly QualityRule[] = [
       (detector.direction === 'short' && detector.htfBias.fourHour === 'bullish'),
   },
   {
+    id: 'HTF_1H_DIRECTION_CONFLICT',
+    category: 'HardReject',
+    severity: 'High',
+    message: '1H bias conflicts with the proposed trade direction in continuation model.',
+    recommendation: 'Reject continuation setups when 1H trend opposes trade direction without sweep confirmation.',
+    condition: ({ detector }) => {
+      const isOpposite =
+        (detector.direction === 'long' && detector.htfBias.oneHour === 'bearish') ||
+        (detector.direction === 'short' && detector.htfBias.oneHour === 'bullish');
+      return isOpposite && (!detector.sweep.present || detector.structure.eventType === 'BOS');
+    },
+  },
+  {
     id: 'CRITICAL_CONTEXT_UNAVAILABLE',
     category: 'HardReject',
     severity: 'High',

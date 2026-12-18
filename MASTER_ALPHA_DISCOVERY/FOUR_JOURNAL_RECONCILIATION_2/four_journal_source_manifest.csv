@@ -1,0 +1,5 @@
+source_id,project,journal_type,path,raw_count,completed_trades,status
+CT_MANUAL,ChecklistTrigger,MANUAL,docs/SMC_JOURNAL.md,139,49,VERIFIED_CT_OWNERSHIP
+CT_SHADOW,ChecklistTrigger,SHADOW_1M,data/shadow_cohort_ledger.json + shadow_completed_outcomes.jsonl,34597,7,VERIFIED_0_COMPLETED_IN_LEDGER_7_IN_JSONL
+BEGONYA_MANUAL,Begonya00,MANUAL,NOT_FOUND,0,0,BEGONYA_MANUAL_NOT_FOUND
+BEGONYA_SHADOW,Begonya00,SHADOW_EXECUTION,Begonya00/data/execution_observations.sqlite3,5544636,0,5.54M_BARS_37126_SNAPSHOTS_45_CANDIDATES

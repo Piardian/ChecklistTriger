@@ -228,4 +228,54 @@ describe('Displacement Quality Scorer', () => {
     expect(simRes).not.toBeNull();
     expect(simRes).toMatchObject(batchRes!);
   });
+
+  test('scores Criterion 5 volume confirmation (+0.5 high volume, -0.5 low volume, clamped at >= 0)', () => {
+    const buildCandles = (priorVol?: number, legVol?: number) => {
+      const candles = [];
+      for (let i = 0; i < 5; i++) {
+        candles.push({
+          timestamp: i * 900_000,
+          open: 1.0500,
+          high: 1.0505,
+          low: 1.0495,
+          close: 1.0500,
+          ...(priorVol !== undefined ? { volume: priorVol } : {}),
+        });
+      }
+      for (let i = 5; i < 9; i++) {
+        candles.push({
+          timestamp: i * 900_000,
+          open: 1.0500,
+          high: 1.0511,
+          low: 1.0500,
+          close: 1.0510,
+          ...(legVol !== undefined ? { volume: legVol } : {}),
+        });
+      }
+      return candles;
+    };
+
+    const leg: DisplacementLeg = { startIndex: 5, endIndex: 7, direction: 'bullish' };
+    const baseline = scoreDisplacementQuality(buildCandles(), leg, 'EURUSD', '15m')!;
+    expect(baseline.volumeRatio).toBeUndefined();
+    expect(baseline.volumeScore).toBeUndefined();
+
+    const highVolume = scoreDisplacementQuality(buildCandles(1000, 1600), leg, 'EURUSD', '15m')!;
+    expect(highVolume.volumeRatio).toBe(1.6);
+    expect(highVolume.volumeScore).toBe(0.5);
+    expect(highVolume.totalScore).toBe(baseline.totalScore + 0.5);
+
+    const lowVolume = scoreDisplacementQuality(buildCandles(1000, 500), leg, 'EURUSD', '15m')!;
+    expect(lowVolume.volumeRatio).toBe(0.5);
+    expect(lowVolume.volumeScore).toBe(-0.5);
+    expect(lowVolume.totalScore).toBe(Math.max(0, baseline.totalScore - 0.5));
+
+    // Weak leg with baseline totalScore = 0 should clamp at 0 instead of going negative
+    const weakCandles = buildCandles(1000, 500);
+    weakCandles[5] = { timestamp: 5 * 900_000, open: 1.0500, high: 1.0506, low: 1.0496, close: 1.0501, volume: 500 };
+    const weakLeg: DisplacementLeg = { startIndex: 5, endIndex: 5, direction: 'bullish' };
+    const weakClamped = scoreDisplacementQuality(weakCandles, weakLeg, 'EURUSD', '15m')!;
+    expect(weakClamped.volumeScore).toBe(-0.5);
+    expect(weakClamped.totalScore).toBe(0);
+  });
 });

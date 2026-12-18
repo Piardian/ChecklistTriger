@@ -244,6 +244,21 @@ describe('Setup Quality Rulebook', () => {
     });
 
     expect(ruleEvaluation.gradeCaps.map(rule => rule.id)).toContain('HTF_ALIGNMENT_MIXED');
+    expect(ruleEvaluation.hardRejects.map(rule => rule.id)).toContain('HTF_1H_DIRECTION_CONFLICT');
     expect(ruleEvaluation.all.every(rule => typeof rule.recommendation === 'string')).toBe(true);
+  });
+
+  test('hard rejects 1H bias opposing trade direction (mandatory HTF alignment)', () => {
+    const assessment = evaluateSetupIntelligenceV2({
+      detector: detector({
+        direction: 'short',
+        htfBias: { fourHour: 'bearish', oneHour: 'bullish' },
+      }),
+      v1Grade,
+    });
+
+    expect(assessment.decision.hardReject).toBe(true);
+    expect(assessment.grade.value).toBe('Reject');
+    expect(assessment.decision.appliedRules?.hardRejects.map(rule => rule.id)).toContain('HTF_1H_DIRECTION_CONFLICT');
   });
 });

@@ -193,6 +193,24 @@ function buildSections(
       field('Bölge tipi', `${formatPoiTypeTr(signal.typeText)} (${signal.polarText})`),
       field('P/D', `4H ${formatPdTr(candidate.pd4H)} | 1H ${formatPdTr(candidate.pd1H)} | 15M ${formatPdTr(candidate.pd15M)}`),
       field('Mıknatıs', resolveCommunicationMagnetText(candidate, signal)),
+      ...(candidate.marketRegime
+        ? [
+            field(
+              'Piyasa Rejimi',
+              candidate.marketRegime.regime === 'EXPANSION_LIQUIDATION'
+                ? `⚡ Ekspansiyon / Tasfiye (${candidate.marketRegime.expansionDirection.toUpperCase()} | ATR ${candidate.marketRegime.atrExpansionRatio}x)`
+                : `Dengeli Salınım (ATR ${candidate.marketRegime.atrExpansionRatio}x)`
+            ),
+          ]
+        : []),
+      ...(candidate.externalSweep4h
+        ? [
+            field(
+              '4H Dış Likidite',
+              `${candidate.externalSweep4h.type === 'sweep_low' ? 'SSL (Dip)' : 'BSL (Tepe)'} süpürüldü @ ${formatPrice(candidate.externalSweep4h.sweptLevel, candidate.symbol)} (${candidate.externalSweep4h.penetrationDistance.toFixed(1)} pip)`
+            ),
+          ]
+        : []),
       ...(candidate.opposingObstacle && candidate.opposingObstacle.hasObstacle
         ? [field('Karşı Engel', candidate.opposingObstacle.warningText)]
         : []),
@@ -493,6 +511,7 @@ function clamp(value: number, min: number, max: number): number {
 }
 
 import { formatPrice, calculateDistance, getPipSize } from '../src/assetMetrics';
+import { calculateCeEntry } from '../src/entryMechanics';
 
 function resolveCommunicationMagnetText(
   candidate: NotificationCandidate,
@@ -550,16 +569,26 @@ export function extractCandidateDisplay(candidate: NotificationCandidate) {
     : 'Fiyat giriş bölgesinde değil. Önce bölgeye retest, ardından 1 dakikalık manuel onay.';
 
   const pip = getPipSize(candidate.symbol);
-  const entryMidpoint = (zoneLow + zoneHigh) / 2;
-  const invalidationStop = tradeDirection === 'long' ? (zoneLow - pip) : (zoneHigh + pip);
-  const riskDist = Math.abs(entryMidpoint - invalidationStop);
+  const entryPlan = calculateCeEntry({
+    symbol: candidate.symbol,
+    direction: tradeDirection,
+    zoneLow,
+    zoneHigh,
+    entryModel: 'midpoint',
+    dynamicBuffer: true,
+    atr15mPips: candidate.atr15mPips,
+  });
+
+  const entryMidpoint = entryPlan.entryPrice;
+  const invalidationStop = entryPlan.stopPrice;
+  const riskDist = entryPlan.riskDistance;
   const riskPips = Math.round((riskDist / pip) * 10) / 10;
 
   // Numerical Targets:
-  const tp1Price = tradeDirection === 'long' ? (entryMidpoint + riskDist * 1.0) : (entryMidpoint - riskDist * 1.0);
-  const tp2Price = tradeDirection === 'long' ? (entryMidpoint + riskDist * 2.0) : (entryMidpoint - riskDist * 2.0);
+  const tp1Price = entryPlan.tp1Price;
+  const tp2Price = entryPlan.tp2Price;
 
-  let tp3Price = tradeDirection === 'long' ? (entryMidpoint + riskDist * 3.0) : (entryMidpoint - riskDist * 3.0);
+  let tp3Price = entryPlan.tp3Price;
   let tp3Label = '3.0R Açık Likidite';
 
   if (candidate.liquidityMagnet && candidate.liquidityMagnet.isActive) {

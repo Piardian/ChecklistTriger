@@ -1,0 +1,3 @@
+issue_id,description,status
+UI_01,Begonya manual journal not found in accessible directories,NOT_FOUND_SCOPE_LIMITED
+UI_02,Historical Bid/Ask tick spread not stored on disk,BLOCKED

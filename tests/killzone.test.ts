@@ -83,6 +83,23 @@ describe('Killzone Filtering System (TRT / UTC+3)', () => {
     expect(kz).toEqual({ active: false, reason: 'outside_trading_hours' });
   });
 
+  test('supports extended trading session (10:00 - 20:00 TRT) when ENABLE_BROAD_KILLZONE is true', () => {
+    process.env.ENABLE_KILLZONE = 'true';
+    process.env.ENABLE_BROAD_KILLZONE = 'true';
+
+    // 14:00 TRT (Between former slot 1 and 2 - now active under broad session)
+    let kz = isWithinKillzone(new Date('2026-07-06T14:00:00+03:00'));
+    expect(kz).toEqual({ active: true, reason: 'extended_session_10_20' });
+
+    // 19:30 TRT (After former slot 2 - now active under broad session)
+    kz = isWithinKillzone(new Date('2026-07-06T19:30:00+03:00'));
+    expect(kz).toEqual({ active: true, reason: 'extended_session_10_20' });
+
+    // 20:30 TRT (Outside broad session)
+    kz = isWithinKillzone(new Date('2026-07-06T20:30:00+03:00'));
+    expect(kz).toEqual({ active: false, reason: 'outside_trading_hours' });
+  });
+
   test('keeps production killzone filtering active when bypass is false or unset', () => {
     process.env.ENABLE_KILLZONE = 'true';
     process.env.ENABLE_PVP_KILLZONE_BYPASS = 'false';

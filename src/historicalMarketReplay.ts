@@ -113,7 +113,7 @@ export interface HistoricalMarketReplayOptions {
   readonly includePricePath?: boolean;
 }
 
-class HistoricalReplayCandleStore extends CandleStore {
+export class HistoricalReplayCandleStore extends CandleStore {
   private cutoffTimestamp = Number.POSITIVE_INFINITY;
 
   constructor(private readonly dataset: HistoricalMarketReplayDataset) {
@@ -160,8 +160,9 @@ class HistoricalReplayCandleStore extends CandleStore {
   }
 }
 
-class HistoricalReplayNotifiedStore extends NotifiedStore {
+export class HistoricalReplayNotifiedStore extends NotifiedStore {
   private readonly seenKeys: Set<string>;
+  private readonly replaySymbolCooldowns = new Map<string, number>();
 
   constructor(seedSeenKeys: readonly string[] = []) {
     super();
@@ -169,13 +170,86 @@ class HistoricalReplayNotifiedStore extends NotifiedStore {
   }
 
   override hasBeenNotified(uniqueKey: string): boolean {
-    return this.seenKeys.has(uniqueKey);
+    return this.seenKeys.has(uniqueKey) || this.seenKeys.has(`INVALIDATED:${uniqueKey}`);
+  }
+
+  override hasDurablyBeenNotified(uniqueKey: string): boolean {
+    return this.hasBeenNotified(uniqueKey);
+  }
+
+  override markAsNotified(uniqueKey: string): void {
+    if (uniqueKey) this.seenKeys.add(uniqueKey);
   }
 
   markSeen(keys: readonly string[]): void {
     for (const key of keys) {
       if (key) this.seenKeys.add(key);
     }
+  }
+
+  override markPending(uniqueKey: string): void {
+    if (uniqueKey) this.seenKeys.add(uniqueKey);
+  }
+
+  override clearPending(uniqueKey: string): void {
+    // No-op for replay
+  }
+
+  override reservePending(keys: readonly string[]): boolean {
+    const uniqueKeys = [...new Set(keys.filter(Boolean))];
+    if (uniqueKeys.some(key => this.hasBeenNotified(key))) return false;
+    for (const key of uniqueKeys) this.seenKeys.add(key);
+    return true;
+  }
+
+  override markAsInvalidated(uniqueKey: string): void {
+    if (uniqueKey.startsWith('POI:') || uniqueKey.startsWith('INVALIDATED:')) {
+      this.seenKeys.add(uniqueKey);
+    } else {
+      this.seenKeys.add(`INVALIDATED:${uniqueKey}`);
+    }
+  }
+
+  override recordSymbolNotification(symbol: string, timestamp: number = Date.now()): void {
+    const s = symbol.toUpperCase();
+    this.replaySymbolCooldowns.set(s, timestamp);
+    this.seenKeys.add(`COOLDOWN:${s}:${timestamp}`);
+  }
+
+  override isSymbolInCooldown(symbol: string, currentMarketTimeMs: number = Date.now(), cooldownMs?: number): boolean {
+    if (process.env.ENABLE_SYMBOL_COOLDOWN === 'false') return false;
+    const s = symbol.toUpperCase();
+    const configuredHours = Number(process.env.SYMBOL_COOLDOWN_HOURS ?? '3');
+    const effectiveCooldownMs = cooldownMs ?? ((Number.isFinite(configuredHours) ? configuredHours : 3) * 3600 * 1000);
+    const lastTime = this.replaySymbolCooldowns.get(s);
+    if (lastTime !== undefined && (currentMarketTimeMs - lastTime) < effectiveCooldownMs && (currentMarketTimeMs >= lastTime)) {
+      return true;
+    }
+    return false;
+  }
+
+  override hasImpulseOrNewerBeenNotified(symbol: string, breakTimestamp: number, tradeDirection?: 'long' | 'short'): boolean {
+    if (!Number.isFinite(breakTimestamp)) return false;
+    const prefix = `${symbol}_15m_`;
+    const impulsePrefix = tradeDirection ? `IMPULSE:${symbol}:${tradeDirection}:` : `IMPULSE:${symbol}:`;
+    const matchesImpulseOrNewer = (key: string): boolean => {
+      if (key.startsWith('INVALIDATED:')) return false;
+      if (key.startsWith(impulsePrefix)) {
+        const parts = key.split(':');
+        const ts = Number(parts[parts.length - 1]);
+        return Number.isFinite(ts) && ts >= breakTimestamp;
+      }
+      if (!key.startsWith(prefix)) return false;
+      const parts = key.split('_');
+      if (parts.length < 5) return false;
+      const notifiedBreakTs = Number(parts[4]);
+      return Number.isFinite(notifiedBreakTs) && notifiedBreakTs >= breakTimestamp;
+    };
+
+    for (const key of this.seenKeys) {
+      if (matchesImpulseOrNewer(key)) return true;
+    }
+    return false;
   }
 }
 
@@ -232,7 +306,7 @@ export function runHistoricalMarketReplay(
     }
 
     if (respectKillzone) {
-      const killzone = evaluateKillzoneFilter(new Date(candle.timestamp));
+      const killzone = evaluateKillzoneFilter(new Date(candle.timestamp), normalizedDataset.symbol);
       if (!killzone.active) {
         skippedKillzoneSteps += 1;
         continue;

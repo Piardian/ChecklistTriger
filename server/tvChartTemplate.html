@@ -80,14 +80,27 @@
         wickDownColor: '#ef5350',
       });
 
-      // Map candles timestamp (ms) to UNIX seconds expected by Lightweight Charts
-      const formattedCandles = data.candles.map(c => ({
+      // Map candles timestamp (ms) to UNIX seconds, strictly sort and deduplicate for Lightweight Charts
+      const rawCandles = (data.candles || []).map(c => ({
         time: Math.floor(c.timestamp / 1000),
-        open: c.open,
-        high: c.high,
-        low: c.low,
-        close: c.close
-      }));
+        open: Number(c.open),
+        high: Number(c.high),
+        low: Number(c.low),
+        close: Number(c.close)
+      })).filter(c => Number.isFinite(c.time) && Number.isFinite(c.open) && Number.isFinite(c.high) && Number.isFinite(c.low) && Number.isFinite(c.close));
+
+      rawCandles.sort((a, b) => a.time - b.time);
+
+      // Deduplicate identical timestamps (Lightweight Charts throws if time is not strictly increasing)
+      const formattedCandles = [];
+      for (let i = 0; i < rawCandles.length; i++) {
+        if (formattedCandles.length > 0 && formattedCandles[formattedCandles.length - 1].time === rawCandles[i].time) {
+          formattedCandles[formattedCandles.length - 1] = rawCandles[i];
+        } else {
+          formattedCandles.push(rawCandles[i]);
+        }
+      }
+
       candlestickSeries.setData(formattedCandles);
 
       // Keep the entry zone and current signal price inside the real chart

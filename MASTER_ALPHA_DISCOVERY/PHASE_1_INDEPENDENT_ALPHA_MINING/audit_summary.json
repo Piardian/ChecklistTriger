@@ -1,0 +1,350 @@
+{
+  "ct_rows": [
+    {
+      "hypothesis": "CT_BULL_PD_ON_VOL_HIGH",
+      "cost_mult": 1.0,
+      "n_trades": 587,
+      "win_rate": 0.615,
+      "net_R": 69.1,
+      "expectancy_R": 0.1177,
+      "pf": 1.2516,
+      "ci_low": 0.0062,
+      "ci_high": 0.2274,
+      "status": "REQUIRES_FORWARD_VALIDATION"
+    },
+    {
+      "hypothesis": "CT_BULL_PD_ON_VOL_HIGH",
+      "cost_mult": 1.25,
+      "n_trades": 587,
+      "win_rate": 0.6065,
+      "net_R": 33.25,
+      "expectancy_R": 0.0566,
+      "pf": 1.1152,
+      "ci_low": -0.0556,
+      "ci_high": 0.1659,
+      "status": "PROMISING_UNCONFIRMED"
+    },
+    {
+      "hypothesis": "CT_BULL_PD_ON_VOL_HIGH",
+      "cost_mult": 1.5,
+      "n_trades": 587,
+      "win_rate": 0.5877,
+      "net_R": -2.6,
+      "expectancy_R": -0.0044,
+      "pf": 0.9914,
+      "ci_low": -0.1166,
+      "ci_high": 0.1048,
+      "status": "NEGATIVE_EDGE"
+    },
+    {
+      "hypothesis": "CT_BULL_PD_ON_VOL_NOT_HIGH",
+      "cost_mult": 1.0,
+      "n_trades": 1089,
+      "win_rate": 0.5344,
+      "net_R": -134.27,
+      "expectancy_R": -0.1233,
+      "pf": 0.7967,
+      "ci_low": -0.1921,
+      "ci_high": -0.0521,
+      "status": "NEGATIVE_EDGE"
+    },
+    {
+      "hypothesis": "CT_BULL_PD_ON_VOL_NOT_HIGH",
+      "cost_mult": 1.25,
+      "n_trades": 1089,
+      "win_rate": 0.5087,
+      "net_R": -226.21,
+      "expectancy_R": -0.2077,
+      "pf": 0.68,
+      "ci_low": -0.2779,
+      "ci_high": -0.1339,
+      "status": "NEGATIVE_EDGE"
+    },
+    {
+      "hypothesis": "CT_BULL_PD_ON_VOL_NOT_HIGH",
+      "cost_mult": 1.5,
+      "n_trades": 1089,
+      "win_rate": 0.4757,
+      "net_R": -318.15,
+      "expectancy_R": -0.2921,
+      "pf": 0.5797,
+      "ci_low": -0.3617,
+      "ci_high": -0.2161,
+      "status": "NEGATIVE_EDGE"
+    },
+    {
+      "hypothesis": "CT_BULL_PD_OFF_VOL_HIGH",
+      "cost_mult": 1.0,
+      "n_trades": 1569,
+      "win_rate": 0.566,
+      "net_R": 7.43,
+      "expectancy_R": 0.0047,
+      "pf": 1.0089,
+      "ci_low": -0.0536,
+      "ci_high": 0.0649,
+      "status": "PROMISING_UNCONFIRMED"
+    },
+    {
+      "hypothesis": "CT_BULL_PD_OFF_VOL_HIGH",
+      "cost_mult": 1.25,
+      "n_trades": 1569,
+      "win_rate": 0.5532,
+      "net_R": -90.84,
+      "expectancy_R": -0.0579,
+      "pf": 0.897,
+      "ci_low": -0.1167,
+      "ci_high": 0.0019,
+      "status": "NEGATIVE_EDGE"
+    },
+    {
+      "hypothesis": "CT_BULL_PD_OFF_VOL_HIGH",
+      "cost_mult": 1.5,
+      "n_trades": 1569,
+      "win_rate": 0.5386,
+      "net_R": -189.11,
+      "expectancy_R": -0.1205,
+      "pf": 0.7961,
+      "ci_low": -0.1813,
+      "ci_high": -0.0606,
+      "status": "NEGATIVE_EDGE"
+    },
+    {
+      "hypothesis": "CT_BULL_PD_OFF_VOL_NOT_HIGH",
+      "cost_mult": 1.0,
+      "n_trades": 2903,
+      "win_rate": 0.5236,
+      "net_R": -450.19,
+      "expectancy_R": -0.1551,
+      "pf": 0.7502,
+      "ci_low": -0.1949,
+      "ci_high": -0.1162,
+      "status": "NEGATIVE_EDGE"
+    },
+    {
+      "hypothesis": "CT_BULL_PD_OFF_VOL_NOT_HIGH",
+      "cost_mult": 1.25,
+      "n_trades": 2903,
+      "win_rate": 0.4981,
+      "net_R": -703.12,
+      "expectancy_R": -0.2422,
+      "pf": 0.6364,
+      "ci_low": -0.2831,
+      "ci_high": -0.2019,
+      "status": "NEGATIVE_EDGE"
+    },
+    {
+      "hypothesis": "CT_BULL_PD_OFF_VOL_NOT_HIGH",
+      "cost_mult": 1.5,
+      "n_trades": 2903,
+      "win_rate": 0.4637,
+      "net_R": -956.04,
+      "expectancy_R": -0.3293,
+      "pf": 0.5395,
+      "ci_low": -0.3728,
+      "ci_high": -0.2871,
+      "status": "NEGATIVE_EDGE"
+    }
+  ],
+  "beg_rows": [
+    {
+      "hypothesis": "BEG_1M_CHOCH_FIB50_CONFIRMATION",
+      "n_records": 8,
+      "status": "INSUFFICIENT_SAMPLE",
+      "note": "Only 8 completed 1M confirmation outcomes (< 50 min sample)"
+    },
+    {
+      "hypothesis": "BEG_USER_SHADOW_LEDGER",
+      "n_records": 37,
+      "status": "INSUFFICIENT_SAMPLE",
+      "note": "Only 37 shadow ledger events"
+    },
+    {
+      "hypothesis": "BEG_15M_BASELINE_OUTCOMES",
+      "n_records": 147,
+      "status": "SHADOW_OBSERVATION",
+      "note": "147 15M paper outcomes; separate cohort from 1M user shadow"
+    }
+  ],
+  "conv_rows": [
+    {
+      "hypothesis": "CONV_D1_BASE_DC20_ATR2",
+      "cost_mult": 1.0,
+      "n_trades": 105,
+      "win_rate": 0.4476,
+      "net_R": 29.9,
+      "expectancy_R": 0.2847,
+      "pf": 1.88,
+      "ci_low": 0.0097,
+      "ci_high": 0.5589,
+      "status": "PROMISING_UNCONFIRMED"
+    },
+    {
+      "hypothesis": "CONV_D1_BASE_DC20_ATR2",
+      "cost_mult": 1.25,
+      "n_trades": 105,
+      "win_rate": 0.4476,
+      "net_R": 29.61,
+      "expectancy_R": 0.282,
+      "pf": 1.8674,
+      "ci_low": 0.0071,
+      "ci_high": 0.5561,
+      "status": "PROMISING_UNCONFIRMED"
+    },
+    {
+      "hypothesis": "CONV_D1_BASE_DC20_ATR2",
+      "cost_mult": 1.5,
+      "n_trades": 105,
+      "win_rate": 0.4476,
+      "net_R": 29.31,
+      "expectancy_R": 0.2792,
+      "pf": 1.8548,
+      "ci_low": 0.0045,
+      "ci_high": 0.5532,
+      "status": "PROMISING_UNCONFIRMED"
+    },
+    {
+      "hypothesis": "CONV_D1_EMA200_ON",
+      "cost_mult": 1.0,
+      "n_trades": 80,
+      "win_rate": 0.5125,
+      "net_R": 31.06,
+      "expectancy_R": 0.3882,
+      "pf": 2.4546,
+      "ci_low": 0.0526,
+      "ci_high": 0.7627,
+      "status": "PROMISING_UNCONFIRMED"
+    },
+    {
+      "hypothesis": "CONV_D1_EMA200_ON",
+      "cost_mult": 1.25,
+      "n_trades": 80,
+      "win_rate": 0.5125,
+      "net_R": 30.85,
+      "expectancy_R": 0.3856,
+      "pf": 2.4376,
+      "ci_low": 0.05,
+      "ci_high": 0.76,
+      "status": "PROMISING_UNCONFIRMED"
+    },
+    {
+      "hypothesis": "CONV_D1_EMA200_ON",
+      "cost_mult": 1.5,
+      "n_trades": 80,
+      "win_rate": 0.5125,
+      "net_R": 30.63,
+      "expectancy_R": 0.3829,
+      "pf": 2.4209,
+      "ci_low": 0.0473,
+      "ci_high": 0.7573,
+      "status": "PROMISING_UNCONFIRMED"
+    },
+    {
+      "hypothesis": "CONV_D1_DC55_ATR2",
+      "cost_mult": 1.0,
+      "n_trades": 58,
+      "win_rate": 0.4138,
+      "net_R": 9.4,
+      "expectancy_R": 0.162,
+      "pf": 1.4367,
+      "ci_low": -0.1925,
+      "ci_high": 0.558,
+      "status": "PROMISING_UNCONFIRMED"
+    },
+    {
+      "hypothesis": "CONV_D1_DC55_ATR2",
+      "cost_mult": 1.25,
+      "n_trades": 58,
+      "win_rate": 0.4138,
+      "net_R": 9.23,
+      "expectancy_R": 0.1592,
+      "pf": 1.4273,
+      "ci_low": -0.1955,
+      "ci_high": 0.5552,
+      "status": "PROMISING_UNCONFIRMED"
+    },
+    {
+      "hypothesis": "CONV_D1_DC55_ATR2",
+      "cost_mult": 1.5,
+      "n_trades": 58,
+      "win_rate": 0.4138,
+      "net_R": 9.07,
+      "expectancy_R": 0.1564,
+      "pf": 1.4179,
+      "ci_low": -0.1984,
+      "ci_high": 0.5525,
+      "status": "PROMISING_UNCONFIRMED"
+    },
+    {
+      "hypothesis": "CONV_D1_DC20_ATR3",
+      "cost_mult": 1.0,
+      "n_trades": 70,
+      "win_rate": 0.4857,
+      "net_R": 14.89,
+      "expectancy_R": 0.2127,
+      "pf": 1.7789,
+      "ci_low": -0.0313,
+      "ci_high": 0.4286,
+      "status": "PROMISING_UNCONFIRMED"
+    },
+    {
+      "hypothesis": "CONV_D1_DC20_ATR3",
+      "cost_mult": 1.25,
+      "n_trades": 70,
+      "win_rate": 0.4857,
+      "net_R": 14.77,
+      "expectancy_R": 0.211,
+      "pf": 1.7701,
+      "ci_low": -0.0328,
+      "ci_high": 0.4268,
+      "status": "PROMISING_UNCONFIRMED"
+    },
+    {
+      "hypothesis": "CONV_D1_DC20_ATR3",
+      "cost_mult": 1.5,
+      "n_trades": 70,
+      "win_rate": 0.4857,
+      "net_R": 14.65,
+      "expectancy_R": 0.2093,
+      "pf": 1.7615,
+      "ci_low": -0.0343,
+      "ci_high": 0.425,
+      "status": "PROMISING_UNCONFIRMED"
+    },
+    {
+      "hypothesis": "CONV_D1_DC20_FIXED_3R",
+      "cost_mult": 1.0,
+      "n_trades": 64,
+      "win_rate": 0.3438,
+      "net_R": 15.83,
+      "expectancy_R": 0.2474,
+      "pf": 1.3874,
+      "ci_low": -0.26,
+      "ci_high": 0.7787,
+      "status": "PROMISING_UNCONFIRMED"
+    },
+    {
+      "hypothesis": "CONV_D1_DC20_FIXED_3R",
+      "cost_mult": 1.25,
+      "n_trades": 64,
+      "win_rate": 0.3438,
+      "net_R": 15.66,
+      "expectancy_R": 0.2446,
+      "pf": 1.3819,
+      "ci_low": -0.2624,
+      "ci_high": 0.7758,
+      "status": "PROMISING_UNCONFIRMED"
+    },
+    {
+      "hypothesis": "CONV_D1_DC20_FIXED_3R",
+      "cost_mult": 1.5,
+      "n_trades": 64,
+      "win_rate": 0.3438,
+      "net_R": 15.48,
+      "expectancy_R": 0.2418,
+      "pf": 1.3765,
+      "ci_low": -0.2649,
+      "ci_high": 0.7729,
+      "status": "PROMISING_UNCONFIRMED"
+    }
+  ]
+}

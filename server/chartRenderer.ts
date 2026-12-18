@@ -3,6 +3,7 @@ import { StoredCandle, Symbol } from './candleStore';
 import { NotificationCandidate } from './pipeline';
 import { OrderBlock, FVG } from '../src/types';
 import { formatPrice } from '../src/assetMetrics';
+import { calculateCeEntry } from '../src/entryMechanics';
 
 export function renderCandidateChart(
   candles: StoredCandle[],
@@ -35,10 +36,37 @@ export function renderCandidateChart(
   const zoneHigh = poiType === 'OB' ? (poi as OrderBlock).high : (poi as FVG).gapHigh;
   const zoneLow = poiType === 'OB' ? (poi as OrderBlock).low : (poi as FVG).gapLow;
 
-  // Determine min and max price for scaling strictly from visible candles and zone levels
-  let minPrice = Math.min(...visibleCandles.map(c => c.low), zoneLow, currentPrice ?? zoneLow);
-  let maxPrice = Math.max(...visibleCandles.map(c => c.high), zoneHigh, currentPrice ?? zoneHigh);
-  const priceRange = maxPrice - minPrice;
+  const entryPlan = calculateCeEntry({
+    symbol,
+    direction: tradeDirection,
+    zoneLow,
+    zoneHigh,
+    entryModel: 'midpoint',
+    dynamicBuffer: true,
+    atr15mPips: candidate.atr15mPips,
+  });
+
+  const stopPrice = entryPlan.stopPrice;
+  const tp1Price = entryPlan.tp1Price;
+  const tp2Price = entryPlan.tp2Price;
+  const magnetPrice = candidate.liquidityMagnet?.isActive ? candidate.liquidityMagnet.priceLevel : null;
+
+  // Determine min and max price for scaling strictly from visible candles, zone levels, and plan targets
+  const keyPrices = [
+    ...visibleCandles.map(c => c.low),
+    ...visibleCandles.map(c => c.high),
+    zoneLow,
+    zoneHigh,
+    currentPrice ?? zoneLow,
+    stopPrice,
+    tp1Price,
+    tp2Price,
+    ...(magnetPrice ? [magnetPrice] : [])
+  ].filter(Number.isFinite);
+
+  let minPrice = Math.min(...keyPrices);
+  let maxPrice = Math.max(...keyPrices);
+  const priceRange = Math.max(maxPrice - minPrice, 0.0001);
 
   // Add 8% padding
   minPrice -= priceRange * 0.08;
@@ -46,7 +74,7 @@ export function renderCandidateChart(
 
   // Chart Layout Margins
   const marginLeft = 60;
-  const marginRight = 95;
+  const marginRight = 120;
   const marginTop = 65;
   const marginBottom = 45;
 
@@ -96,25 +124,15 @@ export function renderCandidateChart(
   ctx.fillStyle = '#787b86';
   ctx.fillText('DENGE', marginLeft + 8, eqY - 4);
 
-  // Draw POI Zone Box
+  // Draw POI Zone Box - Always extends cleanly to the right edge of the chart
   const rawFormedIndex = visibleCandles.findIndex(c => c.timestamp === poiFormedTimestamp);
   const boxStartX = rawFormedIndex !== -1 ? getX(rawFormedIndex) : marginLeft;
-
-  let boxEndX = getX(visibleCandles.length - 1);
-  if (poiTestCount > 0 && rawFormedIndex !== -1) {
-    for (let i = rawFormedIndex + 1; i < visibleCandles.length; i++) {
-      const c = visibleCandles[i];
-      if (c.low <= zoneHigh && c.high >= zoneLow) {
-        boxEndX = getX(i);
-        break;
-      }
-    }
-  }
+  const boxEndX = marginLeft + chartWidth;
 
   const boxYHigh = getY(zoneHigh);
   const boxYLow = getY(zoneLow);
   const isOb = poiType === 'OB';
-  const zoneColor = isOb ? 'rgba(66, 165, 245, 0.18)' : 'rgba(171, 71, 188, 0.18)';
+  const zoneColor = isOb ? 'rgba(66, 165, 245, 0.22)' : 'rgba(171, 71, 188, 0.22)';
   const zoneBorder = isOb ? '#42a5f5' : '#ab47bc';
 
   ctx.fillStyle = zoneColor;
@@ -144,6 +162,64 @@ export function renderCandidateChart(
   ctx.stroke();
   ctx.fillText('GİRİŞ ALT', marginLeft + chartWidth + 5, boxYLow + 12);
   ctx.setLineDash([]);
+
+  // Draw STOP LOSS Line (Crisp Red Dashed + Badge)
+  const stopY = getY(stopPrice);
+  ctx.strokeStyle = '#ef5350';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  ctx.moveTo(marginLeft, stopY);
+  ctx.lineTo(marginLeft + chartWidth, stopY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#ef5350';
+  ctx.font = 'bold 11px sans-serif';
+  ctx.fillText(`STOP (-1.0R): ${formatPrice(stopPrice, symbol)}`, marginLeft + chartWidth + 5, stopY + 4);
+
+  // Draw TP1 Line (Crisp Green Dashed + Badge)
+  const tp1Y = getY(tp1Price);
+  ctx.strokeStyle = '#26a69a';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  ctx.moveTo(marginLeft, tp1Y);
+  ctx.lineTo(marginLeft + chartWidth, tp1Y);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#26a69a';
+  ctx.font = 'bold 11px sans-serif';
+  ctx.fillText(`TP1 (+1.0R): ${formatPrice(tp1Price, symbol)}`, marginLeft + chartWidth + 5, tp1Y + 4);
+
+  // Draw TP2 Line (Crisp Green Dashed + Badge)
+  const tp2Y = getY(tp2Price);
+  ctx.strokeStyle = '#66bb6a';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  ctx.moveTo(marginLeft, tp2Y);
+  ctx.lineTo(marginLeft + chartWidth, tp2Y);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#66bb6a';
+  ctx.font = 'bold 11px sans-serif';
+  ctx.fillText(`TP2 (+2.0R): ${formatPrice(tp2Price, symbol)}`, marginLeft + chartWidth + 5, tp2Y + 4);
+
+  // Draw Liquidity Magnet (TP3) if present
+  if (magnetPrice && Number.isFinite(magnetPrice)) {
+    const magY = getY(magnetPrice);
+    ctx.strokeStyle = '#ab47bc';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([6, 3]);
+    ctx.beginPath();
+    ctx.moveTo(marginLeft, magY);
+    ctx.lineTo(marginLeft + chartWidth, magY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#ab47bc';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.fillText(`MIKNATIS: ${formatPrice(magnetPrice, symbol)}`, marginLeft + chartWidth + 5, magY + 4);
+  }
 
   // Draw BOS/CHoCH Line
   const breakIndex = visibleCandles.findIndex(c => c.timestamp === poi.relatedEvent.breakTimestamp);

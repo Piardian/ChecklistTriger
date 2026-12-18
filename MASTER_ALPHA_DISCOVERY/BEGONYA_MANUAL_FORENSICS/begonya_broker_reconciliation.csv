@@ -1,0 +1,2 @@
+trade_id,broker_verified,journal_reported,reconciliation_status
+ALL_49_MANUAL,FALSE,TRUE,UNRECONCILED_NO_BROKER_EXPORT

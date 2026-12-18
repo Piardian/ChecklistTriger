@@ -1,0 +1,2 @@
+project,journal_type,source_file,source_record_id,event_type,trade_id,opportunity_id,instrument,direction,timestamp,entry,stop,target,exit,result_R,result_currency,status,evidence_level,duplicate_reference,missing_fields
+Begonya00,MANUAL,BEGONYA_MANUAL_NOT_FOUND,NONE,NOT_FOUND,NONE,NONE,NONE,NONE,NONE,NONE,NONE,NONE,NONE,UNKNOWN,NONE,BEGONYA_MANUAL_NOT_FOUND,NOT_FOUND_SCOPE_LIMITED,NONE,ALL

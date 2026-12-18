@@ -1,0 +1,40 @@
+{
+  "manifest": [
+    {
+      "source_id": "CT_MANUAL",
+      "project": "ChecklistTrigger",
+      "journal_type": "MANUAL",
+      "path": "docs/SMC_JOURNAL.md",
+      "raw_count": 139,
+      "completed_trades": 49,
+      "status": "VERIFIED_CT_OWNERSHIP"
+    },
+    {
+      "source_id": "CT_SHADOW",
+      "project": "ChecklistTrigger",
+      "journal_type": "SHADOW_1M",
+      "path": "data/shadow_cohort_ledger.json + shadow_completed_outcomes.jsonl",
+      "raw_count": 34597,
+      "completed_trades": 7,
+      "status": "VERIFIED_0_COMPLETED_IN_LEDGER_7_IN_JSONL"
+    },
+    {
+      "source_id": "BEGONYA_MANUAL",
+      "project": "Begonya00",
+      "journal_type": "MANUAL",
+      "path": "NOT_FOUND",
+      "raw_count": 0,
+      "completed_trades": 0,
+      "status": "BEGONYA_MANUAL_NOT_FOUND"
+    },
+    {
+      "source_id": "BEGONYA_SHADOW",
+      "project": "Begonya00",
+      "journal_type": "SHADOW_EXECUTION",
+      "path": "Begonya00/data/execution_observations.sqlite3",
+      "raw_count": 5544636,
+      "completed_trades": 0,
+      "status": "5.54M_BARS_37126_SNAPSHOTS_45_CANDIDATES"
+    }
+  ]
+}

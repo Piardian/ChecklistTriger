@@ -1,0 +1,54 @@
+{
+  "begonya_sqlite": {
+    "bars": 5544854,
+    "macro_snapshots": 506,
+    "trade_snapshots": 37126,
+    "distinct_trade_ids": 209,
+    "observed_at_min": "2026-10-22T13:46:02.084636+00:00",
+    "observed_at_max": "2026-12-09T19:20:38.421478+00:00",
+    "payload_keys": [
+      "close_reason",
+      "closed_at",
+      "current_sl",
+      "direction",
+      "entry",
+      "entry_candle_time",
+      "fee_r",
+      "grade",
+      "gross_r",
+      "id",
+      "net_r",
+      "opened_at",
+      "original_sl",
+      "r_result",
+      "risk_pips",
+      "rr_ratio",
+      "status",
+      "strategy",
+      "symbol",
+      "tp1",
+      "tp1_r",
+      "tp2"
+    ],
+    "regime_shadow_candidates": 45,
+    "classification": "SHADOW_EXECUTION_OBSERVATION_STORE"
+  },
+  "ct_shadow": {
+    "ledger_records": 34597,
+    "ledger_unique_ids": 34597,
+    "ledger_completed": 0,
+    "outcomes_records": 7,
+    "overlap_count": 0
+  },
+  "ct_manual": {
+    "source": "docs/SMC_JOURNAL.md",
+    "headers": 139,
+    "unique_manual_trades": 49,
+    "r_labeled_manual": 42,
+    "manual_gross_R": 17.59,
+    "reconciliation_note": "+17.59R is the 42 R-labeled manual 1M cohort; -3.35R / 70 CLOSED_R came from mixing mechanical bot R outcomes recorded in #70-#126."
+  },
+  "begonya_manual": {
+    "status": "NOT_FOUND_SCOPE_LIMITED"
+  }
+}

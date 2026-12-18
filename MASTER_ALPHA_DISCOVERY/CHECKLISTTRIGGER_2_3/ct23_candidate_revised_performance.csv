@@ -1,0 +1,3 @@
+candidate,n_opps,n_confirmed,n_uncertain,confirmed_net_1x,confirmed_pf,confirmed_ci_low,confirmed_ci_high,confirmed_oos
+INT_PD_SESS_ALIGNED_BEAR,1828,574,238,0.019,1.0358,-0.0757,0.1202,0.1535
+INT_PD_SESS_ALIGNED_BULL,1782,587,214,0.1177,1.2516,0.0031,0.231,0.0673

@@ -1,5 +1,6 @@
 import { Candle, SwingPoint } from './types';
 import { RangeState } from './rangeCalculator';
+import { getPipSize } from './assetMetrics';
 import type { Symbol } from '../server/universe';
 
 export interface SweepEvent {
@@ -23,23 +24,30 @@ const MIN_SWEEP_PIPS: Record<string, Record<'15m' | '1h' | '4h', number>> = {
   'EURGBP': { '15m': 5, '1h': 10, '4h': 15 },
   'GBPJPY': { '15m': 7, '1h': 12, '4h': 18 },
   'NAS100': { '15m': 10, '1h': 20, '4h': 40 },
+  'US30': { '15m': 20, '1h': 40, '4h': 80 },
+  'SPX500': { '15m': 5, '1h': 10, '4h': 20 },
+  'GER40': { '15m': 15, '1h': 30, '4h': 60 },
   'XAUUSD': { '15m': 10, '1h': 20, '4h': 30 },
+  'XAGUSD': { '15m': 5, '1h': 10, '4h': 20 },
   'BTCUSD': { '15m': 50, '1h': 100, '4h': 200 },
   'BTCEUR': { '15m': 50, '1h': 100, '4h': 200 },
   'ETHUSD': { '15m': 5, '1h': 10, '4h': 20 },
   'ETHEUR': { '15m': 5, '1h': 10, '4h': 20 },
   'LTCUSD': { '15m': 1, '1h': 2, '4h': 5 },
   'LTCEUR': { '15m': 1, '1h': 2, '4h': 5 },
+  'SOLUSD': { '15m': 15, '1h': 30, '4h': 60 },
+  'AVAXUSD': { '15m': 10, '1h': 20, '4h': 40 },
+  'LINKUSD': { '15m': 5, '1h': 10, '4h': 20 },
+  'DOTUSD': { '15m': 3, '1h': 6, '4h': 12 },
+  'NEARUSD': { '15m': 3, '1h': 6, '4h': 12 },
+  'SUIUSD': { '15m': 2, '1h': 4, '4h': 8 },
+  'XRPUSD': { '15m': 20, '1h': 40, '4h': 80 },
+  'ADAUSD': { '15m': 15, '1h': 30, '4h': 60 },
+  'DOGEUSD': { '15m': 10, '1h': 20, '4h': 40 },
 };
 
 function getPipMultiplier(symbol: string): number {
-  if (symbol.includes('JPY')) return 0.01;
-  if (symbol === 'NAS100' || symbol === 'US100') return 1.0;
-  if (symbol.startsWith('XAU')) return 0.1;
-  if (symbol.startsWith('XAG')) return 0.01;
-  if (symbol.startsWith('BTC') || symbol.startsWith('ETH')) return 1.0;
-  if (symbol.startsWith('LTC')) return 0.1;
-  return 0.0001;
+  return getPipSize(symbol);
 }
 
 /**

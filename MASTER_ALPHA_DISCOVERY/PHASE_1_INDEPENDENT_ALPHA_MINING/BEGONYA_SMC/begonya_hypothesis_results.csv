@@ -1,0 +1,4 @@
+hypothesis,n_records,status,note
+BEG_1M_CHOCH_FIB50_CONFIRMATION,8,INSUFFICIENT_SAMPLE,Only 8 completed 1M confirmation outcomes (< 50 min sample)
+BEG_USER_SHADOW_LEDGER,37,INSUFFICIENT_SAMPLE,Only 37 shadow ledger events
+BEG_15M_BASELINE_OUTCOMES,147,SHADOW_OBSERVATION,147 15M paper outcomes; separate cohort from 1M user shadow

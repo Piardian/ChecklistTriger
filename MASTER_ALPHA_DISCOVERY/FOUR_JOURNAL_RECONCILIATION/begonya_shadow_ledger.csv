@@ -1,0 +1,2 @@
+project_id,journal_type,source_id,original_record_id,canonical_trade_id,instrument,direction,result_R,trade_status,evidence_level
+Begonya00,SHADOW_EXECUTION,BEGONYA_SHADOW,SQLITE_2.67GB,BEG_SHAD_DB,MULTI,MULTI,UNKNOWN,SHADOW_DB_PRESENT,SHADOW_SIMULATED

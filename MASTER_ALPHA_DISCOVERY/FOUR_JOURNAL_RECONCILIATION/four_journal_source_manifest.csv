@@ -1,0 +1,5 @@
+source_id,project,journal_type,exact_path,file_format,writer_module,raw_record_count,evidence_limitations
+CT_MANUAL,ChecklistTrigger,MANUAL,C:\Users\piard\Documents\antigravity\calm-mendeleev\checklisttrigger-research\docs\SMC_JOURNAL.md,Markdown,Human Operator,139,JOURNAL_REPORTED; no broker export
+CT_SHADOW,ChecklistTrigger,SHADOW_1M,C:\Users\piard\Documents\antigravity\calm-mendeleev\checklisttrigger-research\data\shadow_cohort_ledger.json,JSON + JSONL,server/userShadowPortfolioTracker.ts,34597,Simulated 1M shadow execution; not broker-verified
+BEGONYA_MANUAL,Begonya00,MANUAL,NOT_FOUND_SEPARATE_MANUAL_JOURNAL,N/A,N/A,0,No separate manual trade journal found in Begonya00; SMC_JOURNAL.md belongs to ChecklistTrigger
+BEGONYA_SHADOW,Begonya00,SHADOW_EXECUTION,C:\Users\piard\Desktop\Begonya00\data\execution_observations.sqlite3,SQLite3,Begonya00/orchestrator,2.67GB_SQLITE,Automated shadow/execution observations; not manual trades

@@ -100,6 +100,17 @@ export class CandleStore {
     if (appended && timeframe === '15m') {
       void this.processOutcomeTracking(symbol, candles);
     }
+
+    if (appended && timeframe === '1m') {
+      void (async () => {
+        try {
+          const { UserShadowPortfolioTracker } = await import('./userShadowPortfolioTracker');
+          UserShadowPortfolioTracker.getInstance().on1mCandles(symbol, candles as unknown as import('../src/types').Candle[]);
+        } catch (err) {
+          console.warn(`[UserShadowPortfolioTracker] on1mCandles failed for ${symbol}:`, err);
+        }
+      })();
+    }
   }
 
   getCandles(symbol: Symbol, timeframe: Timeframe): StoredCandle[] {
@@ -162,6 +173,13 @@ export class CandleStore {
         ShadowCohortTracker.getInstance().process(symbol, candles as unknown as import('../src/types').Candle[]);
       } catch (shadowErr) {
         console.warn(`[ShadowCohortTracker] Failed for ${symbol}:`, shadowErr);
+      }
+
+      try {
+        const { UserShadowPortfolioTracker } = await import('./userShadowPortfolioTracker');
+        UserShadowPortfolioTracker.getInstance().on15mCandles(symbol, candles);
+      } catch (userShadowErr) {
+        console.warn(`[UserShadowPortfolioTracker] on15mCandles failed for ${symbol}:`, userShadowErr);
       }
     } catch (error) {
       console.warn(`[OutcomeTracker] Processing failed for ${symbol}:`, error);

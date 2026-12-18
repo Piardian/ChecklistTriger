@@ -1,0 +1,339 @@
+{
+  "PRODUCTION_CANDIDATES": [
+    {
+      "signalId": "USDCAD_15m_FVG_1784043000000_1784043000000",
+      "decisionCloseTs": 1784050200000,
+      "direction": "short",
+      "poiType": "FVG",
+      "midpoint15m": {
+        "status": "EXPIRED",
+        "filled": false,
+        "fillUncertainShallowTouch": false,
+        "sameCandleCollision": false,
+        "entryTimestamp": null,
+        "exitTimestamp": 1784094300000,
+        "entryDelayBars": null,
+        "holdingBars": null,
+        "entryPrice": 1.4086750000000001,
+        "stopPrice": 1.4100074999999999,
+        "riskDistance": 0.0013324999999997367,
+        "grossR_PlanB_PartialBE": 0,
+        "grossR_PlanA_Pure2R": 0,
+        "baseCostR": 0,
+        "mfeR": 0,
+        "maeR": 0
+      },
+      "unicorn1m": {
+        "filled": true,
+        "status": "SL",
+        "grossR_PlanB": -1,
+        "baseCostR": 0.27234042553193205
+      },
+      "userShadow1m": {
+        "filled": true,
+        "phase": "OPEN",
+        "outcome": null,
+        "grossR": 0,
+        "baseCostR": 0.3764705882351881
+      }
+    },
+    {
+      "signalId": "USDCAD_15m_OB_1784653200000_1784654100000",
+      "decisionCloseTs": 1784677500000,
+      "direction": "long",
+      "poiType": "OB",
+      "midpoint15m": {
+        "status": "TP2_FULL",
+        "filled": true,
+        "fillUncertainShallowTouch": true,
+        "sameCandleCollision": false,
+        "entryTimestamp": 1784716200000,
+        "exitTimestamp": 1784725200000,
+        "entryDelayBars": 44,
+        "holdingBars": 9,
+        "entryPrice": 1.40824,
+        "stopPrice": 1.40743,
+        "riskDistance": 0.0008099999999999774,
+        "grossR_PlanB_PartialBE": 1.5,
+        "grossR_PlanA_Pure2R": 2,
+        "baseCostR": 0.1975308641975364,
+        "mfeR": 2.1604938271607272,
+        "maeR": 0
+      },
+      "unicorn1m": {
+        "filled": false,
+        "status": "NO_1M_UNICORN_FORMATION",
+        "grossR_PlanB": 0,
+        "baseCostR": 0
+      },
+      "userShadow1m": {
+        "filled": true,
+        "phase": "CLOSED",
+        "outcome": "SL",
+        "grossR": -1,
+        "baseCostR": 0.4210526315786493
+      }
+    },
+    {
+      "signalId": "USDCAD_15m_OB_1785426300000_1785429000000",
+      "decisionCloseTs": 1785429900000,
+      "direction": "short",
+      "poiType": "OB",
+      "midpoint15m": {
+        "status": "EXPIRED",
+        "filled": false,
+        "fillUncertainShallowTouch": false,
+        "sameCandleCollision": false,
+        "entryTimestamp": null,
+        "exitTimestamp": 1785474000000,
+        "entryDelayBars": null,
+        "holdingBars": null,
+        "entryPrice": 1.4052,
+        "stopPrice": 1.4060970000000002,
+        "riskDistance": 0.0008970000000001477,
+        "grossR_PlanB_PartialBE": 0,
+        "grossR_PlanA_Pure2R": 0,
+        "baseCostR": 0,
+        "mfeR": 0,
+        "maeR": 0
+      },
+      "unicorn1m": {
+        "filled": false,
+        "status": "NO_1M_UNICORN_FORMATION",
+        "grossR_PlanB": 0,
+        "baseCostR": 0
+      },
+      "userShadow1m": {
+        "filled": false,
+        "phase": "CANCELLED_RR_BELOW_2R",
+        "outcome": "CANCELLED_RR_BELOW_2R",
+        "grossR": 0,
+        "baseCostR": 0
+      }
+    }
+  ],
+  "BROAD_15M_STRUCTURAL_CANDIDATES": [
+    {
+      "signalId": "USDCAD_15m_FVG_1784043000000_1784043000000",
+      "decisionCloseTs": 1784044800000,
+      "direction": "short",
+      "poiType": "FVG",
+      "midpoint15m": {
+        "status": "EXPIRED",
+        "filled": false,
+        "fillUncertainShallowTouch": false,
+        "sameCandleCollision": false,
+        "entryTimestamp": null,
+        "exitTimestamp": 1784088900000,
+        "entryDelayBars": null,
+        "holdingBars": null,
+        "entryPrice": 1.4086750000000001,
+        "stopPrice": 1.4100074999999999,
+        "riskDistance": 0.0013324999999997367,
+        "grossR_PlanB_PartialBE": 0,
+        "grossR_PlanA_Pure2R": 0,
+        "baseCostR": 0,
+        "mfeR": 0,
+        "maeR": 0
+      },
+      "unicorn1m": {
+        "filled": false,
+        "status": "NO_1M_UNICORN_FORMATION",
+        "grossR_PlanB": 0,
+        "baseCostR": 0
+      },
+      "userShadow1m": {
+        "filled": true,
+        "phase": "OPEN",
+        "outcome": null,
+        "grossR": 0,
+        "baseCostR": 0.3764705882351881
+      }
+    },
+    {
+      "signalId": "USDCAD_15m_OB_1784653200000_1784654100000",
+      "decisionCloseTs": 1784667600000,
+      "direction": "long",
+      "poiType": "OB",
+      "midpoint15m": {
+        "status": "EXPIRED",
+        "filled": false,
+        "fillUncertainShallowTouch": false,
+        "sameCandleCollision": false,
+        "entryTimestamp": null,
+        "exitTimestamp": 1784711700000,
+        "entryDelayBars": null,
+        "holdingBars": null,
+        "entryPrice": 1.40824,
+        "stopPrice": 1.40743,
+        "riskDistance": 0.0008099999999999774,
+        "grossR_PlanB_PartialBE": 0,
+        "grossR_PlanA_Pure2R": 0,
+        "baseCostR": 0,
+        "mfeR": 0,
+        "maeR": 0
+      },
+      "unicorn1m": {
+        "filled": false,
+        "status": "NO_1M_UNICORN_FORMATION",
+        "grossR_PlanB": 0,
+        "baseCostR": 0
+      },
+      "userShadow1m": {
+        "filled": true,
+        "phase": "CLOSED",
+        "outcome": "SL",
+        "grossR": -1,
+        "baseCostR": 0.4210526315786493
+      }
+    },
+    {
+      "signalId": "USDCAD_15m_OB_1785426300000_1785429000000",
+      "decisionCloseTs": 1785429900000,
+      "direction": "short",
+      "poiType": "OB",
+      "midpoint15m": {
+        "status": "EXPIRED",
+        "filled": false,
+        "fillUncertainShallowTouch": false,
+        "sameCandleCollision": false,
+        "entryTimestamp": null,
+        "exitTimestamp": 1785474000000,
+        "entryDelayBars": null,
+        "holdingBars": null,
+        "entryPrice": 1.4052,
+        "stopPrice": 1.4060970000000002,
+        "riskDistance": 0.0008970000000001477,
+        "grossR_PlanB_PartialBE": 0,
+        "grossR_PlanA_Pure2R": 0,
+        "baseCostR": 0,
+        "mfeR": 0,
+        "maeR": 0
+      },
+      "unicorn1m": {
+        "filled": false,
+        "status": "NO_1M_UNICORN_FORMATION",
+        "grossR_PlanB": 0,
+        "baseCostR": 0
+      },
+      "userShadow1m": {
+        "filled": false,
+        "phase": "CANCELLED_RR_BELOW_2R",
+        "outcome": "CANCELLED_RR_BELOW_2R",
+        "grossR": 0,
+        "baseCostR": 0
+      }
+    },
+    {
+      "signalId": "USDCAD_15m_FVG_1786988700000_1786988700000",
+      "decisionCloseTs": 1786991400000,
+      "direction": "long",
+      "poiType": "FVG",
+      "midpoint15m": {
+        "status": "EXPIRED",
+        "filled": false,
+        "fillUncertainShallowTouch": false,
+        "sameCandleCollision": false,
+        "entryTimestamp": null,
+        "exitTimestamp": 1787035500000,
+        "entryDelayBars": null,
+        "holdingBars": null,
+        "entryPrice": 1.38601,
+        "stopPrice": 1.38526,
+        "riskDistance": 0.0007500000000000284,
+        "grossR_PlanB_PartialBE": 0,
+        "grossR_PlanA_Pure2R": 0,
+        "baseCostR": 0,
+        "mfeR": 0,
+        "maeR": 0
+      },
+      "unicorn1m": {
+        "filled": true,
+        "status": "TP1_BE",
+        "grossR_PlanB": 0.5,
+        "baseCostR": 0.5714285714284532
+      },
+      "userShadow1m": {
+        "filled": true,
+        "phase": "CLOSED",
+        "outcome": "TP1_BE",
+        "grossR": 0.5,
+        "baseCostR": 0.2807017543858756
+      }
+    },
+    {
+      "signalId": "USDCAD_15m_FVG_1787116500000_1787116500000",
+      "decisionCloseTs": 1787118300000,
+      "direction": "short",
+      "poiType": "FVG",
+      "midpoint15m": {
+        "status": "EXPIRED",
+        "filled": false,
+        "fillUncertainShallowTouch": false,
+        "sameCandleCollision": false,
+        "entryTimestamp": null,
+        "exitTimestamp": 1787162400000,
+        "entryDelayBars": null,
+        "holdingBars": null,
+        "entryPrice": 1.38887,
+        "stopPrice": 1.38961,
+        "riskDistance": 0.0007399999999999629,
+        "grossR_PlanB_PartialBE": 0,
+        "grossR_PlanA_Pure2R": 0,
+        "baseCostR": 0,
+        "mfeR": 0,
+        "maeR": 0
+      },
+      "unicorn1m": {
+        "filled": true,
+        "status": "SL",
+        "grossR_PlanB": -1,
+        "baseCostR": 0.47058823529410804
+      },
+      "userShadow1m": {
+        "filled": true,
+        "phase": "CLOSED",
+        "outcome": "TP1_BE",
+        "grossR": 0.5,
+        "baseCostR": 0.5079365079364028
+      }
+    },
+    {
+      "signalId": "USDCAD_15m_FVG_1789592400000_1789592400000",
+      "decisionCloseTs": 1789610400000,
+      "direction": "long",
+      "poiType": "FVG",
+      "midpoint15m": {
+        "status": "EXPIRED",
+        "filled": false,
+        "fillUncertainShallowTouch": false,
+        "sameCandleCollision": false,
+        "entryTimestamp": null,
+        "exitTimestamp": 1789654500000,
+        "entryDelayBars": null,
+        "holdingBars": null,
+        "entryPrice": 1.395225,
+        "stopPrice": 1.39449,
+        "riskDistance": 0.0007349999999999302,
+        "grossR_PlanB_PartialBE": 0,
+        "grossR_PlanA_Pure2R": 0,
+        "baseCostR": 0,
+        "mfeR": 0,
+        "maeR": 0
+      },
+      "unicorn1m": {
+        "filled": false,
+        "status": "ZONE_NOT_TOUCHED_BY_1M",
+        "grossR_PlanB": 0,
+        "baseCostR": 0
+      },
+      "userShadow1m": {
+        "filled": false,
+        "phase": "ARMED_WAITING_TOUCH",
+        "outcome": null,
+        "grossR": 0,
+        "baseCostR": 0
+      }
+    }
+  ]
+}

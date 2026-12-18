@@ -1,0 +1,17 @@
+{
+  "checked_at_utc": "2026-12-10T05:37:53.612361+00:00",
+  "symbols": [
+    "BTCUSD",
+    "ETHUSD",
+    "EURUSD",
+    "GBPUSD",
+    "LTCUSD",
+    "SOLUSD",
+    "USDCAD",
+    "USDJPY",
+    "XAUUSD"
+  ],
+  "missing_bars": 0,
+  "duplicates": 0,
+  "bid_ask_feed": "BID_ASK_UNAVAILABLE"
+}

@@ -1,0 +1,97 @@
+﻿Compiling research suite to JS via tsc...
+Compiled cleanly: C:\Users\piard\Documents\antigravity\calm-mendeleev\checklisttrigger-research\dist_research\research\run_ct_research_suite.js (rc=0)
+Pending shards to run: 75 (use_compiled=True)
+[1/75] replay_USDCAD_x_buggy exit=0 (434s)
+[2/75] replay_USDCAD_x_canonical_b0 exit=0 (437s)
+[3/75] replay_USDCAD_x_causal_raw exit=0 (438s)
+[4/75] replay_GBPUSD_x_buggy exit=0 (444s)
+[5/75] replay_GBPUSD_x_causal_raw exit=0 (448s)
+[6/75] replay_GBPUSD_x_canonical_b0 exit=0 (452s)
+[7/75] replay_USDJPY_x_buggy exit=0 (469s)
+[8/75] replay_USDJPY_x_causal_raw exit=0 (472s)
+[9/75] replay_USDJPY_x_canonical_b0 exit=0 (475s)
+[10/75] replay_ETHUSD_x_causal_raw exit=0 (2154s)
+[11/75] replay_ETHUSD_x_canonical_b0 exit=0 (2158s)
+[12/75] replay_ETHUSD_x_buggy exit=0 (2164s)
+[13/75] replay_SOLUSD_x_buggy exit=0 (2403s)
+[14/75] replay_SOLUSD_x_causal_raw exit=0 (2420s)
+[15/75] arms_GBPUSD_H3_SWEEP_OFF_ALL_x exit=0 (2629s)
+[16/75] arms_GBPUSD_H4_FRESH_DEDUP_OFF_x exit=0 (2908s)
+[17/75] replay_XAUUSD_x_buggy exit=0 (3073s)
+[18/75] replay_XAUUSD_x_causal_raw exit=0 (3145s)
+[19/75] arms_USDCAD_B0_CTRL_ON_x exit=0 (3153s)
+[20/75] arms_USDCAD_H1_HTF_OFF_x exit=0 (3327s)
+[21/75] arms_USDCAD_H2_PD_STRICT_x exit=0 (3371s)
+[22/75] arms_USDCAD_H2_PD_OFF_x exit=0 (3383s)
+[23/75] replay_XAUUSD_x_canonical_b0 exit=0 (3411s)
+[24/75] arms_USDCAD_H3_SWEEP_REQUIRED_ALL_x exit=0 (3561s)
+[25/75] arms_USDCAD_H3_SWEEP_OFF_ALL_x exit=0 (3636s)
+[26/75] arms_USDCAD_H4_FRESH_DEDUP_OFF_x exit=0 (3651s)
+[27/75] arms_USDJPY_B0_CTRL_ON_x exit=0 (3684s)
+[28/75] replay_LTCUSD_x_causal_raw exit=0 (3868s)
+[29/75] arms_USDJPY_H1_HTF_OFF_x exit=0 (3871s)
+[30/75] arms_USDJPY_H2_PD_STRICT_x exit=0 (3909s)
+[31/75] arms_USDJPY_H2_PD_OFF_x exit=0 (3937s)
+[32/75] arms_USDJPY_H3_SWEEP_REQUIRED_ALL_x exit=0 (3975s)
+[33/75] replay_SOLUSD_x_canonical_b0 exit=0 (4133s)
+[34/75] arms_USDJPY_H4_FRESH_DEDUP_OFF_x exit=0 (4135s)
+[35/75] arms_USDJPY_H3_SWEEP_OFF_ALL_x exit=0 (4136s)
+[36/75] arms_XAUUSD_B0_CTRL_ON_x exit=0 (4184s)
+[37/75] arms_XAUUSD_H2_PD_STRICT_x exit=0 (4234s)
+[38/75] arms_XAUUSD_H1_HTF_OFF_x exit=0 (4278s)
+[39/75] replay_LTCUSD_x_canonical_b0 exit=0 (4371s)
+[40/75] arms_XAUUSD_H3_SWEEP_REQUIRED_ALL_x exit=0 (4412s)
+[41/75] arms_XAUUSD_H3_SWEEP_OFF_ALL_x exit=0 (4418s)
+[42/75] arms_XAUUSD_H2_PD_OFF_x exit=0 (4441s)
+[43/75] arms_XAUUSD_H4_FRESH_DEDUP_OFF_x exit=0 (4468s)
+[44/75] arms_BTCUSD_B0_CTRL_ON_x exit=0 (4643s)
+[45/75] arms_BTCUSD_H2_PD_STRICT_x exit=0 (4774s)
+[46/75] replay_LTCUSD_x_buggy exit=0 (4776s)
+[47/75] arms_BTCUSD_H1_HTF_OFF_x exit=0 (4780s)
+[48/75] arms_BTCUSD_H3_SWEEP_REQUIRED_ALL_x exit=0 (4821s)
+[49/75] arms_BTCUSD_H2_PD_OFF_x exit=0 (4844s)
+[50/75] arms_BTCUSD_H4_FRESH_DEDUP_OFF_x exit=0 (4844s)
+[51/75] arms_BTCUSD_H3_SWEEP_OFF_ALL_x exit=0 (4847s)
+[52/75] arms_ETHUSD_B0_CTRL_ON_x exit=0 (5056s)
+[53/75] arms_ETHUSD_H2_PD_STRICT_x exit=0 (5158s)
+[54/75] arms_ETHUSD_H2_PD_OFF_x exit=0 (5208s)
+[55/75] arms_ETHUSD_H4_FRESH_DEDUP_OFF_x exit=0 (5222s)
+[56/75] arms_ETHUSD_H3_SWEEP_REQUIRED_ALL_x exit=0 (5231s)
+[57/75] arms_ETHUSD_H3_SWEEP_OFF_ALL_x exit=0 (5249s)
+[58/75] arms_SOLUSD_B0_CTRL_ON_x exit=0 (5250s)
+[59/75] arms_ETHUSD_H1_HTF_OFF_x exit=0 (5275s)
+[60/75] arms_SOLUSD_H2_PD_STRICT_x exit=0 (5522s)
+[61/75] arms_SOLUSD_H1_HTF_OFF_x exit=0 (5580s)
+[62/75] arms_LTCUSD_B0_CTRL_ON_x exit=0 (5612s)
+[63/75] arms_SOLUSD_H4_FRESH_DEDUP_OFF_x exit=0 (5613s)
+[64/75] arms_SOLUSD_H3_SWEEP_REQUIRED_ALL_x exit=0 (5616s)
+[65/75] arms_SOLUSD_H3_SWEEP_OFF_ALL_x exit=0 (5628s)
+[66/75] arms_SOLUSD_H2_PD_OFF_x exit=0 (5651s)
+[67/75] arms_LTCUSD_H1_HTF_OFF_x exit=0 (5710s)
+[68/75] arms_LTCUSD_H2_PD_STRICT_x exit=0 (5848s)
+[69/75] arms_LTCUSD_H2_PD_OFF_x exit=0 (5930s)
+[70/75] arms_LTCUSD_H3_SWEEP_REQUIRED_ALL_x exit=0 (5931s)
+[71/75] arms_LTCUSD_H4_FRESH_DEDUP_OFF_x exit=0 (5933s)
+[72/75] arms_LTCUSD_H3_SWEEP_OFF_ALL_x exit=0 (5934s)
+[73/75] replay_BTCUSD_x_buggy exit=0 (8811s)
+[74/75] replay_BTCUSD_x_causal_raw exit=0 (8974s)
+[75/75] replay_BTCUSD_x_canonical_b0 exit=0 (9006s)
+python : Traceback (most recent call last):
+At line:1 char:204
++ ... ecklisttrigger-research; python research\run_parallel.py 2>&1 | Out-F ...
++                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\piard\Documents\antigravity\calm-mendeleev\checklisttrigger-research\research\run_parallel.py", line 1
+93, in <module>
+    main()
+  File "C:\Users\piard\Documents\antigravity\calm-mendeleev\checklisttrigger-research\research\run_parallel.py", line 1
+86, in main
+    merge_all()
+  File "C:\Users\piard\Documents\antigravity\calm-mendeleev\checklisttrigger-research\research\run_parallel.py", line 1
+31, in merge_all
+    with open(rm_out, "r", encoding="utf-8") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\piard\\Documents\\antigravity\\calm-mendeleev\\chec
+klisttrigger-research\\reports\\ct_artifacts\\replay_audit_and_canonical_b0.GBPUSD.buggy.json'

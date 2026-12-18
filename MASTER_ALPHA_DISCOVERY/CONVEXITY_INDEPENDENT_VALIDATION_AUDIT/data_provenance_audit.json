@@ -1,0 +1,51 @@
+{
+  "universe": {
+    "BTCUSD": {
+      "d1_bars": 366,
+      "start": "2025-10-10",
+      "end": "2026-10-10"
+    },
+    "ETHUSD": {
+      "d1_bars": 366,
+      "start": "2025-10-10",
+      "end": "2026-10-10"
+    },
+    "EURUSD": {
+      "d1_bars": 353,
+      "start": "2025-10-10",
+      "end": "2026-10-10"
+    },
+    "GBPUSD": {
+      "d1_bars": 353,
+      "start": "2025-10-10",
+      "end": "2026-10-10"
+    },
+    "LTCUSD": {
+      "d1_bars": 366,
+      "start": "2025-10-10",
+      "end": "2026-10-10"
+    },
+    "SOLUSD": {
+      "d1_bars": 366,
+      "start": "2025-10-10",
+      "end": "2026-10-10"
+    },
+    "USDCAD": {
+      "d1_bars": 270,
+      "start": "2025-10-01",
+      "end": "2026-10-15"
+    },
+    "USDJPY": {
+      "d1_bars": 270,
+      "start": "2025-10-01",
+      "end": "2026-10-15"
+    },
+    "XAUUSD": {
+      "d1_bars": 366,
+      "start": "2025-10-10",
+      "end": "2026-10-10"
+    }
+  },
+  "virgin_oos_available": false,
+  "note": "replay_1year already seen in Phase 1"
+}

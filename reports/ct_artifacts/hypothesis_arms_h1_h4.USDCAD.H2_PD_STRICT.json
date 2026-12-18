@@ -1,0 +1,44 @@
+{
+  "H2_PD_STRICT": [
+    {
+      "signalId": "USDCAD_15m_OB_1775661300000_1775662200000",
+      "familyId": "USDCAD:short:1775662200000",
+      "symbol": "USDCAD",
+      "direction": "short",
+      "poiType": "OB",
+      "setupType": "CONTINUATION",
+      "hasSweep": true,
+      "poiTestCount": 1,
+      "poiAgeHours": 16.75,
+      "grade": "A",
+      "score": 7,
+      "zoneLow": 1.38615,
+      "zoneHigh": 1.38739,
+      "decisionCloseTs": 1775721600000,
+      "bias4H": "bearish",
+      "bias1H": "bearish",
+      "pd4H": "premium",
+      "pd1H": "premium",
+      "pd15M": "premium",
+      "split": "TRAIN",
+      "midpoint": {
+        "status": "EXPIRED",
+        "filled": false,
+        "fillUncertainShallowTouch": false,
+        "sameCandleCollision": false,
+        "entryTimestamp": null,
+        "exitTimestamp": 1775765700000,
+        "entryDelayBars": null,
+        "holdingBars": null,
+        "entryPrice": 1.3867699999999998,
+        "stopPrice": 1.3875899999999999,
+        "riskDistance": 0.0008200000000000429,
+        "grossR_PlanB_PartialBE": 0,
+        "grossR_PlanA_Pure2R": 0,
+        "baseCostR": 0,
+        "mfeR": 0,
+        "maeR": 0
+      }
+    }
+  ]
+}

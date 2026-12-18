@@ -257,10 +257,13 @@ export function calculateGrade(input: GradeInput): GradeResult {
   if (input.poiTestCount >= GRADE_RULES.poi.overtestedAt) {
     if (grade === 'A+' || grade === 'A') grade = 'B+';
   }
-  // - 1H opposite in Model 2 continuation: Cap at B+
+  // - HTF Alignment: 4H bias is mandatory. 1H must align or be in range/pullback with confirmation.
   const is1HOpposite = (input.bias4H === 'bullish' && input.bias1H === 'bearish') ||
                        (input.bias4H === 'bearish' && input.bias1H === 'bullish');
-  if (is1HOpposite && input.modelState.model === 'model2_continuation') {
+  const isSweepConfirmed = sweep > 0 || (input.modelState.triggeringSweep !== undefined && input.modelState.triggeringSweep !== null);
+  const isOppositeAllowed = input.modelState.model === 'model1_reversal' && isSweepConfirmed;
+
+  if (is1HOpposite && !isOppositeAllowed) {
     if (grade === 'A+' || grade === 'A') grade = 'B+';
   }
   // - Double Intraday P/D Conflict (Both 1H and 15M opposite): Cap at B+ (no entry)
@@ -284,8 +287,8 @@ export function calculateGrade(input: GradeInput): GradeResult {
   if (input.bias4H !== expected4HBias) {
     blockReasons.push('4H bias is not directional or conflicts with the trade');
   }
-  if (is1HOpposite && input.modelState.model === 'model2_continuation') {
-    blockReasons.push('1H bias is not aligned with 4H bias for continuation model');
+  if (is1HOpposite && !isOppositeAllowed) {
+    blockReasons.push('1H bias opposes 4H bias and trade direction without reversal sweep confirmation');
   }
   const allowContinuationPD = Boolean(input.allowTrendContinuationPD);
   if (is4HPDDirectlyOpposite && !allowContinuationPD) {

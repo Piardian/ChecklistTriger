@@ -1,0 +1,5 @@
+cohort,source,project,raw_records,unique_trades,completed,measurable,evidence_level
+CT_MANUAL,docs/SMC_JOURNAL.md,ChecklistTrigger,139,49,42,YES,JOURNAL_REPORTED
+CT_SHADOW,data/shadow_cohort_ledger.json + shadow_completed_outcomes.jsonl,ChecklistTrigger,34597,7,7,INCONCLUSIVE_N_7,SHADOW_SIMULATED
+BEGONYA_MANUAL,NOT_FOUND_SCOPE_LIMITED,Begonya00,0,0,0,NO,NOT_FOUND_SCOPE_LIMITED
+BEGONYA_SHADOW,Begonya00/data/execution_observations.sqlite3,Begonya00,37126,209,0,NO_OBSERVATION_STORE,SHADOW_EXECUTION_OBSERVATION_STORE

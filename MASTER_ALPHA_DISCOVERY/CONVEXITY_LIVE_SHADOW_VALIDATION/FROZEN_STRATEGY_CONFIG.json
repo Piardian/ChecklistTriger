@@ -1,0 +1,44 @@
+{
+  "forward_start_utc": "2026-12-10T05:37:53.606379+00:00",
+  "symbols": [
+    "BTCUSD",
+    "ETHUSD",
+    "EURUSD",
+    "GBPUSD",
+    "LTCUSD",
+    "SOLUSD",
+    "USDCAD",
+    "USDJPY",
+    "XAUUSD"
+  ],
+  "evaluation_protocol": {
+    "interim_days": 90,
+    "min_trades": 60,
+    "strong_trades": 100,
+    "min_months": 12
+  },
+  "variants": {
+    "CONV_D1_EMA200_ON": {
+      "variant_id": "CONV_D1_EMA200_ON",
+      "timeframe": "D1",
+      "donchian_len": 20,
+      "ema_len": 200,
+      "atr_len": 14,
+      "atr_stop_mult": 2.0,
+      "trailing": "ATR_2X_CHANDELIER",
+      "sl_first_conservative": true,
+      "config_hash": "a6294b7df76746ec936a2a86e18d6c06797571842b75cd6fc334f81ae8315ec5"
+    },
+    "CONV_D1_BASE_DC20_ATR2": {
+      "variant_id": "CONV_D1_BASE_DC20_ATR2",
+      "timeframe": "D1",
+      "donchian_len": 20,
+      "ema_len": null,
+      "atr_len": 14,
+      "atr_stop_mult": 2.0,
+      "trailing": "ATR_2X_CHANDELIER",
+      "sl_first_conservative": true,
+      "config_hash": "b0d0ccbbfed42dd245f365c078b517498baf076834f004f2944d6f74bc3dd7e6"
+    }
+  }
+}

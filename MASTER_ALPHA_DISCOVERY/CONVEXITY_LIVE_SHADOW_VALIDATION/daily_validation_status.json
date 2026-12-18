@@ -1,0 +1,18 @@
+{
+  "last_run_utc": "2026-12-18T17:10:42.646117+00:00",
+  "daemon_active": true,
+  "quotes_live": [
+    "BTCUSD",
+    "ETHUSD",
+    "LTCUSD",
+    "SOLUSD"
+  ],
+  "quotes_unavailable": [
+    "EURUSD",
+    "GBPUSD",
+    "USDCAD",
+    "USDJPY",
+    "XAUUSD"
+  ],
+  "status": "RUNNING_FORWARD_VALIDATION"
+}

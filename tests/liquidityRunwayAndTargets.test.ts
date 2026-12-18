@@ -151,8 +151,8 @@ describe('Item 3: Numerical Targets and Break-Even Resolution', () => {
     const display = extractCandidateDisplay(candidate);
 
     expect(display.entryMidpoint).toBeCloseTo(1.0855);
-    expect(display.tp1Price).toBeCloseTo(1.0861, 4); // +1.0R (6 pips)
-    expect(display.tp2Price).toBeCloseTo(1.0867, 4); // +2.0R (12 pips)
+    expect(display.tp1Price).toBeCloseTo(1.0862, 4); // +1.0R (7 pips with dynamic buffer)
+    expect(display.tp2Price).toBeCloseTo(1.0869, 4); // +2.0R (14 pips with dynamic buffer)
     expect(display.tp1Text).toContain('+1.0R | Stop Maliyete / BE');
     expect(display.tp2Text).toContain('+2.0R | 1:2R Ana Hedef');
     expect(display.stopLossText).toContain('-1.0R');
@@ -227,5 +227,74 @@ describe('Item 3: Numerical Targets and Break-Even Resolution', () => {
     // 0.50 * 1.0 + 0.25 * 2.0 + 0.25 * 1.5 = 0.50 + 0.50 + 0.375 = 1.375R
     expect(result.rrAchieved).toBeCloseTo(1.375, 3);
     expect(result.outcome?.reason.code).toBe('TAKE_PROFIT_REACHED');
+  });
+
+  test('SOLUSD regression: prevents micro-pip stop (1 cent TP1) and blocks <2.0R target magnet (69.06 vs 69.43)', () => {
+    const solCandidate: NotificationCandidate = {
+      symbol: 'SOLUSD',
+      tradeDirection: 'short',
+      poiType: 'OB',
+      poi: {
+        direction: 'bearish',
+        candleIndex: 10,
+        low: 69.42,
+        high: 69.44,
+        formedAtIndex: 10,
+        relatedEvent: {
+          type: 'BOS',
+          direction: 'bearish',
+          brokenSwing: {} as any,
+          breakCandleIndex: 10,
+          breakTimestamp: 10000,
+          breakClosePrice: 69.40,
+        },
+      },
+      gradeResult: {
+        totalScore: 9,
+        grade: 'A+',
+        entryAllowed: true,
+        blockReasons: [],
+        breakdown: { htfBiasPD: 2, displacement: 2, structure: 2, sweep: 2, poiQuality: 1 },
+      },
+      uniqueKey: 'SOL_TEST',
+      currentPrice: 69.43,
+      marketDataTimestamp: 10000,
+      validationCloseTimestamp: 10000,
+      poiFormedTimestamp: 9000,
+      bias4H: 'bearish',
+      bias1H: 'bearish',
+      poiTestCount: 0,
+      pd4H: 'premium',
+      pd1H: 'premium',
+      liquidityMagnet: {
+        type: 'EQL',
+        priceLevel: 69.06,
+        pointsCount: 2,
+        distancePips: 37,
+        isActive: true,
+        description: 'EQL magnet at 69.06',
+      },
+    };
+
+    // 1. evaluateLiquidityRunway check: 69.06 is only 0.37 USD away from 69.43.
+    // Solana dynamic buffer is at least 0.40 USD (risk ~0.41 USD), so 0.37 USD is ~0.90R (< 2.0R).
+    const runway = evaluateLiquidityRunway(
+      'SOLUSD',
+      'short',
+      { low: 69.42, high: 69.44 },
+      solCandidate.liquidityMagnet,
+      null
+    );
+    expect(runway.allowed).toBe(false);
+    expect(runway.runwayR).toBeLessThan(1.5); // ~0.9R, NOT 37R!
+
+    // 2. extractCandidateDisplay check: TP1 must NOT be 69.42 (1 cent away)!
+    const display = extractCandidateDisplay(solCandidate);
+    expect(display.entryMidpoint).toBeCloseTo(69.43, 2);
+    // Dynamic buffer is 0.40 USD, so risk distance is at least 0.40 USD.
+    // Short entry: Stop >= 69.83, TP1 <= 69.03 (not 69.42!)
+    expect(display.tp1Price).toBeLessThanOrEqual(69.05);
+    expect(display.tp1Price).not.toBeCloseTo(69.42, 2);
+    expect(display.tp2Price).toBeLessThanOrEqual(68.65);
   });
 });

@@ -134,4 +134,69 @@ describe('SetupFamilyGuard (Anti-Spam & Family Grouping)', () => {
     const check = guard.shouldAllow(candAPlus, now + 10 * 60 * 1000);
     expect(check.allowed).toBe(true);
   });
+
+  test('blocks overlapping depleted zones for 3 hours by default and allows after 3 hours', () => {
+    const localGuard = new SetupFamilyGuard();
+    const now = 1_700_000_000_000;
+
+    const first = createMockCandidate({
+      symbol: 'EURUSD',
+      tradeDirection: 'long',
+      poiType: 'OB',
+      poi: {
+        direction: 'bullish',
+        low: 1.1000,
+        high: 1.1010,
+        candleIndex: 10,
+        formedAtIndex: 10,
+        mitigated: false,
+        relatedEvent: {
+          type: 'BOS',
+          direction: 'bullish',
+          level: 1.1020,
+          breakCandleIndex: 11,
+          breakTimestamp: now - 10_000,
+          breakClosePrice: 1.1025,
+          brokenSwing: { index: 5, timestamp: now - 50_000, price: 1.1020, type: 'high' },
+        },
+      } as any,
+      gradeResult: {
+        totalScore: 9,
+        grade: 'A+',
+        entryAllowed: true,
+        blockReasons: [],
+        breakdown: { htfBiasPD: 2, displacement: 2, structure: 2, sweep: 2, poiQuality: 1 },
+      },
+    });
+
+    localGuard.recordNotification(first, now);
+
+    // Newer impulse on the same overlapping price zone
+    const overlapping = createMockCandidate({
+      symbol: 'EURUSD',
+      tradeDirection: 'long',
+      poiType: 'OB',
+      poi: {
+        ...(first.poi as any),
+        relatedEvent: {
+          ...(first.poi as any).relatedEvent,
+          breakTimestamp: now + 60 * 60 * 1000,
+        },
+      } as any,
+      gradeResult: {
+        totalScore: 8,
+        grade: 'A',
+        entryAllowed: true,
+        blockReasons: [],
+        breakdown: { htfBiasPD: 2, displacement: 2, structure: 2, sweep: 2, poiQuality: 0 },
+      },
+    });
+
+    const at2h = localGuard.shouldAllow(overlapping, now + 2 * 60 * 60 * 1000);
+    expect(at2h.allowed).toBe(false);
+    expect(at2h.reason).toContain('Duplicate/depleted zone overlap');
+
+    const after3h = localGuard.shouldAllow(overlapping, now + 3 * 60 * 60 * 1000 + 1000);
+    expect(after3h.allowed).toBe(true);
+  });
 });

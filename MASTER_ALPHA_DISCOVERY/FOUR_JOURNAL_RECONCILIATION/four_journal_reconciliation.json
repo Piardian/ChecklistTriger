@@ -1,0 +1,74 @@
+{
+  "manifest": [
+    {
+      "source_id": "CT_MANUAL",
+      "project": "ChecklistTrigger",
+      "journal_type": "MANUAL",
+      "exact_path": "C:\\Users\\piard\\Documents\\antigravity\\calm-mendeleev\\checklisttrigger-research\\docs\\SMC_JOURNAL.md",
+      "file_format": "Markdown",
+      "writer_module": "Human Operator",
+      "raw_record_count": 139,
+      "evidence_limitations": "JOURNAL_REPORTED; no broker export"
+    },
+    {
+      "source_id": "CT_SHADOW",
+      "project": "ChecklistTrigger",
+      "journal_type": "SHADOW_1M",
+      "exact_path": "C:\\Users\\piard\\Documents\\antigravity\\calm-mendeleev\\checklisttrigger-research\\data\\shadow_cohort_ledger.json",
+      "file_format": "JSON + JSONL",
+      "writer_module": "server/userShadowPortfolioTracker.ts",
+      "raw_record_count": 34597,
+      "evidence_limitations": "Simulated 1M shadow execution; not broker-verified"
+    },
+    {
+      "source_id": "BEGONYA_MANUAL",
+      "project": "Begonya00",
+      "journal_type": "MANUAL",
+      "exact_path": "NOT_FOUND_SEPARATE_MANUAL_JOURNAL",
+      "file_format": "N/A",
+      "writer_module": "N/A",
+      "raw_record_count": 0,
+      "evidence_limitations": "No separate manual trade journal found in Begonya00; SMC_JOURNAL.md belongs to ChecklistTrigger"
+    },
+    {
+      "source_id": "BEGONYA_SHADOW",
+      "project": "Begonya00",
+      "journal_type": "SHADOW_EXECUTION",
+      "exact_path": "C:\\Users\\piard\\Desktop\\Begonya00\\data\\execution_observations.sqlite3",
+      "file_format": "SQLite3",
+      "writer_module": "Begonya00/orchestrator",
+      "raw_record_count": "2.67GB_SQLITE",
+      "evidence_limitations": "Automated shadow/execution observations; not manual trades"
+    }
+  ],
+  "performance_summary": [
+    {
+      "cohort": "CT_MANUAL",
+      "total_records": 139,
+      "completed_trades": 75,
+      "expectancy_R": "JOURNAL_REPORTED_+0.419R_ON_42_TRADES",
+      "evidence_level": "JOURNAL_REPORTED"
+    },
+    {
+      "cohort": "CT_SHADOW_1M",
+      "total_records": 34597,
+      "completed_trades": 7,
+      "expectancy_R": "INCONCLUSIVE_LOW_N",
+      "evidence_level": "SHADOW_SIMULATED"
+    },
+    {
+      "cohort": "BEGONYA_MANUAL",
+      "total_records": 0,
+      "completed_trades": 0,
+      "expectancy_R": "NOT_FOUND",
+      "evidence_level": "NOT_FOUND"
+    },
+    {
+      "cohort": "BEGONYA_SHADOW",
+      "total_records": "2.67GB_SQLITE",
+      "completed_trades": "UNPARSED_SQLITE",
+      "expectancy_R": "OUT_OF_SCOPE_OHLCV_BACKTEST",
+      "evidence_level": "SHADOW_SIMULATED"
+    }
+  ]
+}

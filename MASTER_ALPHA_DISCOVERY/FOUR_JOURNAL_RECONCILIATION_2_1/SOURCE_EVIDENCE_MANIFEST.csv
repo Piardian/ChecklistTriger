@@ -1,0 +1,6 @@
+source_id,path,status
+CT_MANUAL,C:\Users\piard\Documents\antigravity\calm-mendeleev\checklisttrigger-research\docs\SMC_JOURNAL.md,CONFIRMED
+CT_SHADOW_LEDGER,C:\Users\piard\Documents\antigravity\calm-mendeleev\checklisttrigger-research\data\shadow_cohort_ledger.json,CONFIRMED
+CT_SHADOW_OUTCOMES,C:\Users\piard\Documents\antigravity\calm-mendeleev\checklisttrigger-research\evidence\research\shadow_completed_outcomes.jsonl,CONFIRMED
+BEGONYA_SQLITE,C:\Users\piard\Desktop\Begonya00\data\execution_observations.sqlite3,CONFIRMED
+BEGONYA_MANUAL,NONE,NOT_FOUND_SCOPE_LIMITED

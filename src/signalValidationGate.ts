@@ -1,6 +1,8 @@
 import { NotificationCandidate } from '../server/pipeline';
 import { RuntimeExecutionPipelineResult } from '../server/runtimeExecutionPipeline';
-import { getPipSize } from './assetMetrics';
+import { NewsGuard } from '../server/newsGuard';
+import { getPipSize, isBoxTooNarrow, isRolloverSpreadWindow } from './assetMetrics';
+import { resolveMaxInducementDistancePips } from './liquidityMagnetDetector';
 
 export const SIGNAL_VALIDATION_GATE_VERSION = 2 as const;
 
@@ -63,6 +65,28 @@ function evaluateEntryValidation(candidate: NotificationCandidate, rejectionReas
     }
   }
 
+  // 1. Prop Firm Midnight Rollover Spread Protection (20:50 - 22:15 UTC / 23:50 - 01:15 TSİ)
+  if (
+    (process.env.NODE_ENV !== 'test' || process.env.ENABLE_ROLLOVER_SPREAD_GUARD === 'true') &&
+    isRolloverSpreadWindow(candidate.marketDataTimestamp)
+  ) {
+    rejectionReason.push('prop firm midnight rollover spread spike window (20:50 - 22:15 UTC / 23:50 - 01:15 TSİ); execution frozen');
+    return 'FAIL';
+  }
+
+  // News Guard (Yüksek Etkili Haber Kalkanı)
+  const newsFreeze = NewsGuard.getInstance().checkNewsFreeze(candidate.symbol, candidate.marketDataTimestamp);
+  if (newsFreeze.isFrozen) {
+    rejectionReason.push(`high-impact economic news freeze window active: ${newsFreeze.reason}`);
+    return 'FAIL';
+  }
+
+  // 2. Minimum Viable POI Box Width (Dar Kutu Kalkanı - broker spread friction)
+  if (isBoxTooNarrow(candidate.symbol, zone.low, zone.high, candidate.atr15mPips)) {
+    rejectionReason.push('entry zone is too narrow to survive broker spread and execution noise');
+    return 'FAIL';
+  }
+
   if (!directionMatchesTrade(candidate.tradeDirection, candidate.poi.direction)) {
     rejectionReason.push('POI direction conflicts with trade direction');
     return 'FAIL';
@@ -85,6 +109,17 @@ function evaluateEntryValidation(candidate: NotificationCandidate, rejectionReas
     return 'FAIL';
   }
 
+  if (isAdverseMomentumMarubozu(candidate)) {
+    rejectionReason.push('adverse momentum marubozu candle into entry zone without rejection');
+    return 'FAIL';
+  }
+
+  // 3. Exhaustion Sweep + Shallow FVG Guard (Sığ FVG Tuzağı)
+  if (isExhaustionSweepShallowFvg(candidate)) {
+    rejectionReason.push('exhaustion sweep with premature shallow FVG in HTF opposing territory; deep discount/OTE retracement required');
+    return 'FAIL';
+  }
+
   if (quality?.status === 'invalid') {
     rejectionReason.push('setup invalidated by signal quality analysis');
     return 'FAIL';
@@ -94,14 +129,24 @@ function evaluateEntryValidation(candidate: NotificationCandidate, rejectionReas
     rejectionReason.push('setup invalidation risk is high');
   }
 
+  // 4. Over-tested / Depleted POI Guard: Max 2 prior tests allowed (3+ touches is depleted)
   if ((quality?.metrics.poiTestCount ?? candidate.poiTestCount) >= 3) {
-    rejectionReason.push('entry zone over-tested');
+    rejectionReason.push('entry zone depleted; POI has already been tested 3+ times');
     return 'FAIL';
   }
 
   if (candidate.inducementMagnet?.isActive) {
-    rejectionReason.push('active inducement liquidity cluster exists behind the stop loss');
-    return 'FAIL';
+    const maxInducementDistancePips = resolveMaxInducementDistancePips(
+      candidate.symbol,
+      zone,
+      undefined,
+      undefined,
+      { atr15mPips: candidate.atr15mPips }
+    );
+    if (candidate.inducementMagnet.distancePips <= maxInducementDistancePips) {
+      rejectionReason.push('active inducement liquidity cluster exists behind the stop loss');
+      return 'FAIL';
+    }
   }
 
   if (!candidate.gradeResult.entryAllowed) {
@@ -157,8 +202,10 @@ function evaluateHtfConsistency(candidate: NotificationCandidate, rejectionReaso
   const direct1HPdConflict =
     (direction === 'long' && candidate.pd1H === 'premium') ||
     (direction === 'short' && candidate.pd1H === 'discount');
-  if (direct1HPdConflict && !candidate.allowTrendContinuationPD) {
-    rejectionReason.push('1H premium/discount context conflicts with the trade');
+  const is4HNotIdeal =
+    candidate.pd4H === 'eq' || direct4HPdConflict;
+  if (direct1HPdConflict && is4HNotIdeal && !candidate.allowTrendContinuationPD) {
+    rejectionReason.push('1H and HTF premium/discount context conflicts with the trade');
     return 'FAIL';
   }
 
@@ -219,4 +266,86 @@ function configuredMaxMarketDataAgeMs(): number {
     return DEFAULT_MAX_MARKET_DATA_AGE_MS;
   }
   return configuredMinutes * 60 * 1000;
+}
+
+function isAdverseMomentumMarubozu(candidate: NotificationCandidate): boolean {
+  const candle = candidate.triggerCandle;
+  if (!candle) return false;
+
+  const candleRange = candle.high - candle.low;
+  if (candleRange <= 0) return false;
+
+  const zone = resolveZone(candidate);
+  const zoneHeight = Math.max(zone.high - zone.low, pipSize(candidate.symbol));
+
+  const touchesZone = candle.low <= zone.high && candle.high >= zone.low;
+  if (!touchesZone) return false;
+
+  const isBearishCandle = candle.close < candle.open;
+  const isBullishCandle = candle.close > candle.open;
+  if (candidate.tradeDirection === 'long' && !isBearishCandle) return false;
+  if (candidate.tradeDirection === 'short' && !isBullishCandle) return false;
+
+  const body = Math.abs(candle.close - candle.open);
+  const bodyRatio = body / candleRange;
+  if (bodyRatio < 0.80) return false;
+
+  const atrDist = (candidate.atr15mPips ?? 0) * pipSize(candidate.symbol);
+  const isAbnormallyLarge = (atrDist > 0 && body >= 1.6 * atrDist) || body >= 1.75 * zoneHeight;
+  if (!isAbnormallyLarge) return false;
+
+  if (candidate.tradeDirection === 'long') {
+    const deepInAdverseEdge = candle.close <= zone.low + 0.25 * zoneHeight;
+    const lowerWick = Math.max(0, Math.min(candle.open, candle.close) - candle.low);
+    const minimalRejection = lowerWick / candleRange <= 0.12;
+    return deepInAdverseEdge && minimalRejection;
+  } else {
+    const deepInAdverseEdge = candle.close >= zone.high - 0.25 * zoneHeight;
+    const upperWick = Math.max(0, candle.high - Math.max(candle.open, candle.close));
+    const minimalRejection = upperWick / candleRange <= 0.12;
+    return deepInAdverseEdge && minimalRejection;
+  }
+}
+
+export function isExhaustionSweepShallowFvg(candidate: NotificationCandidate): boolean {
+  if (candidate.isExhaustionSweepShallowFvg === true) {
+    return true;
+  }
+  if (candidate.poiType !== 'FVG') {
+    return false;
+  }
+
+  // Long check: Price in HTF Premium + shallow 15M FVG + rejection/exhaustion wick
+  if (candidate.tradeDirection === 'long') {
+    const isHtfPremium = candidate.pd1H === 'premium' || candidate.pd4H === 'premium';
+    const isShallow = candidate.pd15M === 'premium' || candidate.pd15M === 'eq';
+    if (isHtfPremium && isShallow) {
+      if (candidate.triggerCandle) {
+        const c = candidate.triggerCandle;
+        const candleRange = c.high - c.low;
+        const upperWick = c.high - Math.max(c.open, c.close);
+        if (candleRange > 0 && upperWick / candleRange >= 0.35) {
+          return true;
+        }
+      }
+    }
+  }
+
+  // Short check: Price in HTF Discount + shallow 15M FVG + rejection/exhaustion wick
+  if (candidate.tradeDirection === 'short') {
+    const isHtfDiscount = candidate.pd1H === 'discount' || candidate.pd4H === 'discount';
+    const isShallow = candidate.pd15M === 'discount' || candidate.pd15M === 'eq';
+    if (isHtfDiscount && isShallow) {
+      if (candidate.triggerCandle) {
+        const c = candidate.triggerCandle;
+        const candleRange = c.high - c.low;
+        const lowerWick = Math.min(c.open, c.close) - c.low;
+        if (candleRange > 0 && lowerWick / candleRange >= 0.35) {
+          return true;
+        }
+      }
+    }
+  }
+
+  return false;
 }
